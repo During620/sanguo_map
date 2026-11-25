@@ -35,7 +35,7 @@ while ($true) {
     if (-not (Test-Port -Target $hostAddr -Port $port)) {
         $stamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
         Add-Content -LiteralPath $logFile -Value "[$stamp] starting server on ${hostAddr}:${port}" -Encoding UTF8
-        & $python "$root\scripts\serve.py" --host $hostAddr --port $port *>> $logFile
+        & $python "$root\scripts\serve.py" --host $hostAddr --port $port 2>&1 | Out-File -LiteralPath $logFile -Append -Encoding utf8
         Start-Sleep -Seconds 5
     } else {
         Start-Sleep -Seconds 10
