@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183e35">
-  <title>三国演义 · 历史时空分析</title>
+  <title>三国演义时空地图</title>
   <link rel="icon" type="image/svg+xml" href="/frontend/favicon.svg?v=4">
   <link rel="stylesheet" href="/frontend/assets/vendor/leaflet.css">
   <link rel="stylesheet" href="/frontend/style.css?v=7">
@@ -36,38 +36,38 @@
   <header class="topbar">
     <a class="brand" href="#overview" aria-label="返回时空总览">
       <span class="brand-mark">三<br>国</span>
-      <span><strong>三国时空</strong><small>THE SANGUO ATLAS</small></span>
+      <span><strong>三国时空</strong><small>演义地图</small></span>
     </a>
-    <div class="source-badge"><span class="live-dot"></span><span>119 章 · 原文驱动</span></div>
-    <p class="nav-caption">探索工作台 <span>EXPLORE</span></p>
+    <div class="source-badge"><span class="live-dot"></span><span>原著 119 章</span></div>
+    <p class="nav-caption">全书导航</p>
     <button id="menu-toggle" class="menu-toggle" aria-label="打开导航" aria-controls="main-nav" aria-expanded="false">☰</button>
     <nav id="main-nav" aria-label="主导航">
-      <button class="nav-item active" data-page="overview" aria-current="page"><svg class="icon"><use href="#icon-map"/></svg><span>时空总览</span><small>01</small></button>
-      <button class="nav-item" data-page="reader"><svg class="icon"><use href="#icon-book"/></svg><span>原著阅读</span><small>02</small></button>
-      <button class="nav-item" data-page="people"><svg class="icon"><use href="#icon-route"/></svg><span>人物行踪</span><small>03</small></button>
-      <button class="nav-item" data-page="analysis"><svg class="icon"><use href="#icon-swords"/></svg><span>战争分析</span><small>04</small></button>
-      <button class="nav-item" data-page="places"><svg class="icon"><use href="#icon-pin"/></svg><span>历史地名</span><small>05</small></button>
-      <button class="nav-item" data-page="network"><svg class="icon"><use href="#icon-network"/></svg><span>知识网络</span><small>06</small></button>
-      <button class="nav-item" data-page="findings"><svg class="icon"><use href="#icon-chart"/></svg><span>研究发现</span><small>07</small></button>
-      <button class="nav-item" data-page="assistant"><svg class="icon"><use href="#icon-search"/></svg><span>地图问答</span><small>08</small></button>
+      <button class="nav-item active" data-page="overview" aria-current="page"><svg class="icon"><use href="#icon-map"/></svg><span>时空总览</span></button>
+      <button class="nav-item" data-page="reader"><svg class="icon"><use href="#icon-book"/></svg><span>原著阅读</span></button>
+      <button class="nav-item" data-page="people"><svg class="icon"><use href="#icon-route"/></svg><span>人物行踪</span></button>
+      <button class="nav-item" data-page="analysis"><svg class="icon"><use href="#icon-swords"/></svg><span>战争分析</span></button>
+      <button class="nav-item" data-page="places"><svg class="icon"><use href="#icon-pin"/></svg><span>历史地名</span></button>
+      <button class="nav-item" data-page="network"><svg class="icon"><use href="#icon-network"/></svg><span>知识网络</span></button>
+      <button class="nav-item" data-page="findings"><svg class="icon"><use href="#icon-chart"/></svg><span>研究发现</span></button>
+      <button class="nav-item" data-page="assistant"><svg class="icon"><use href="#icon-search"/></svg><span>地图问答</span></button>
     </nav>
-    <div class="sidebar-note"><svg class="icon"><use href="#icon-compass"/></svg><p>以文为据，以图见史。</p><span>在字里行间，发现叙事的山河。</span><a href="/docs/FINAL_PROJECT_REPORT.md" target="_blank" rel="noopener">了解数据与方法 <span aria-hidden="true">↗</span></a></div>
+    <div class="sidebar-note"><svg class="icon"><use href="#icon-compass"/></svg><p>关于这些地图</p><span>位置来自原文提及与历史地名库匹配，未唯一匹配的不标坐标。</span><a href="/docs/FINAL_PROJECT_REPORT.md" target="_blank" rel="noopener">了解数据与方法 <span aria-hidden="true">↗</span></a></div>
     <div class="header-meta"><span class="live-dot"></span><div><span class="meta-key">站点数据</span><span id="load-status" role="status">正在载入站点数据…</span></div></div>
   </header>
 
   <div class="workspace-bar"><div class="workspace-breadcrumb"><span>三国演义</span><span aria-hidden="true">/</span><strong id="current-page-label">时空总览</strong></div><div class="workspace-meta"><span><svg class="icon"><use href="#icon-check"/></svg> 原文可溯</span><span class="workspace-offline"><span class="live-dot"></span>离线探索</span><a href="https://github.com/ANXU-CRAZY/sanguo_map" target="_blank" rel="noopener" aria-label="打开项目 GitHub 仓库">GitHub ↗</a></div></div>
   <main id="workspace-main" tabindex="-1">
-    <div id="app-loading" class="loading-banner" role="status"><span class="loading-spinner" aria-hidden="true"></span><div><strong>正在展开这卷山河</strong><span id="loading-message">正在载入内置原文、地名与地图图层…</span></div><button id="load-retry" class="secondary-button" hidden>重新加载</button></div>
+    <div id="app-loading" class="loading-banner" role="status"><span class="loading-spinner" aria-hidden="true"></span><div><strong>正在加载本地数据</strong><span id="loading-message">正在载入内置原文、地名与地图图层…</span></div><button id="load-retry" class="secondary-button" hidden>重新加载</button></div>
     <section class="page active" id="page-overview">
       <div class="page-heading">
-        <div><p class="eyebrow"><span class="eyebrow-line"></span> A LITERARY ATLAS OF THE THREE KINGDOMS</p><h1>在字里行间，遇见三国<span class="heading-period">。</span></h1><p class="lede">以原文章节为线索，探索人物、地名与事件的空间关联。</p></div>
+        <div><p class="eyebrow"><span class="eyebrow-line"></span>以原文为线索</p><h1>三国演义时空地图</h1><p class="lede">按章节查看地点、人物行踪与战争记录；每个位置都附原文出处。</p></div>
         <a class="hero-link" href="#reader"><svg class="icon"><use href="#icon-book"/></svg> 翻开原著 <svg class="icon"><use href="#icon-arrow"/></svg></a>
       </div>
       <div class="stat-grid" id="overview-stats"></div>
       <div class="overview-grid">
         <section class="panel map-panel">
           <div class="panel-head map-tools">
-            <div><h2><svg class="icon"><use href="#icon-map"/></svg>叙事地图 <span class="subtle-tag">空间探索</span></h2><p>古地名、事件与原文，在这里相遇</p></div>
+            <div><h2><svg class="icon"><use href="#icon-map"/></svg>叙事地图 <span class="subtle-tag">空间探索</span></h2><p>古地名、事件与原文对照</p></div>
             <div class="map-controls">
               <label>候选类型<select id="event-filter"><option value="all">全部类型</option><option value="war">战争</option><option value="movement">行军 / 移动</option><option value="politics">政治</option><option value="alliance">结盟</option><option value="appointment">任职</option><option value="death">死亡</option></select></label>
               <label>事件人物<select id="person-filter"><option value="all">所有人物</option></select></label>
@@ -75,13 +75,13 @@
               <button id="overview-reset" class="icon-button" title="恢复地图初始视野" aria-label="恢复地图初始视野"><svg class="icon"><use href="#icon-reset"/></svg></button>
             </div>
           </div>
-          <div class="map-stage"><div id="overview-map" class="map-canvas" role="application" aria-label="历史地名候选互动地图"></div><div class="map-inscription" aria-hidden="true"><span>三国叙事图景</span><small>PLACES BETWEEN THE LINES</small></div><div class="map-compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 20 32"><path d="M10 1 17 29 10 23 3 29Z" fill="none" stroke="currentColor"/><path d="M10 1v22l7 6Z" fill="currentColor"/></svg></div></div>
+          <div class="map-stage"><div id="overview-map" class="map-canvas" role="application" aria-label="历史地名候选互动地图"></div><div class="map-inscription" aria-hidden="true"><span>三国地图</span><small>原文地点</small></div><div class="map-compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 20 32"><path d="M10 1 17 29 10 23 3 29Z" fill="none" stroke="currentColor"/><path d="M10 1v22l7 6Z" fill="currentColor"/></svg></div></div>
           <div class="map-legend"><span><i class="legend-dot war-dot"></i>战争候选</span><span><i class="legend-dot place-dot"></i>历史库坐标</span><span><i class="legend-dot modern-dot"></i>现代参照坐标</span><label class="label-toggle"><input id="place-label-toggle" type="checkbox" checked>古地名标注</label><span class="legend-note">标签保留原文古地名；现代行政边界仅作方位参照。筛选作用于事件，地名为累计背景点。</span></div>
-          <div class="timeline-control"><div class="timeline-label"><div><span class="timeline-kicker">叙事时间轴</span><span id="timeline-chapter-title" class="timeline-chapter-title"></span></div><strong id="chapter-value">第 1 / 119 章</strong></div><div class="timeline-actions"><button id="chapter-prev" type="button" title="上一章" aria-label="上一章">‹</button><input id="chapter-range" type="range" min="1" max="119" value="1" aria-label="小说章节时间轴"><button id="chapter-next" type="button" title="下一章" aria-label="下一章">›</button><select id="chapter-speed" aria-label="章节播放速度"><option value="1400">慢速</option><option value="720" selected>标准</option><option value="400">快速</option></select><button id="chapter-play" class="chapter-play" type="button" aria-pressed="false">▶ 逐章播放</button></div><div class="timeline-ends"><span>开篇 · 001</span><span>119 · 三分归一统</span></div><p id="map-dynamic-status" class="map-dynamic-status" aria-live="polite"></p></div>
+          <div class="timeline-control"><div class="timeline-label"><div><span class="timeline-kicker">叙事时间轴</span><span id="timeline-chapter-title" class="timeline-chapter-title"></span></div><strong id="chapter-value">第 1 / 119 章</strong></div><div class="timeline-actions"><button id="chapter-prev" type="button" title="上一章" aria-label="上一章">‹</button><input id="chapter-range" type="range" min="1" max="119" value="1" aria-label="小说章节时间轴"><button id="chapter-next" type="button" title="下一章" aria-label="下一章">›</button><select id="chapter-speed" aria-label="章节播放速度"><option value="1400">慢速</option><option value="720" selected>标准</option><option value="400">快速</option></select><button id="chapter-play" class="chapter-play" type="button" aria-pressed="false">▶ 逐章播放</button></div><div class="timeline-ends"><span>第 1 章 开篇</span><span>第 119 章 三分归一统</span></div><p id="map-dynamic-status" class="map-dynamic-status" aria-live="polite"></p></div>
         </section>
         <aside class="panel detail-panel">
-          <div class="panel-head"><div><p class="eyebrow">THE WORDS BEHIND THE MAP</p><h2>原文证据</h2></div><span class="pill" id="selection-kind">待选择</span></div>
-          <div id="selection-content" class="empty-state evidence-empty"><div class="evidence-illustration" aria-hidden="true"><svg viewBox="0 0 120 94" fill="none"><path d="M25 27h48l14 14v42H25Z" fill="#f9f7f0" stroke="#b7c6b2"/><path d="M73 27v15h14M36 53h38M36 62h32M36 71h20" stroke="#b7c6b2"/><circle cx="76" cy="29" r="21" fill="#f0f3eb" stroke="#7d9a86"/><path d="m85 20-5 14-14 5 5-14 14-5Z" stroke="#527960"/><path d="M16 48h9m61 17h15M47 15v7m-3-3h6" stroke="#b8aa82"/></svg></div><h3>一处地名，一段往事</h3><p>点击地图点位或下方叙事线索，<br>回到文字发生的地方。</p></div>
+          <div class="panel-head"><div><p class="eyebrow">原文出处</p><h2>原文证据</h2></div><span class="pill" id="selection-kind">待选择</span></div>
+          <div id="selection-content" class="empty-state evidence-empty"><div class="evidence-illustration" aria-hidden="true"><svg viewBox="0 0 120 94" fill="none"><path d="M25 27h48l14 14v42H25Z" fill="#f9f7f0" stroke="#b7c6b2"/><path d="M73 27v15h14M36 53h38M36 62h32M36 71h20" stroke="#b7c6b2"/><circle cx="76" cy="29" r="21" fill="#f0f3eb" stroke="#7d9a86"/><path d="m85 20-5 14-14 5 5-14 14-5Z" stroke="#527960"/><path d="M16 48h9m61 17h15M47 15v7m-3-3h6" stroke="#b8aa82"/></svg></div><h3>点一个地名</h3><p>地图点位和下面的叙事线索都能点开，<br>右侧会显示对应的原文。</p></div>
           <div class="panel-divider"></div>
           <div class="side-list-head"><h3><span class="section-dot"></span>本章叙事线索</h3><span id="chapter-event-count">0 条</span></div>
           <div id="chapter-event-list" class="compact-list"></div>
@@ -91,61 +91,61 @@
     </section>
 
     <section class="page" id="page-reader">
-      <div class="page-heading compact-heading"><div><p class="eyebrow">SOURCE TEXT · 119 CHAPTERS</p><h1>原著阅读与全文检索</h1><p class="lede">显示用户提供的 EPUB 转换文本；保留原始章名和 001–119 稳定顺序。</p></div></div>
+      <div class="page-heading compact-heading"><div><p class="eyebrow">原著文本</p><h1>原著阅读与全文检索</h1><p class="lede">显示用户提供的 EPUB 转换文本；保留原始章名和 001–119 稳定顺序。</p></div></div>
       <div class="reader-layout">
-        <aside class="panel chapter-sidebar"><div class="panel-head"><div><p class="eyebrow">TABLE OF CONTENTS</p><h2>章节目录</h2></div><span class="pill" id="reader-chapter-count">119 章</span></div><div class="chapter-search"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="chapter-search" type="search" aria-label="查找章节序号或章名" placeholder="输入序号或章名"></div><div id="chapter-list" class="chapter-list"></div></aside>
+        <aside class="panel chapter-sidebar"><div class="panel-head"><div><p class="eyebrow">目录</p><h2>章节目录</h2></div><span class="pill" id="reader-chapter-count">119 章</span></div><div class="chapter-search"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="chapter-search" type="search" aria-label="查找章节序号或章名" placeholder="输入序号或章名"></div><div id="chapter-list" class="chapter-list"></div></aside>
         <section class="panel reader-panel"><div class="reader-toolbar"><div class="reader-title-group"><p id="reader-chapter-id" class="eyebrow"></p><h2 id="reader-title">选择一章</h2></div><div class="reader-search"><label class="sr-only" for="text-search">全文检索</label><input id="text-search" type="search" placeholder="搜索原文关键词…"><button id="search-button"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>检索</button><button id="clear-text-search" class="icon-button" aria-label="清除全文检索" title="清除全文检索" disabled><svg class="icon"><use href="#icon-close"/></svg></button></div></div><div class="reading-settings"><span>原文阅读</span><div class="font-controls"><span>字号</span><button id="reader-font-smaller" aria-label="缩小正文字号">A−</button><output id="reader-font-value">18</output><button id="reader-font-larger" aria-label="放大正文字号">A＋</button></div></div><div id="search-results" class="search-results" aria-live="polite"></div><article id="reader-text" class="reader-text"><p class="empty-state">章节正文将在此显示。</p></article><details class="reader-source"><summary>查看本章原文来源</summary><p id="reader-source-file"></p></details><div class="reader-pagination"><button id="reader-prev" class="secondary-button"><span aria-hidden="true">‹</span> 上一章</button><span id="reader-position"></span><button id="reader-next" class="secondary-button">下一章 <span aria-hidden="true">›</span></button></div></section>
       </div>
     </section>
 
     <section class="page" id="page-people">
-      <div class="page-heading"><div><p class="eyebrow">CHARACTER · PLACE CO-MENTIONS</p><h1>人物活动的叙事顺序</h1><p class="lede">同段人物与地点共现用于生成候选活动节点，不等同于实际到访记录。</p></div></div>
+      <div class="page-heading"><div><p class="eyebrow">人物与地点</p><h1>人物活动的叙事顺序</h1><p class="lede">同段人物与地点共现用于生成候选活动节点，不等同于实际到访记录。</p></div></div>
       <div class="people-toolbar panel"><span id="track-monogram" class="person-monogram" aria-hidden="true">人</span><label for="track-person">选择人物<select id="track-person"></select></label><span class="pill" id="track-status" aria-live="polite">正在生成单人轨迹</span><div class="track-mode" role="group" aria-label="轨迹模式"><button data-track-mode="single" aria-pressed="true">单人轨迹</button><button data-track-mode="compare" aria-pressed="false">多人对比</button></div></div>
       <fieldset id="track-compare" class="panel track-compare" hidden><legend>选择对比人物 · 最多 4 人</legend><div id="track-compare-options"></div><p id="track-compare-hint" class="caption" role="status">每人独立连线，使用同一原文章节进度。</p></fieldset>
-      <div class="people-grid"><section class="panel"><div class="panel-head"><div><p class="eyebrow">PEOPLE · NARRATIVE PLAYBACK</p><h2 id="track-map-title">人物叙事轨迹</h2></div><button id="track-reset" class="icon-button" title="查看所选人物完整轨迹" aria-label="查看所选人物完整轨迹"><svg class="icon"><use href="#icon-reset"/></svg></button></div><div class="track-player"><div class="track-player-heading"><div><p class="eyebrow">NARRATIVE PLAYBACK · 原文顺序</p><strong id="track-chapter-label">完整轨迹</strong><p id="track-chapter-title"></p></div><span id="track-play-state" class="pill" role="status">完整视图</span></div>
+      <div class="people-grid"><section class="panel"><div class="panel-head"><div><p class="eyebrow">人物行踪</p><h2 id="track-map-title">人物叙事轨迹</h2></div><button id="track-reset" class="icon-button" title="查看所选人物完整轨迹" aria-label="查看所选人物完整轨迹"><svg class="icon"><use href="#icon-reset"/></svg></button></div><div class="track-player"><div class="track-player-heading"><div><p class="eyebrow">按原文顺序</p><strong id="track-chapter-label">完整轨迹</strong><p id="track-chapter-title"></p></div><span id="track-play-state" class="pill" role="status">完整视图</span></div>
       <label class="sr-only" for="track-range">轨迹章节进度</label><input id="track-range" type="range" min="1" max="119" value="119">
       <div class="track-play-controls"><button id="track-step-back" class="icon-button" aria-label="轨迹上一章">‹</button><button id="track-play" class="primary-button" aria-pressed="false">▶ 播放轨迹</button><button id="track-step-next" class="icon-button" aria-label="轨迹下一章">›</button><label class="track-speed">倍速<select id="track-speed" aria-label="轨迹播放速度"><option value="1400">0.5×</option><option value="700" selected>1×</option><option value="350">2×</option><option value="175">4×</option></select></label><button id="track-restart" class="text-button">从头开始</button><label class="track-follow"><input id="track-follow" type="checkbox">跟随最新证据</label></div></div><div id="track-map" class="map-canvas" aria-label="人物叙事地点地图"></div>
-      <div id="track-legend" class="track-legend"></div><p class="caption">播放按源文件章节顺序展开；亮环标记各人物最近一条地点证据，不表示此刻真实位置。每个点来自人物与地名的同段共现，标签保留原文古地名词面。连线按章节顺序表示叙事地点序列，不证明人物实际到访或行军路线；点击节点可查看原文出处。</p></section><section class="panel track-evidence-panel"><div class="panel-head"><div><p class="eyebrow">SOURCE LINKS</p><h2>叙事地点与出处</h2></div></div><div id="track-records" class="compact-list tall-list"></div><div class="record-pagination"><button id="track-prev-record" class="icon-button" aria-label="上一个叙事地点">‹</button><span id="track-record-position">选择一条地点证据</span><button id="track-next-record" class="icon-button" aria-label="下一个叙事地点">›</button></div></section></div>
+      <div id="track-legend" class="track-legend"></div><p class="caption">播放按源文件章节顺序展开；亮环标记各人物最近一条地点证据，不表示此刻真实位置。每个点来自人物与地名的同段共现，标签保留原文古地名词面。连线按章节顺序表示叙事地点序列，不证明人物实际到访或行军路线；点击节点可查看原文出处。</p></section><section class="panel track-evidence-panel"><div class="panel-head"><div><p class="eyebrow">原文链接</p><h2>叙事地点与出处</h2></div></div><div id="track-records" class="compact-list tall-list"></div><div class="record-pagination"><button id="track-prev-record" class="icon-button" aria-label="上一个叙事地点">‹</button><span id="track-record-position">选择一条地点证据</span><button id="track-next-record" class="icon-button" aria-label="下一个叙事地点">›</button></div></section></div>
     </section>
 
     <section class="page" id="page-analysis">
-      <div class="page-heading"><div><p class="eyebrow">SPATIAL ANALYSIS · EXPLORATORY</p><h1>战争事件的空间探索</h1><p class="lede">从战争触发词、同段地名与唯一匹配坐标出发，观察小说叙事的空间分布。</p></div></div>
+      <div class="page-heading"><div><p class="eyebrow">空间分布</p><h1>战争事件的空间探索</h1><p class="lede">从战争触发词、同段地名与唯一匹配坐标出发，观察小说叙事的空间分布。</p></div></div>
       <div class="notice-bar warning"><strong>方法限制</strong><span>热度表示小说中被规则识别的段落候选密度，不能解释为真实历史战争频率。战场缓冲半径是分析参数，不是史料给出的影响范围。</span></div>
-      <div class="analysis-grid"><section class="panel"><div class="panel-head"><div><p class="eyebrow">GAUSSIAN KERNEL</p><h2>战争候选核密度</h2></div><span id="kde-status" class="pill">读取中</span></div><div class="analysis-layer-tools"><span>叠加图层</span><label><input id="analysis-density" type="checkbox" checked>核密度</label><label><input id="analysis-buffers" type="checkbox" checked>缓冲区</label><label><input id="analysis-events" type="checkbox" checked>事件点</label></div><div id="analysis-map" class="map-canvas analysis-map"></div><div class="legend-scale"><span>候选密度 · 低</span><i></i><span>高</span></div><p id="kde-caption" class="caption"></p></section><section class="panel"><div class="panel-head"><div><p class="eyebrow">LOCAL AEQD · METRES</p><h2>战场多尺度缓冲</h2></div></div><div id="buffer-list" class="buffer-list"></div><p class="caption">缓冲多边形在以点位为中心的局部 AEQD 米制投影中构造；范围内事件数以 WGS84 椭球测地距离计算。</p></section></div>
-      <div class="panel analysis-table-panel"><div class="panel-head"><div><p class="eyebrow">INPUT ACCOUNTING</p><h2>参与分析的真实记录</h2></div></div><div id="analysis-accounting" class="accounting-grid"></div></div>
+      <div class="analysis-grid"><section class="panel"><div class="panel-head"><div><p class="eyebrow">核密度估测</p><h2>战争候选核密度</h2></div><span id="kde-status" class="pill">读取中</span></div><div class="analysis-layer-tools"><span>叠加图层</span><label><input id="analysis-density" type="checkbox" checked>核密度</label><label><input id="analysis-buffers" type="checkbox" checked>缓冲区</label><label><input id="analysis-events" type="checkbox" checked>事件点</label></div><div id="analysis-map" class="map-canvas analysis-map"></div><div class="legend-scale"><span>候选密度 · 低</span><i></i><span>高</span></div><p id="kde-caption" class="caption"></p></section><section class="panel"><div class="panel-head"><div><p class="eyebrow">缓冲范围</p><h2>战场多尺度缓冲</h2></div></div><div id="buffer-list" class="buffer-list"></div><p class="caption">缓冲多边形在以点位为中心的局部 AEQD 米制投影中构造；范围内事件数以 WGS84 椭球测地距离计算。</p></section></div>
+      <div class="panel analysis-table-panel"><div class="panel-head"><div><p class="eyebrow">统计口径</p><h2>参与分析的真实记录</h2></div></div><div id="analysis-accounting" class="accounting-grid"></div></div>
     </section>
 
     <section class="page" id="page-places">
-      <div class="page-heading"><div><p class="eyebrow">TOPONYM · CANDIDATE · MED</p><h1>历史地名探索</h1><p class="lede">地名来自原文与冻结 His-Geo CHGIS 地名志精确表面匹配；一名多址保留为候选。</p></div></div>
-      <section class="panel place-explorer"><div class="explorer-tools"><div class="place-search-field"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="place-search" type="search" aria-label="检索地名、候选编号或匹配状态" placeholder="检索地名、候选编号或匹配状态…"></div><div class="filter-tabs" role="group" aria-label="地名匹配状态筛选"><button class="filter-pill active" data-place-filter="all" aria-pressed="true">全部</button><button class="filter-pill" data-place-filter="OK" aria-pressed="false">唯一坐标</button><button class="filter-pill" data-place-filter="MULTIPLE_MATCHES" aria-pressed="false">多候选</button><button class="filter-pill" data-place-filter="NO_MATCH" aria-pressed="false">未匹配</button><button class="filter-pill" data-place-filter="NOT_RUN_LIMIT" aria-pressed="false">未运行</button></div></div><div class="table-summary"><span id="place-result-summary" aria-live="polite"></span><span>MED = 最大误差距离 · 点击一行查看原文</span></div><div id="place-table" class="place-table" role="region" aria-label="地名与坐标清单" tabindex="0"></div><div class="table-pagination"><span id="place-page-summary"></span><div><button id="place-page-prev" class="secondary-button">‹ 上一页</button><button id="place-page-next" class="secondary-button">下一页 ›</button></div></div></section>
+      <div class="page-heading"><div><p class="eyebrow">地名匹配</p><h1>历史地名探索</h1><p class="lede">地名来自原文与冻结 His-Geo CHGIS 地名志精确表面匹配；一名多址保留为候选。</p></div></div>
+      <section class="panel place-explorer"><div class="explorer-tools"><div class="place-search-field"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="place-search" type="search" aria-label="检索地名、候选编号或匹配状态" placeholder="检索地名、候选编号或匹配状态…"></div><div class="filter-tabs" role="group" aria-label="地名匹配状态筛选"><button class="filter-pill active" data-place-filter="all" aria-pressed="true">全部</button><button class="filter-pill" data-place-filter="OK" aria-pressed="false">唯一坐标</button><button class="filter-pill" data-place-filter="MULTIPLE_MATCHES" aria-pressed="false">多候选</button><button class="filter-pill" data-place-filter="NO_MATCH" aria-pressed="false">未匹配</button><button class="filter-pill" data-place-filter="NOT_RUN_LIMIT" aria-pressed="false">未运行</button></div></div><div class="table-summary"><span id="place-result-summary" aria-live="polite"></span><span>MED 为最大误差距离；点击一行查看原文</span></div><div id="place-table" class="place-table" role="region" aria-label="地名与坐标清单" tabindex="0"></div><div class="table-pagination"><span id="place-page-summary"></span><div><button id="place-page-prev" class="secondary-button">‹ 上一页</button><button id="place-page-next" class="secondary-button">下一页 ›</button></div></div></section>
     </section>
 
     <section class="page" id="page-network">
-      <div class="page-heading"><div><p class="eyebrow">CO-MENTION GRAPH · PROVENANCE LINKS</p><h1>时空知识网络</h1><p class="lede">边表示同一事件候选段落中的文本共现，不代表已证实参与、亲属或政治关系。</p></div></div>
-      <div class="network-layout"><section class="panel graph-panel"><div class="panel-head"><div><p class="eyebrow">NODES · PARAGRAPHS · SOURCES</p><h2>人物—事件—地点候选关联</h2></div><button id="network-clear" class="text-button" hidden>取消高亮</button></div><div class="graph-guide">选择节点，高亮它与原文事件的关联；键盘 Tab 可定位节点。</div><div id="network-graph" class="network-graph"></div><div class="graph-legend"><span><i class="person-key"></i>人物</span><span><i class="event-key"></i>事件段落</span><span><i class="place-key"></i>地名</span></div></section><aside class="panel"><div class="panel-head"><div><p class="eyebrow">NODE EVIDENCE</p><h2>节点详情</h2></div></div><div id="network-detail" class="empty-state"><svg class="icon empty-network-icon" aria-hidden="true"><use href="#icon-network"/></svg><h3>从一个节点开始</h3><p>选择人物、事件或地名，<br>查看它们的原文关联。</p></div></aside></div>
+      <div class="page-heading"><div><p class="eyebrow">共现关系</p><h1>时空知识网络</h1><p class="lede">边表示同一事件候选段落中的文本共现，不代表已证实参与、亲属或政治关系。</p></div></div>
+      <div class="network-layout"><section class="panel graph-panel"><div class="panel-head"><div><p class="eyebrow">节点与出处</p><h2>人物—事件—地点候选关联</h2></div><button id="network-clear" class="text-button" hidden>取消高亮</button></div><div class="graph-guide">选择节点，高亮它与原文事件的关联；键盘 Tab 可定位节点。</div><div id="network-graph" class="network-graph"></div><div class="graph-legend"><span><i class="person-key"></i>人物</span><span><i class="event-key"></i>事件段落</span><span><i class="place-key"></i>地名</span></div></section><aside class="panel"><div class="panel-head"><div><p class="eyebrow">节点出处</p><h2>节点详情</h2></div></div><div id="network-detail" class="empty-state"><svg class="icon empty-network-icon" aria-hidden="true"><use href="#icon-network"/></svg><h3>从一个节点开始</h3><p>选择人物、事件或地名，<br>查看它们的原文关联。</p></div></aside></div>
     </section>
 
     <section class="page" id="page-findings">
-      <div class="page-heading"><div><p class="eyebrow">OBSERVATIONS · TRACEABLE · PROVISIONAL</p><h1>可核验的研究观察</h1><p class="lede">本页呈现数据覆盖与规则结果，不将叙事候选包装成历史发现。</p></div></div>
+      <div class="page-heading"><div><p class="eyebrow">数据说明</p><h1>数据覆盖与结果</h1><p class="lede">本页呈现数据覆盖与规则结果，不将叙事候选包装成历史发现。</p></div></div>
       <div id="findings-summary" class="findings-grid"></div>
-      <div class="panel"><div class="panel-head"><div><p class="eyebrow">EVIDENCE FIRST</p><h2>当前可以回答与不能回答的问题</h2></div></div><div class="finding-columns"><div><h3>当前数据支持</h3><ul id="supported-questions"></ul></div><div><h3>当前数据不支持</h3><ul id="unsupported-questions"></ul></div></div></div>
-      <div class="panel source-card"><div><p class="eyebrow">SOURCE SNAPSHOT</p><h2>数据与算法版本</h2></div><div id="source-snapshot"></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>当前可以回答与不能回答的问题</h2></div></div><div class="finding-columns"><div><h3>当前数据支持</h3><ul id="supported-questions"></ul></div><div><h3>当前数据不支持</h3><ul id="unsupported-questions"></ul></div></div></div>
+      <div class="panel source-card"><div><p class="eyebrow">版本信息</p><h2>数据与算法版本</h2></div><div id="source-snapshot"></div></div>
     </section>
 
     <section class="page" id="page-assistant">
-      <div class="page-heading"><div><p class="eyebrow">MAP ASSISTANT · LOCAL EVIDENCE</p><h1>从地图里，问一段三国</h1><p class="lede">问地名、找人物足迹、比较叙事交集。回答来自本地 119 章与地名志结果，每一条观察都能回到原文。</p></div></div>
-      <div class="assistant-layout"><section class="panel assistant-chat"><div class="panel-head"><div><p class="eyebrow">有出处的地图问答</p><h2>三国地图助手</h2></div><span class="pill">离线检索分析</span></div><p class="caption">当前为本地规则与数据检索助手，非大模型推理；不联网、不产生 API 费用。叙事统计用于发现线索，不等同于真实历史结论。</p><div id="assistant-messages" class="assistant-messages" role="log" aria-label="地图问答记录" aria-live="polite"><article class="assistant-answer"><p>想从哪里开始？可以问“洛阳有什么故事”“刘备和曹操有哪些共同地名”，或“地图里有什么有趣的现象”。</p></article></div><form id="assistant-form"><label class="sr-only" for="assistant-input">询问地图数据</label><textarea id="assistant-input" rows="2" maxlength="500" placeholder="例如：刘备和曹操有哪些共同地名？"></textarea><div class="assistant-compose"><span>Enter 发送 · Shift+Enter 换行</span><button class="primary-button" type="submit">询问地图 ↗</button></div></form></section><aside class="panel assistant-suggestions"><p class="eyebrow">EXPLORE THE NARRATIVE</p><h2>试着问一问</h2><button data-ask="洛阳有什么故事？">洛阳在小说里扮演什么角色？</button><button data-ask="刘备和曹操有哪些共同地名？">两条人物线索在哪里交汇？</button><button data-ask="刘备的轨迹经过哪些地方？">沿刘备的叙事地点走一遍</button><button data-ask="地图里有什么有趣的现象？">发现地图里隐藏的叙事线索</button><button data-ask="哪些地名出现得最多？">小说最常写到哪些地方？</button><div class="evidence-note">数字仅统计当前文本与规则提取记录。共现不代表会面、驻扎或实际到访；未定位地名也会保留文本证据。</div></aside></div>
+      <div class="page-heading"><div><h1>地图问答</h1><p class="lede">问地名、找人物足迹、比较叙事交集。回答来自本地 119 章与地名志结果，每一条观察都能回到原文。</p></div></div>
+      <div class="assistant-layout"><section class="panel assistant-chat"><div class="panel-head"><div><p class="eyebrow">有出处的地图问答</p><h2>三国地图助手</h2></div><span class="pill">离线检索分析</span></div><p class="caption">当前为本地规则与数据检索助手，非大模型推理；不联网、不产生 API 费用。叙事统计用于发现线索，不等同于真实历史结论。</p><div id="assistant-messages" class="assistant-messages" role="log" aria-label="地图问答记录" aria-live="polite"><article class="assistant-answer"><p>想从哪里开始？可以问“洛阳有什么故事”“刘备和曹操有哪些共同地名”，或“地图里有什么有趣的现象”。</p></article></div><form id="assistant-form"><label class="sr-only" for="assistant-input">询问地图数据</label><textarea id="assistant-input" rows="2" maxlength="500" placeholder="例如：刘备和曹操有哪些共同地名？"></textarea><div class="assistant-compose"><span>Enter 发送 · Shift+Enter 换行</span><button class="primary-button" type="submit">询问地图 ↗</button></div></form></section><aside class="panel assistant-suggestions"><h2>试着问一问</h2><button data-ask="洛阳有什么故事？">洛阳在小说里扮演什么角色？</button><button data-ask="刘备和曹操有哪些共同地名？">两条人物线索在哪里交汇？</button><button data-ask="刘备的轨迹经过哪些地方？">沿刘备的叙事地点走一遍</button><button data-ask="地图里有什么有趣的现象？">发现地图里隐藏的叙事线索</button><button data-ask="哪些地名出现得最多？">小说最常写到哪些地方？</button><div class="evidence-note">数字仅统计当前文本与规则提取记录。共现不代表会面、驻扎或实际到访；未定位地名也会保留文本证据。</div></aside></div>
     </section>
-    <dialog id="place-profile" class="place-profile" aria-labelledby="place-profile-title"><header><div><p class="eyebrow">PLACE DOSSIER · 原文地名档案</p><h2 id="place-profile-title"></h2></div><button id="place-profile-close" class="icon-button" aria-label="关闭地点档案">×</button></header><div id="place-profile-body"></div></dialog>
+    <dialog id="place-profile" class="place-profile" aria-labelledby="place-profile-title"><header><div><p class="eyebrow">地名档案</p><h2 id="place-profile-title"></h2></div><button id="place-profile-close" class="icon-button" aria-label="关闭地点档案">×</button></header><div id="place-profile-body"></div></dialog>
   </main>
 
-  <footer><span>三国时空 · 本地科研原型</span><span>小说叙事 ≠ 历史事实 · 所有位置均保留来源与审查状态</span><a href="/docs/FINAL_PROJECT_REPORT.md">项目方法与质量报告</a></footer>
+  <footer><span>三国演义时空地图 · 本地运行</span><span>小说叙事 ≠ 历史事实 · 所有位置均保留来源与审查状态</span><a href="/docs/FINAL_PROJECT_REPORT.md">项目方法与质量报告</a></footer>
   <div id="toast" role="status" aria-live="polite"></div>
   <button id="back-top" class="back-top" aria-label="返回页面顶部" title="返回顶部" hidden>↑</button>
   <script src="/frontend/assets/vendor/leaflet.js"></script>
-  <script src="/frontend/app.js?v=8"></script>
+  <script src="/frontend/app.js?v=9"></script>
   <script src="/frontend/tracks.js?v=7"></script>
   <script src="/frontend/map-assistant.js?v=7"></script>
-  <script src="/frontend/cockpit.js?v=7"></script>
+  <script src="/frontend/cockpit.js?v=8"></script>
 </body>
 </html>

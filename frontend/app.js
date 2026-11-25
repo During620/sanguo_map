@@ -132,7 +132,7 @@ function showPage(name, updateHash = true) {
   if (name !== "overview") stopChapterPlayback();
   if (name !== "people") stopTrackPlayback();
   $("current-page-label").textContent = PAGE_LABELS[name];
-  document.title = `${PAGE_LABELS[name]} · 三国时空`;
+  document.title = `${PAGE_LABELS[name]} · 三国演义时空地图`;
   document.querySelectorAll(".page").forEach(node => node.classList.toggle("active", node.id === `page-${name}`));
   document.querySelectorAll(".nav-item").forEach(node => {
     node.classList.toggle("active", node.dataset.page === name);
@@ -288,7 +288,7 @@ function renderChapterList() {
 function selectChapter(ordinal) {
   state.selectedChapter = Math.min(119, Math.max(1, Number(ordinal)));
   $("chapter-range").value = String(state.selectedChapter);
-  $("chapter-value").textContent = `第 ${state.selectedChapter} / 119 章`;
+  $("chapter-value").textContent = `第 ${state.selectedChapter} 章 / 共 119 章`;
   updateChapterPresentation();
   document.querySelectorAll(".chapter-item").forEach(node => {
     const selected = Number(node.dataset.chapterOrder) === state.selectedChapter;
@@ -352,7 +352,7 @@ function renderReaderChapter(ordinal, targetParagraph = null) {
   if (!chapter) return;
   state.selectedChapter = chapter.source_ordinal;
   $("chapter-range").value = String(state.selectedChapter);
-  $("chapter-value").textContent = `第 ${state.selectedChapter} / ${state.chapters.length} 章`;
+  $("chapter-value").textContent = `第 ${state.selectedChapter} 章 / 共 ${state.chapters.length} 章`;
   updateChapterPresentation();
   $("reader-chapter-id").textContent = `原文序号 ${String(chapter.source_ordinal).padStart(3,"0")} / ${state.chapters.length} · 保留源章名`;
   $("reader-source-file").textContent = chapter.source_filename;

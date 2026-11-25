@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "4C37553E280AE8ACBB933FA4910C980C",
-    "loaderId": "0980C6D07BE0E7C141E9D25B7F6DF544",
+    "frameId": "006E55956E1BA5B84896E09F69F97D22",
+    "loaderId": "BA150AC9C79AD932944BC49DC761BED6",
     "isDownload": false
   },
   "desktopOverview": {
@@ -117,15 +117,7 @@
   "externalRequests": [],
   "httpErrors": [
     {
-      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/geocodes.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/mentions.json",
+      "url": "http://127.0.0.1:8765/data/core.json",
       "status": 404
     },
     {
@@ -133,7 +125,15 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/core.json",
+      "url": "http://127.0.0.1:8765/data/mentions.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/geocodes.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
       "status": 404
     },
     {
