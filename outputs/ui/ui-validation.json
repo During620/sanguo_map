@@ -1,0 +1,328 @@
+{
+  "base_url": "http://127.0.0.1:8766/",
+  "checks": [
+    {
+      "name": "desktop: all eight pages, breadcrumb and active navigation",
+      "status": "PASS",
+      "evidence": {
+        "pages": 8,
+        "viewport": "1440x1000"
+      }
+    },
+    {
+      "name": "chapter navigation: boundaries, title, range and play/pause",
+      "status": "PASS",
+      "evidence": {
+        "first": 1,
+        "last": 119,
+        "playback_advanced": true
+      }
+    },
+    {
+      "name": "ancient place labels can be hidden and restored",
+      "status": "PASS",
+      "evidence": {
+        "visible_labels": 14
+      }
+    },
+    {
+      "name": "2024 administrative layers switch at province/city/county zooms",
+      "status": "PASS",
+      "evidence": {
+        "province": 42,
+        "city": 388,
+        "county": 2898
+      }
+    },
+    {
+      "name": "event evidence opens source text at the selected paragraph",
+      "status": "PASS",
+      "evidence": {
+        "highlighted_paragraph": "ch_001_p_0002"
+      }
+    },
+    {
+      "name": "full text search retains source text highlighting",
+      "status": "PASS",
+      "evidence": {
+        "query": "曹操",
+        "chapter_hits": 86
+      }
+    },
+    {
+      "name": "single-person tracks render independently and update on person change",
+      "status": "PASS",
+      "evidence": [
+        {
+          "name": "刘备",
+          "nodes": 35,
+          "locations": 19,
+          "lines": 1
+        },
+        {
+          "name": "曹操",
+          "nodes": 42,
+          "locations": 21,
+          "lines": 1
+        },
+        {
+          "name": "孙权",
+          "nodes": 29,
+          "locations": 11,
+          "lines": 1
+        }
+      ]
+    },
+    {
+      "name": "place search and keyboard selection open the correct evidence panel",
+      "status": "PASS",
+      "evidence": {
+        "place": "徐州",
+        "no_reference_error": true
+      }
+    },
+    {
+      "name": "knowledge network nodes display evidence",
+      "status": "PASS",
+      "evidence": {
+        "nodes": 72
+      }
+    },
+    {
+      "name": "leaving overview pauses background chapter playback",
+      "status": "PASS"
+    },
+    {
+      "name": "directory search and chapter paging preserve original source numbering",
+      "status": "PASS",
+      "evidence": {
+        "source_ordinal_65_original_title_prefix": "第一章",
+        "directory_records": 119
+      }
+    },
+    {
+      "name": "reader font changes real text size and persists after reload",
+      "status": "PASS",
+      "evidence": {
+        "before_px": 18,
+        "persisted_px": 19
+      }
+    },
+    {
+      "name": "search returns all matching chapters and jumps to the correct paragraph",
+      "status": "PASS",
+      "evidence": {
+        "matching_chapters": 86,
+        "correct_paragraph": true
+      }
+    },
+    {
+      "name": "place pagination, Chinese state search and empty reset work",
+      "status": "PASS",
+      "evidence": {
+        "page_size": 50,
+        "second_page_first_record": 51
+      }
+    },
+    {
+      "name": "chapter evidence follows event filters and fast playback",
+      "status": "PASS"
+    },
+    {
+      "name": "track evidence supports record stepping and full-view reset",
+      "status": "PASS"
+    },
+    {
+      "name": "analysis layer controls restore identical existing layer counts",
+      "status": "PASS",
+      "evidence": {
+        "rendered_layers": 97
+      }
+    },
+    {
+      "name": "network keyboard selection highlights neighbors and clears cleanly",
+      "status": "PASS"
+    },
+    {
+      "name": "cockpit map fills the workspace and panel/dock surfaces do not overlap",
+      "status": "PASS",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "map": {
+          "width": 1364,
+          "height": 936
+        },
+        "overlapping_panels": 0
+      }
+    },
+    {
+      "name": "scene panel collapses and focus mode restores via keyboard",
+      "status": "PASS"
+    },
+    {
+      "name": "quick search opens a named persons independent track",
+      "status": "PASS"
+    },
+    {
+      "name": "quick place search focuses the actual candidate and reopens evidence",
+      "status": "PASS",
+      "evidence": {
+        "dx": 0.0024677736809053386,
+        "dy": 0.008568899855454504,
+        "screen_offset_px": 0,
+        "period": "modern"
+      }
+    },
+    {
+      "name": "quick chapter search retains the source edition numbering",
+      "status": "PASS"
+    },
+    {
+      "name": "night and paper themes change painted basemaps without changing camera coordinates",
+      "status": "PASS",
+      "evidence": {
+        "theme_persistence": true,
+        "camera_unchanged": true,
+        "zoom_retains_theme": true
+      }
+    },
+    {
+      "name": "data layer toggles hide and restore identical existing candidate counts",
+      "status": "PASS",
+      "evidence": {
+        "original_candidates": 16,
+        "restored_candidates": 16
+      }
+    },
+    {
+      "name": "single playback: pause, rewind and source-bounded nodes",
+      "status": "PASS",
+      "evidence": {
+        "full_nodes": 35,
+        "chapter_5": {
+          "actual": 2,
+          "expected": 2,
+          "future": 0
+        },
+        "pause_stable": true
+      }
+    },
+    {
+      "name": "comparison: shared chapter clock with independent colored paths",
+      "status": "PASS",
+      "evidence": {
+        "people": 3,
+        "independent_lines": 3,
+        "no_cross_person_segments": true
+      }
+    },
+    {
+      "name": "comparison: four-person cap, empty selection and timer lifecycle",
+      "status": "PASS",
+      "evidence": {
+        "max_people": 4,
+        "empty_safe": true,
+        "page_exit_pauses": true,
+        "selection_change_pauses": true
+      }
+    },
+    {
+      "name": "place labels: direct click opens dossier with real source excerpts",
+      "status": "PASS",
+      "evidence": {
+        "place": "洛阳",
+        "paragraph": "ch_001_p_0005"
+      }
+    },
+    {
+      "name": "local assistant: factual counts, evidence and no unsupported history",
+      "status": "PASS",
+      "evidence": {
+        "luoyang_occurrences": 111,
+        "source_ids_valid": true,
+        "dynamic_map_action": true,
+        "unsupported_history_declined": true,
+        "place_comparison": true,
+        "event_candidates_labeled": true,
+        "html_escaped": true
+      }
+    },
+    {
+      "name": "tablet: eight pages without document overflow",
+      "status": "PASS",
+      "evidence": {
+        "pages": 8,
+        "viewport": "1024x900"
+      }
+    },
+    {
+      "name": "mobile: eight pages, accessible navigation and no document overflow",
+      "status": "PASS",
+      "evidence": {
+        "pages": 8,
+        "viewport": "390x844"
+      }
+    },
+    {
+      "name": "mobile menu closes with Escape",
+      "status": "PASS"
+    },
+    {
+      "name": "small mobile: eight pages fit a 320px viewport",
+      "status": "PASS",
+      "evidence": {
+        "pages": 8,
+        "viewport": "320x740"
+      }
+    },
+    {
+      "name": "mobile chapter speed, play and navigation controls do not overlap",
+      "status": "PASS",
+      "evidence": {
+        "viewports": [
+          390,
+          320
+        ],
+        "overlapping_controls": 0
+      }
+    },
+    {
+      "name": "mobile navigation dismisses when clicking outside",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile cockpit opens one panel at a time and keeps the map full size",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile timeline and quick search are reachable from the bottom tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile playback, comparison, dossiers and assistant fit 390px and 320px",
+      "status": "PASS",
+      "evidence": {
+        "widths": [
+          390,
+          320
+        ],
+        "playback_advanced": true,
+        "profile_question_roundtrip": true,
+        "overflow": false
+      }
+    },
+    {
+      "name": "offline rendering has no JavaScript errors, failed HTTP responses or external requests",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "failed_responses": [],
+  "external_requests": [],
+  "passed": 40,
+  "failed": 0,
+  "status": "PASS"
+}
