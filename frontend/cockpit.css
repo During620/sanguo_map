@@ -167,3 +167,20 @@ body.is-cockpit{overflow:hidden}body.is-cockpit main{padding:0;min-height:0}body
  .cockpit-world .timeline-actions button,.cockpit-world .timeline-actions select{height:40px}
  .cockpit-world .timeline-actions .chapter-play{height:40px}
 }
+
+/* —— 三国疆域图例与地形底图 —— */
+.territory-legend{display:flex;gap:12px;align-items:center;margin:-2px 0 10px;font-size:11px;color:var(--muted)}
+.territory-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.territory-note{margin-left:auto;font-size:10px;opacity:.72}
+.tk-wei{background:#6b8cae}
+.tk-shu{background:#b25b4a}
+.tk-wu{background:#5d7e5a}
+.tk-admin{background:none;border:1px dashed #9ea98f}
+[data-theme="night"] .terrain-overlay{filter:brightness(.72) saturate(.9) contrast(1.05)}
+[data-theme="night"] .map-canvas.leaflet-container{background:#0f1e26}
+.territory-label{font-family:var(--serif)}
+
+.map-canvas.leaflet-container{background:#efe3c9}
+
+/* 地图铺到底后，夜间主题给标题一层渐变底，保证对比度 */
+[data-theme="night"] .cockpit-heading{background:linear-gradient(180deg,rgba(9,20,27,.92) 0%,rgba(9,20,27,.72) 55%,rgba(9,20,27,0) 100%);padding:6px 12px 30px;margin:-6px -12px -30px;border-radius:14px}

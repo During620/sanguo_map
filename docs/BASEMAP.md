@@ -8,9 +8,15 @@
 
 ## 来源与许可
 
-- 中国边界：用户提供的 2024 省市县三级数据，审图号 `GS（2024）0650号`。该数据按原样保留来源与哈希；其提供者和许可边界独立于本项目代码。发布或镜像仓库前应核实数据来源的再分发条款。
+- 中国边界：用户提供的 2024 省市县三级数据，审图号 `GS（2024）0650号`。该数据按原样保留来源与哈希；其提供者和许可边界独立于本项目代码。发布或镜像仓库前应核实数据来源的再分发条款。**该图层现在默认隐藏**，仅在“图例 → 现代省界”开关打开时显示。
+- 地形晕渲：`frontend/data/historical/terrain_china.jpg`，由 `scripts/build_terrain_base.py` 从 AWS Terrain Tiles 的 SRTM / GMTED2010 公开高程数据生成（Terrarium 编码，公有领域），并非远程瓦片，页面只请求这一张本地图片。重新生成需要 numpy 与 Pillow。
+- 三国疆域：`frontend/data/historical/three_kingdoms_250.geojson`，取 250 年曹魏、蜀汉、东吴三块多边形，来自 Cliopatria（Seshat Global History Databank，CC BY 4.0，<https://github.com/Seshat-Global-History-Databank/cliopatria>），已抽稀到约 0.001° 精度、仅保留三国三条记录。**边界是示意性近似，不是测绘边界**，页面图例已注明。
 - 周边国界、水系：Natural Earth 1:10m，项目内源包、许可链接、版本和校验值见 `data/basemap/natural_earth/manifest.json`。Natural Earth 将其数据声明为 public domain，许可说明见 <https://www.naturalearthdata.com/about/terms-of-use/>。
-- 网页资源：`frontend/data/basemap/`。浏览器验收会检查六个本地图层请求，无远程底图请求。
+- 网页资源：`frontend/data/basemap/`、`frontend/data/historical/`。浏览器验收会检查本地图层请求，无远程底图请求。
+
+## 尚未完成
+
+- 州郡级边界与四色着色：目前只有三个政权面，没有州界。CHGIS 的州郡数据只允许学术非商业使用且不可再分发，若要用须在本地另行处理，不得提交到公开仓库。
 
 ## 重建与检查
 

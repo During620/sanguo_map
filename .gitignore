@@ -9,3 +9,4 @@ data/gazetteers/cache/
 .venv-*/
 outputs/logs/*.log
 dist/
+data/historical/_incoming/

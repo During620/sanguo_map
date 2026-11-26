@@ -1,16 +1,20 @@
 /* Independent Sanguo map workspace. Design reference: God's Eye View;
  * no upstream source, imagery, feeds, or provider integrations are bundled. */
-const cockpit = { sheet: null, evidenceOpen: true, sceneCollapsed: false, theme: "night", ready: false };
+const cockpit = { sheet: null, evidenceOpen: true, sceneCollapsed: false, theme: "paper", ready: false };
 
 function applyAtlasMapTheme(map) {
   const layers = map._atlasBaseLayers;
   if (!layers) return;
   const night = document.documentElement.dataset.theme === "night";
-  layers.countries.setStyle({color:night?"#33494f":"#b4bba7",fillColor:night?"#13232c":"#ececde",fillOpacity:1,weight:.7});
-  layers.lakes.setStyle({color:night?"#335763":"#a9c0b5",fillColor:night?"#112f3c":"#c4d8cc",fillOpacity:.9});
-  layers.rivers.setStyle({color:night?"#335d6c":"#9ebdb2",weight:night?.8:.85,opacity:.8});
+  layers.countries.setStyle({color:night?"#4a5f66":"#b9ac92",fillColor:"#000",fillOpacity:0,weight:.7,opacity:night?.4:.75});
+  layers.lakes.setStyle({color:night?"#335763":"#a3b8ae",fillColor:night?"#14262f":"#cfdcd5",fillOpacity:.85});
+  layers.rivers.setStyle({color:night?"#3c6572":"#8fa9b5",weight:night?.7:.85,opacity:.8});
+  if (layers.territory) layers.territory.setStyle(feature=>{
+    const tone=(typeof TERRITORY_STYLE!=="undefined"&&TERRITORY_STYLE[feature.properties.name])||{fill:"#8b8b7a",line:"#5c5c50"};
+    return {color:tone.line,weight:1.6,opacity:.9,fillColor:tone.fill,fillOpacity:night?.4:.5};
+  });
   const level=map._adminBoundaryLevel;
-  layers.adminGroup.eachLayer(layer=>layer.setStyle?.({color:night?"#38555e":level==="province"?"#9ea98f":"#aab49b",fillColor:night?"#14262f":"#f0efdf",fillOpacity:1,opacity:night?.65:.8,weight:level==="province"?.8:level==="city"?.6:.45}));
+  if (level) layers.adminGroup.eachLayer(layer=>layer.setStyle?.({color:night?"#4d6b75":"#9ea98f",weight:level==="province"?.8:level==="city"?.6:.45,opacity:night?.5:.7,fillOpacity:0}));
 }
 
 function setAtlasTheme(theme, persist=true) {
@@ -112,7 +116,7 @@ function setupCockpitShell() {
   world.append(mapStage);
   const oldHeading=overview.querySelector(".page-heading");oldHeading.remove();
   const scene=document.createElement("aside");scene.id="scene-panel";scene.className="scene-panel glass-panel";scene.dataset.mapObstacle="";
-  scene.innerHTML=`<div class="cockpit-panel-head"><span>${icon("layers")} 图层与筛选</span><button id="scene-collapse" class="icon-button" aria-controls="scene-panel-body" aria-expanded="true" aria-label="收起或展开场景控制">−</button></div><div id="scene-panel-body"><p class="cockpit-section-label">原文概况</p><div id="scene-stats-slot"></div><div class="cockpit-section-heading"><span>事件筛选</span><span class="quiet-caption">随章节累计</span></div><div id="scene-filters-slot"></div><div class="cockpit-section-heading"><span>可视图层</span><span class="quiet-caption">本地数据</span></div><div class="cockpit-layers"><label><span><i class="legend-dot war-dot"></i>事件候选</span><input id="layer-events" type="checkbox" checked></label><label><span><i class="legend-dot place-dot"></i>历史库地名坐标</span><input id="layer-historic" type="checkbox" checked></label><label><span><i class="legend-dot modern-dot"></i>现代参照坐标</span><input id="layer-modern" type="checkbox" checked></label><div id="scene-label-slot"></div></div><div class="cockpit-section-heading"><span>快速定位</span><span class="quiet-caption">原文地名</span></div><div id="scene-places" class="scene-places"></div><p class="scene-provenance">2024 现代行政界仅作方位参照。<br>历史含义与坐标身份仍需核验。</p></div>`;
+  scene.innerHTML=`<div class="cockpit-panel-head"><span>${icon("layers")} 图层与筛选</span><button id="scene-collapse" class="icon-button" aria-controls="scene-panel-body" aria-expanded="true" aria-label="收起或展开场景控制">−</button></div><div id="scene-panel-body"><p class="cockpit-section-label">原文概况</p><div id="scene-stats-slot"></div><div class="cockpit-section-heading"><span>事件筛选</span><span class="quiet-caption">随章节累计</span></div><div id="scene-filters-slot"></div><div class="cockpit-section-heading"><span>可视图层</span><span class="quiet-caption">本地数据</span></div><div class="cockpit-layers"><label><span><i class="legend-dot war-dot"></i>事件候选</span><input id="layer-events" type="checkbox" checked></label><label><span><i class="legend-dot place-dot"></i>历史库地名坐标</span><input id="layer-historic" type="checkbox" checked></label><label><span><i class="legend-dot modern-dot"></i>现代参照坐标</span><input id="layer-modern" type="checkbox" checked></label><div id="scene-label-slot"></div></div><div class="cockpit-section-heading"><span>三国疆域</span><span class="quiet-caption">250 年 · 示意</span></div><div class="cockpit-layers"><label><span><i class="legend-dot tk-wei"></i>魏 · 蜀 · 吴</span><input id="layer-territory" type="checkbox" checked></label><label><span><i class="legend-dot tk-admin"></i>现代省界（2024）</span><input id="layer-admin" type="checkbox"></label></div><div class="territory-legend"><span><i class="tk-wei"></i>魏</span><span><i class="tk-shu"></i>蜀</span><span><i class="tk-wu"></i>吴</span><span class="territory-note">边界为示意，非精确测绘</span></div><div class="cockpit-section-heading"><span>快速定位</span><span class="quiet-caption">原文地名</span></div><div id="scene-places" class="scene-places"></div><p class="scene-provenance">2024 现代行政界仅作方位参照。<br>历史含义与坐标身份仍需核验。</p></div>`;
   scene.querySelector("#scene-stats-slot").append($("overview-stats"));
   scene.querySelector("#scene-filters-slot").append(overview.querySelector(".map-controls"));
   scene.querySelector("#scene-label-slot").append(overview.querySelector(".label-toggle"));
@@ -152,6 +156,18 @@ function setupCockpitShell() {
   document.querySelectorAll("[data-atlas-theme]").forEach(button=>button.addEventListener("click",()=>setAtlasTheme(button.dataset.atlasTheme)));
   $("theme-toggle").addEventListener("click",()=>setAtlasTheme(cockpit.theme==="night"?"paper":"night"));
   for(const id of ["layer-events","layer-historic","layer-modern"])$(id).addEventListener("change",()=>{if(cockpit.ready)drawOverviewMap();});
+  $("layer-territory").addEventListener("change",()=>{
+    const on=$("layer-territory").checked;
+    for(const map of Object.values(state.maps)){
+      const layer=map._atlasBaseLayers?.territory;
+      if(!layer)continue;
+      if(on)layer.addTo(map);else map.removeLayer(layer);
+    }
+  });
+  $("layer-admin").addEventListener("change",()=>{
+    const on=$("layer-admin").checked;
+    for(const map of Object.values(state.maps))map.setAdminBoundaries?.(on);
+  });
   document.addEventListener("keydown",event=>{
     const typing=event.target.closest("input,textarea,select,[contenteditable=true]");
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();openQuickSearch();return;}
@@ -160,7 +176,7 @@ function setupCockpitShell() {
     if(!typing&&!event.ctrlKey&&!event.metaKey&&event.key.toLowerCase()==="f"&&state.page==="overview"&&!$("quick-search-dialog").open)toggleMapFocus();
   });
   matchMedia("(max-width:780px)").addEventListener("change",()=>{cockpit.sheet=null;refreshCockpitPanels();setTimeout(()=>Object.values(state.maps).forEach(map=>map.invalidateSize()),60);});
-  try{setAtlasTheme(localStorage.getItem("sanguo-atlas-theme")||"night",false);}catch(_){setAtlasTheme("night",false);}
+  try{setAtlasTheme(localStorage.getItem("sanguo-atlas-theme")||"paper",false);}catch(_){setAtlasTheme("paper",false);}
   refreshCockpitPanels();updateCockpitNavigation();
 }
 

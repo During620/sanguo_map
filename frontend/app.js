@@ -4,6 +4,15 @@ const PAGE_LABELS = { overview: "时空总览", reader: "原著阅读", people: 
 const EVENT_LABELS = { war: "战争", movement: "行军", politics: "政治", alliance: "结盟", appointment: "任职", death: "死亡" };
 const STATUS_LABELS = { OK: "唯一坐标", MULTIPLE_MATCHES: "多候选", NO_MATCH: "未匹配", NOT_RUN_LIMIT: "未运行", COORDINATE_FAILURE: "坐标异常" };
 const MAP_HOME = { center: [33.5, 110], zoom: 4.5 };
+// 地形底图与三国疆域（250 年）。底图为 Web Mercator，范围见 scripts/build_terrain_base.py
+const TERRAIN_URL = "/frontend/data/historical/terrain_china.jpg";
+const TERRAIN_BOUNDS = [[5.616, 50.625], [58.814, 157.5]];
+const TERRITORY_URL = "/frontend/data/historical/three_kingdoms_250.geojson";
+const TERRITORY_STYLE = {
+  "魏": { fill: "#6b8cae", line: "#3f5a75" },
+  "蜀": { fill: "#b25b4a", line: "#7a3a2d" },
+  "吴": { fill: "#5d7e5a", line: "#3c5539" }
+};
 const ui = { pageScroll: {}, readerFont: 18, placePage: 1, pageSize: 50, graphSelection: null, trackIndex: -1, trackBounds: null, trackLabels: [], trackMarkers: new Map(), selectedEvent: null };
 function icon(name) { return `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"/></svg>`; }
 function bindRecordAction(node, action) {
@@ -13,7 +22,7 @@ function bindRecordAction(node, action) {
   node.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); action(); } });
 }
 function paragraphText(id) { return state.paragraphTexts?.get(id) || ""; }
-const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
+const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, historical: null, eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
 
 async function json(url) {
   const response = await fetch(url);
@@ -43,10 +52,11 @@ async function optionalJson(url) {
 
 async function bundledData() {
   const base = "/data/";
-  const [core, events, mentions, geocoding, admin, county, world] = await Promise.all([
+  const [core, events, mentions, geocoding, admin, county, world, historical] = await Promise.all([
     optionalJson(base + "core.json"), optionalJson(base + "events.json"), optionalJson(base + "mentions.json"),
     optionalJson(base + "geocodes.json"), optionalJson(base + "basemap-admin.json"),
-    optionalJson(base + "basemap-county.json"), optionalJson(base + "basemap-world.json")
+    optionalJson(base + "basemap-county.json"), optionalJson(base + "basemap-world.json"),
+    optionalJson(TERRITORY_URL)
   ]);
   if (!core) return null;
   if (!events || !mentions || !geocoding || !admin || !county || !world) throw new Error("站点数据分片不完整");
@@ -56,13 +66,14 @@ async function bundledData() {
     geocodes: geocoding.geocodes, build: core.build, analysis: core.analysis, eventGeo: core.eventGeo,
     bufferGeo: core.bufferGeo, kdeGeo: events.kdeGeo, trackGeo: core.trackGeo,
     countries: world.countries, rivers: world.rivers, lakes: world.lakes,
-    adminProvince: admin.adminProvince, adminCity: admin.adminCity, adminCounty: county.adminCounty
+    adminProvince: admin.adminProvince, adminCity: admin.adminCity, adminCounty: county.adminCounty,
+    historical
   };
 }
 
 async function legacyData() {
   const base = "/data/";
-  const [chapters, people, personMentions, placeMentions, places, events, times, geocodes, build, analysis, eventGeo, bufferGeo, kdeGeo, trackGeo, countries, rivers, lakes, adminProvince, adminCity, adminCounty] = await Promise.all([
+  const [chapters, people, personMentions, placeMentions, places, events, times, geocodes, build, analysis, eventGeo, bufferGeo, kdeGeo, trackGeo, countries, rivers, lakes, adminProvince, adminCity, adminCounty, historical] = await Promise.all([
     json(base + "processed/chapters.json"), json(base + "extracted/characters.json"),
     jsonl(base + "extracted/character_mentions.jsonl"), jsonl(base + "extracted/place_mentions.jsonl"),
     json(base + "extracted/places.json"), jsonl(base + "extracted/event_candidates.jsonl"),
@@ -74,9 +85,10 @@ async function legacyData() {
     json("/frontend/data/basemap/rivers.geojson"), json("/frontend/data/basemap/lakes.geojson"),
     json("/frontend/data/basemap/china_admin_2024/province.geojson"),
     json("/frontend/data/basemap/china_admin_2024/city.geojson"),
-    json("/frontend/data/basemap/china_admin_2024/county.geojson")
+    json("/frontend/data/basemap/china_admin_2024/county.geojson"),
+    optionalJson(TERRITORY_URL)
   ]);
-  return { chapters, people, personMentions, placeMentions, places, events, times, geocodes, build, analysis, eventGeo, bufferGeo, kdeGeo, trackGeo, countries, rivers, lakes, adminProvince, adminCity, adminCounty };
+  return { chapters, people, personMentions, placeMentions, places, events, times, geocodes, build, analysis, eventGeo, bufferGeo, kdeGeo, trackGeo, countries, rivers, lakes, adminProvince, adminCity, adminCounty, historical };
 }
 
 async function loadData() {
@@ -86,6 +98,7 @@ async function loadData() {
     placeMentions: data.placeMentions, places: data.places, events: data.events, times: data.times,
     geocodes: data.geocodes, build: data.build, analysis: data.analysis, eventGeo: data.eventGeo,
     bufferGeo: data.bufferGeo, kdeGeo: data.kdeGeo, trackGeo: data.trackGeo,
+    historical: data.historical,
     basemap: { countries: data.countries, rivers: data.rivers, lakes: data.lakes, adminProvince: data.adminProvince, adminCity: data.adminCity, adminCounty: data.adminCounty }
   });
   state.paragraphTexts = new Map();
@@ -156,23 +169,21 @@ function showPage(name, updateHash = true) {
 function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   const map = L.map(elementId, { zoomControl: false, attributionControl: true, preferCanvas: true, minZoom: 3, maxZoom: 9, zoomSnap: .25 }).setView(center, zoom);
   L.control.zoom({ position: "bottomright", zoomInTitle: "放大地图", zoomOutTitle: "缩小地图" }).addTo(map);
-  for (const [name, zIndex] of [["base-land", 200], ["base-water", 220], ["base-grid", 230]]) {
+  for (const [name, zIndex] of [["base-terrain", 140], ["base-land", 200], ["base-territory", 210], ["base-water", 220], ["base-grid", 230]]) {
     map.createPane(name);
     map.getPane(name).style.zIndex = String(zIndex);
   }
   map.getPane("base-grid").style.pointerEvents = "none";
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-  map.attributionControl.addAttribution("现代行政界：2024 · GS（2024）0650号；周边与水系：Natural Earth");
+  map.attributionControl.addAttribution("地形：SRTM / GMTED2010（公有领域）· 三国疆域：Cliopatria（CC BY 4.0）· 水系：Natural Earth");
+
+  // 地形底图：与 Web Mercator 瓦片对齐，铺在最低层
+  const terrain = L.imageOverlay(TERRAIN_URL, TERRAIN_BOUNDS, { pane: "base-terrain", interactive: false, className: "terrain-overlay", alt: "中国地形晕渲" }).addTo(map);
+
   const surroundingCountries = { ...state.basemap.countries, features: state.basemap.countries.features.filter(feature => feature.properties.admin !== "China") };
   const countries = L.geoJSON(surroundingCountries, {
     pane: "base-land",
-    style: feature => ({
-      color: "#b4bba7",
-      weight: feature.properties.admin === "China" ? 1.2 : .8,
-      opacity: .9,
-      fillColor: "#ececde",
-      fillOpacity: .92
-    }),
+    style: () => ({ color: "#b9ac92", weight: .8, opacity: .75, fillOpacity: 0 }),
     onEachFeature: (feature, layer) => {
       const name = feature.properties.name_zh || feature.properties.name;
       if (name) layer.bindTooltip(name, { sticky: true, className: "map-label" });
@@ -180,7 +191,7 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   }).addTo(map);
   const lakes = L.geoJSON(state.basemap.lakes, {
     pane: "base-water",
-    style: { color: "#a9c0b5", weight: .5, opacity: .85, fillColor: "#c4d8cc", fillOpacity: .9 },
+    style: { color: "#a3b8ae", weight: .5, opacity: .85, fillColor: "#cfdcd5", fillOpacity: .85 },
     onEachFeature: (feature, layer) => {
       const name = feature.properties.name_zh || feature.properties.name;
       if (name) layer.bindTooltip(name, { sticky: true, className: "map-label water-label" });
@@ -188,39 +199,72 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   }).addTo(map);
   const rivers = L.geoJSON(state.basemap.rivers, {
     pane: "base-water",
-    style: { color: "#9ebdb2", weight: .85, opacity: .8 },
+    style: { color: "#8fa9b5", weight: .85, opacity: .8 },
     onEachFeature: (feature, layer) => {
       const name = feature.properties.name_zh || feature.properties.name;
       if (name) layer.bindTooltip(name, { sticky: true, className: "map-label water-label" });
     }
   }).addTo(map);
-  const adminGroup = L.layerGroup().addTo(map);
+
+  // 三国疆域（250 年）：魏蜀吴三色面，压在事件点之下
+  const territory = state.historical ? L.geoJSON(state.historical, {
+    pane: "base-territory",
+    style: feature => {
+      const tone = TERRITORY_STYLE[feature.properties.name] || { fill: "#8b8b7a", line: "#5c5c50" };
+      return { color: tone.line, weight: 1.6, opacity: .9, fillColor: tone.fill, fillOpacity: .5 };
+    },
+    onEachFeature: (feature, layer) => {
+      const prop = feature.properties;
+      const wan = Math.round((prop.area_km2 || 0) / 10000);
+      layer.bindTooltip(`${prop.name}（${prop.name_en}）· 约 ${wan} 万平方公里`, { sticky: true, className: "map-label territory-label" });
+    }
+  }).addTo(map) : null;
+
+  // 2024 现代行政界：默认不显示，只留开关
+  const adminGroup = L.layerGroup();
   let activeAdminLevel = null;
+  let adminVisible = false;
   const drawAdminLevel = () => {
+    if (!adminVisible) return;
     const zoom = map.getZoom();
     const level = zoom < 5 ? "province" : zoom < 7 ? "city" : "county";
     if (level === activeAdminLevel) return;
     activeAdminLevel = level;
     adminGroup.clearLayers();
     const style = level === "province"
-      ? { color: "#9ea98f", weight: .85, opacity: .8, fillColor: "#f0efdf", fillOpacity: 1 }
+      ? { color: "#9ea98f", weight: .85, opacity: .75, fillOpacity: 0 }
       : level === "city"
-        ? { color: "#aab49b", weight: .6, opacity: .75, fillColor: "#f0efdf", fillOpacity: 1 }
-      : { color: "#b4bca7", weight: .45, opacity: .65, fillColor: "#f0efdf", fillOpacity: 1 };
+        ? { color: "#aab49b", weight: .6, opacity: .7, fillOpacity: 0 }
+      : { color: "#b4bca7", weight: .45, opacity: .6, fillOpacity: 0 };
     const data = state.basemap[`admin${level[0].toUpperCase()}${level.slice(1)}`];
     L.geoJSON(data, { pane: "base-land", style, interactive: false }).addTo(adminGroup);
     map._adminBoundaryLevel = level;
     map.getContainer().dataset.adminBoundaryLevel = level;
     map.getContainer().dataset.adminBoundaryFeatureCount = String(data.features.length);
-    if (map._atlasBaseLayers && typeof applyAtlasMapTheme === "function") applyAtlasMapTheme(map);
   };
-  drawAdminLevel();
+  const setAdminBoundaries = on => {
+    adminVisible = Boolean(on);
+    if (adminVisible) {
+      map.addLayer(adminGroup);
+      drawAdminLevel();
+    } else {
+      map.removeLayer(adminGroup);
+      adminGroup.clearLayers();
+      activeAdminLevel = null;
+    }
+    map.getContainer().dataset.adminVisible = String(adminVisible);
+  };
+  setAdminBoundaries(false);
   map.on("zoomend", drawAdminLevel);
-  map._atlasBaseLayers = { countries, lakes, rivers, adminGroup };
-  L.control.layers(null, { "周边国家（Natural Earth）": countries, "中国行政区界（2024，随缩放切换）": adminGroup, "河流": rivers, "湖泊": lakes }, { collapsed: true }).addTo(map);
+  map.on("zoomend", () => { if (territory) territory.bringToFront?.(); });
+
+  map._atlasBaseLayers = { terrain, countries, lakes, rivers, adminGroup, territory };
+  map.setAdminBoundaries = setAdminBoundaries;
+  const overlayEntries = { "三国疆域（250 年）": territory || L.layerGroup(), "现代省界（2024）": adminGroup, "河流": rivers, "湖泊": lakes };
+  L.control.layers(null, overlayEntries, { collapsed: true }).addTo(map);
   L.control.scale({ imperial: false, maxWidth: 100 }).addTo(map);
-  for (let lat = 15; lat <= 55; lat += 10) L.polyline([[lat, 72], [lat, 135]], { pane: "base-grid", color: "#91a084", weight: .45, opacity: .15, dashArray: "2 6", interactive: false }).addTo(map);
-  for (let lon = 75; lon <= 135; lon += 10) L.polyline([[15, lon], [55, lon]], { pane: "base-grid", color: "#91a084", weight: .45, opacity: .15, dashArray: "2 6", interactive: false }).addTo(map);
+  for (let lat = 15; lat <= 55; lat += 10) L.polyline([[lat, 72], [lat, 135]], { pane: "base-grid", color: "#8c7a5e", weight: .45, opacity: .12, dashArray: "2 6", interactive: false }).addTo(map);
+  for (let lon = 75; lon <= 135; lon += 10) L.polyline([[15, lon], [55, lon]], { pane: "base-grid", color: "#8c7a5e", weight: .45, opacity: .12, dashArray: "2 6", interactive: false }).addTo(map);
   if (typeof applyAtlasMapTheme === "function") applyAtlasMapTheme(map);
   return map;
 }

@@ -1,12 +1,12 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "006E55956E1BA5B84896E09F69F97D22",
-    "loaderId": "BA150AC9C79AD932944BC49DC761BED6",
+    "frameId": "847EBDA41BC9A32F68095EA17D61E439",
+    "loaderId": "D387ADAC84A4512C9346B3894E4B29AA",
     "isDownload": false
   },
   "desktopOverview": {
-    "title": "时空总览 · 三国时空",
+    "title": "时空总览 · 三国演义时空地图",
     "ready": "complete",
     "chapters": 119,
     "stats": [
@@ -17,15 +17,15 @@
       "人物提及\n9,843"
     ],
     "map": true,
-    "eventCanvas": 4
+    "eventCanvas": 5
   },
   "basemap": {
-    "attribution": "Leaflet | 现代行政界：2024 · GS（2024）0650号；周边与水系：Natural Earth",
+    "attribution": "Leaflet | 地形：SRTM / GMTED2010（公有领域）· 三国疆域：Cliopatria（CC BY 4.0）· 水系：Natural Earth",
     "layerControls": 4,
     "localSources": [
       "/frontend/data/basemap/countries.geojson",
-      "/frontend/data/basemap/rivers.geojson",
       "/frontend/data/basemap/lakes.geojson",
+      "/frontend/data/basemap/rivers.geojson",
       "/frontend/data/basemap/china_admin_2024/province.geojson",
       "/frontend/data/basemap/china_admin_2024/city.geojson",
       "/frontend/data/basemap/china_admin_2024/county.geojson"
@@ -43,20 +43,18 @@
     "labels": 36,
     "events": "8 条候选"
   },
-  "timeline": "第 49 / 119 章",
+  "timeline": "第 49 章 / 共 119 章",
   "playback": {
-    "chapter": "第 50 / 119 章",
+    "chapter": "第 50 章 / 共 119 章",
     "playing": "true"
   },
   "eventFilter": "第 49 章及以前 · 29 条事件候选 · 211 处有坐标的原文地名 · 当前视野标注 36 个古地名",
   "labelsOff": 0,
   "labelsOn": 36,
   "zoomedLabels": 1,
-  "provinceLevel": "province",
-  "provinceFeatures": 42,
-  "countyLevel": "county",
-  "countyFeatures": 2898,
-  "dynamicOK": true,
+  "provinceFeatures": 0,
+  "countyFeatures": 0,
+  "dynamicOK": false,
   "search": {
     "hits": 13,
     "hasSeededBattlefield": true,
@@ -101,7 +99,7 @@
     "status": "已计算 · 历史含义待核验",
     "bufferCards": 6,
     "caption": "输入 95 个战争段落—地名共现点 · 高斯带宽 120 km · 网格 40 km · 共 2,408 格。等积网格用于比较候选密度，不能解释为真实战场范围或行军路线。",
-    "canvasCount": 4
+    "canvasCount": 5
   },
   "places": {
     "rows": 1,
