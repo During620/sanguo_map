@@ -7,7 +7,7 @@ const MAP_HOME = { center: [33.5, 110], zoom: 4.5 };
 // 地形底图与三国疆域（250 年）。底图为 Web Mercator，范围见 scripts/build_terrain_base.py
 const TERRAIN_URL = "/frontend/data/historical/terrain_china.jpg";
 const TERRAIN_BOUNDS = [[5.616, 50.625], [58.814, 157.5]];
-const TERRITORY_URL = "/frontend/data/historical/three_kingdoms_250.geojson";
+const TERRITORY_URL = "/frontend/data/historical/three_kingdoms_250.geojson?v=2";
 const TERRITORY_STYLE = {
   "魏": { fill: "#6b8cae", line: "#3f5a75" },
   "蜀": { fill: "#b25b4a", line: "#7a3a2d" },
