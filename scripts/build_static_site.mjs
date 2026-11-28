@@ -18,7 +18,11 @@ fs.cpSync(path.join(root, "frontend"), path.join(dist, "frontend"), {
   recursive: true,
   filter: source => {
     const relative = path.relative(path.join(root, "frontend"), source);
-    return !relative.startsWith("data") && relative !== "index.html";
+    if (relative === "index.html") return false;
+    // data/basemap 已经打进 data/*.json 分片了，但 data/historical 是网页直接请求的，必须带上
+    if (relative === "data") return true; // 目录本身要保留，否则下面没法递归
+    if (relative.startsWith("data")) return relative.startsWith(path.join("data", "historical"));
+    return true;
   }
 });
 fs.copyFileSync(path.join(root, "docs", "FINAL_PROJECT_REPORT.md"), path.join(dist, "docs", "FINAL_PROJECT_REPORT.md"));
