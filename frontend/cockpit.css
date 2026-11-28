@@ -196,3 +196,28 @@ body.is-cockpit{overflow:hidden}body.is-cockpit main{padding:0;min-height:0}body
 [data-theme="night"] .map-cartouche .row{color:#cfdcd8}
 [data-theme="night"] .map-cartouche .yr{color:#8ba3a5}
 @media(max-width:780px){.map-cartouche{display:none}}
+
+/* —— 三国年表条（184–280） —— */
+.era-strip{position:absolute;left:290px;right:212px;bottom:186px;z-index:700;display:flex;align-items:center;gap:8px;padding:6px 10px 4px;background:rgba(251,247,238,.94);border:1px solid #b7a582;border-radius:4px;box-shadow:0 2px 10px rgba(66,50,24,.12);font-family:var(--serif)}
+.era-body{flex:1;min-width:0}
+.era-track{position:relative;height:16px;border-radius:2px;background:#e9e0cd;cursor:pointer;touch-action:none;overflow:visible}
+.era-bands{position:absolute;inset:0;overflow:hidden;border-radius:2px}
+.era-band{position:absolute;top:0;bottom:0;display:block;opacity:.6;box-shadow:inset -1px 0 0 rgba(251,247,238,.7)}
+.era-handle{position:absolute;top:-4px;bottom:-4px;width:2px;background:#6d4f2a;transform:translateX(-1px);pointer-events:none}
+.era-handle::before{content:"";position:absolute;top:-3px;left:-4px;width:10px;height:10px;border-radius:50%;background:#6d4f2a;box-shadow:0 0 0 2px rgba(251,247,238,.9)}
+.era-handle span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;font:10px/1 var(--sans);color:#5c4a2e;background:rgba(251,247,238,.95);padding:1px 4px;border-radius:2px}
+.era-ticks{position:relative;height:12px;margin-top:2px;font:9px/1 var(--sans);color:#8a7a5d}
+.era-ticks span{position:absolute;transform:translateX(-50%)}
+.era-toggle{flex:none;border:1px solid #b7a582;background:transparent;color:#6d5a3c;font:11px/1 var(--serif);padding:4px 8px;border-radius:3px;cursor:pointer}
+.era-toggle:hover{background:#efe6d3}
+.era-strip.collapsed .era-body{display:none}
+.era-strip.collapsed{left:auto;right:212px;bottom:186px;padding:4px 8px}
+[data-theme="night"] .era-strip{background:rgba(16,32,41,.92);border-color:#3d5a63}
+[data-theme="night"] .era-track{background:#22383f}
+[data-theme="night"] .era-ticks{color:#8ba3a5}
+[data-theme="night"] .era-toggle{color:#a8bfc2;border-color:#3d5a63}
+[data-theme="night"] .era-handle{background:#d8c9a8}
+[data-theme="night"] .era-handle::before{background:#d8c9a8;box-shadow:0 0 0 2px rgba(16,32,41,.9)}
+[data-theme="night"] .era-handle span{color:#e2d6bd;background:rgba(16,32,41,.95)}
+@media(max-width:1150px){.era-strip{left:250px;right:190px}}
+@media(max-width:780px){.era-strip{left:12px;right:12px;bottom:176px}}

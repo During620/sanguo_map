@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "7B2B599B116C8D8D73EEFD3F6E01547B",
-    "loaderId": "8257584138BF96ECBAB6AFC45D77563D",
+    "frameId": "3D29C07966B9BD18DBC6FAAD1CC7A932",
+    "loaderId": "AEE0854465F809CD9CEC592E87B2F4F2",
     "isDownload": false
   },
   "desktopOverview": {
@@ -51,7 +51,7 @@
   "eventFilter": "第 49 章及以前 · 29 条事件候选 · 211 处有坐标的原文地名 · 当前视野标注 36 个古地名",
   "labelsOff": 0,
   "labelsOn": 36,
-  "zoomedLabels": 1,
+  "zoomedLabels": 0,
   "provinceFeatures": 0,
   "countyFeatures": 0,
   "dynamicOK": false,
@@ -131,34 +131,6 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/basemap-county.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-world.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/events.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/core.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/mentions.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/geocodes.json",
-      "status": 404
-    },
-    {
       "url": "http://127.0.0.1:8765/data/basemap-admin.json",
       "status": 404
     },
@@ -171,11 +143,11 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/core.json",
+      "url": "http://127.0.0.1:8765/data/events.json",
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/events.json",
+      "url": "http://127.0.0.1:8765/data/core.json",
       "status": 404
     },
     {

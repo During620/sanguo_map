@@ -34,7 +34,7 @@ function bindRecordAction(node, action) {
   node.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); action(); } });
 }
 function paragraphText(id) { return state.paragraphTexts?.get(id) || ""; }
-const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, historical: null, timeline: null, territoryYear: 184, eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
+const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, historical: null, timeline: null, territoryYear: 184, territoryPeriod: "", eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
 
 async function json(url) {
   const response = await fetch(url);
@@ -569,10 +569,19 @@ function tweenTerritory(layers, from, to, ms) {
 function refreshTerritory(year, instant = false) {
   state.territoryYear = year;
   const features = territoryFeatures(year);
+  // 同一个时间段内拖动章节，疆域不变，直接跳过（也就不会每章闪一下）
+  const periodKey = features.map(f => f.properties.from + "-" + f.properties.to).sort().join(",");
+  if (periodKey && periodKey === state.territoryPeriod) {
+    updateCartoucheYear(year);
+    syncEraStrip(year);
+    return;
+  }
   const token = ++territoryToken;
   const layers = Object.values(state.maps).map(m => m._atlasBaseLayers?.territory).filter(Boolean);
   const swap = () => {
     if (token !== territoryToken) return;
+    state.territoryPeriod = periodKey;
+    syncEraStrip(year);
     for (const layer of layers) {
       layer.clearLayers();
       layer.addData({ type: "FeatureCollection", features });
@@ -585,13 +594,16 @@ function refreshTerritory(year, instant = false) {
   if (!instant && layers.length) tweenTerritory(layers, 1, 0, 180).then(swap);
   else swap();
 }
+function updateCartoucheYear(year) {
+  const yr = $("cartouche-year");
+  if (yr) yr.textContent = `${year} 年 · 边界为示意`;
+}
 function renderTerritoryLabels(features, year) {
   const box = $("cartouche-items");
   if (box) {
     box.innerHTML = features.map(f => `<p class="row"><i style="background:${f.properties.color}"></i>${f.properties.label}</p>`).join("");
   }
-  const yr = $("cartouche-year");
-  if (yr) yr.textContent = `${year} 年 · 边界为示意`;
+  updateCartoucheYear(year);
 }
 
 function drawOverviewMap() {

@@ -136,7 +136,9 @@ function setupCockpitShell() {
   const tabs=document.createElement("nav");tabs.className="cockpit-mobile-tabs";tabs.setAttribute("aria-label","地图工作台面板");
   tabs.innerHTML=`<button data-cockpit-sheet="scene" aria-controls="scene-panel" aria-expanded="false">${icon("layers")}<span>场景</span></button><button data-cockpit-sheet="timeline" aria-controls="command-dock" aria-expanded="false">${icon("route")}<span>时间轴</span></button><button data-cockpit-sheet="evidence" aria-controls="overview-evidence" aria-expanded="false">${icon("file")}<span>证据</span></button><button id="mobile-cockpit-search">${icon("search")}<span>检索</span></button>`;
   const cartouche=document.createElement("div");cartouche.id="map-cartouche";cartouche.className="map-cartouche";cartouche.dataset.mapObstacle="";cartouche.innerHTML='<h4>势力</h4><div id="cartouche-items"></div><p class="yr" id="cartouche-year"></p>';
-  world.append(heading,scene,evidence,hud,dock,tabs,cartouche);
+  const era=document.createElement("div");era.id="era-strip";era.className="era-strip";era.dataset.mapObstacle="";
+  era.innerHTML='<div class="era-body"><div class="era-track" id="era-track"><div class="era-bands" id="era-bands"></div><div class="era-handle" id="era-handle"><span id="era-handle-label">184 年</span></div></div><div class="era-ticks" id="era-ticks"></div></div><button id="era-toggle" class="era-toggle" aria-expanded="true" title="收起年表">年表</button>';
+  world.append(heading,scene,evidence,hud,dock,tabs,cartouche,era);
   oldGrid.remove();overview.querySelector(".notice-bar")?.remove();overview.append(world);
   overview.classList.add("cockpit-page");
   document.querySelector(".map-inscription")?.remove();
@@ -183,6 +185,7 @@ function setupCockpitShell() {
 }
 
 function cockpitReady() {
+  if (typeof setupEraStrip === "function") setupEraStrip();
   cockpit.ready=true;
   const map=state.maps.overview;
   const telemetry=()=>{const center=map.getCenter();$("hud-center").textContent=`${Math.abs(center.lat).toFixed(3)}°${center.lat>=0?"N":"S"} ${Math.abs(center.lng).toFixed(3)}°${center.lng>=0?"E":"W"}`;$("hud-zoom").textContent=map.getZoom().toFixed(2);$("hud-chapter").textContent=String(state.selectedChapter);};
@@ -196,3 +199,88 @@ function cockpitReady() {
   refreshCockpitPanels();
 }
 document.addEventListener("DOMContentLoaded",setupCockpitShell);
+
+
+/* ---------------- 三国年表（184–280） ---------------- */
+const ERA_MIN = 184;
+const ERA_MAX = 280;
+const ERA_TICKS = [184, 190, 200, 208, 220, 229, 263, 280];
+
+function eraSegments() {
+  if (!state.timeline) return [];
+  const map = new Map();
+  for (const f of state.timeline.features) {
+    const key = f.properties.from + "-" + f.properties.to;
+    if (!map.has(key)) map.set(key, { from: f.properties.from, to: f.properties.to, colors: [], labels: [] });
+    const seg = map.get(key);
+    if (!seg.colors.includes(f.properties.color)) seg.colors.push(f.properties.color);
+    seg.labels.push(f.properties.label);
+  }
+  return [...map.values()].sort((x, y) => x.from - y.from);
+}
+
+function eraPercent(year) {
+  return Math.max(0, Math.min(100, (year - ERA_MIN) / (ERA_MAX - ERA_MIN) * 100));
+}
+
+function buildEraStrip() {
+  const bands = document.getElementById("era-bands");
+  const ticks = document.getElementById("era-ticks");
+  if (!bands || !ticks) return;
+  const segs = eraSegments();
+  bands.innerHTML = segs.map(seg => {
+    const left = eraPercent(seg.from);
+    const right = eraPercent(seg.to + 1);
+    const grad = seg.colors.length > 1
+      ? "linear-gradient(90deg," + seg.colors.map((col, i) => col + " " + (i / seg.colors.length * 100) + "%," + col + " " + ((i + 1) / seg.colors.length * 100) + "%").join(",") + ")"
+      : seg.colors[0];
+    return '<i class="era-band" style="left:' + left + '%;width:' + Math.max(0.4, right - left) + '%;background:' + grad + '" title="' + seg.labels.join(" / ") + '"></i>';
+  }).join("");
+  ticks.innerHTML = ERA_TICKS.map(y => '<span style="left:' + eraPercent(y) + '%">' + y + "</span>").join("");
+
+  const track = document.getElementById("era-track");
+  const handle = document.getElementById("era-handle");
+  if (!track || !handle || track.dataset.bound) return;
+  track.dataset.bound = "1";
+  const setFromEvent = ev => {
+    const rect = track.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+    const year = Math.round(ERA_MIN + ratio * (ERA_MAX - ERA_MIN));
+    let best = 1, bestDiff = 1e9;
+    for (let ch = 1; ch <= 119; ch++) {
+      const diff = Math.abs(chapterYear(ch) - year);
+      if (diff < bestDiff) { bestDiff = diff; best = ch; }
+    }
+    if (best !== state.selectedChapter) selectChapter(best);
+    else syncEraStrip(year);
+  };
+  track.addEventListener("pointerdown", ev => {
+    track.setPointerCapture(ev.pointerId);
+    track.dataset.drag = "1";
+    setFromEvent(ev);
+  });
+  track.addEventListener("pointermove", ev => { if (track.dataset.drag) setFromEvent(ev); });
+  track.addEventListener("pointerup", ev => { track.dataset.drag = ""; track.releasePointerCapture?.(ev.pointerId); });
+  track.addEventListener("pointercancel", () => { track.dataset.drag = ""; });
+}
+
+function syncEraStrip(year) {
+  const handle = document.getElementById("era-handle");
+  const label = document.getElementById("era-handle-label");
+  if (!handle) return;
+  const y = Number.isFinite(year) ? year : chapterYear(state.selectedChapter);
+  handle.style.left = eraPercent(y) + "%";
+  if (label) label.textContent = y + " 年";
+}
+
+function setupEraStrip() {
+  buildEraStrip();
+  syncEraStrip(chapterYear(state.selectedChapter));
+  const toggle = document.getElementById("era-toggle");
+  const strip = document.getElementById("era-strip");
+  toggle?.addEventListener("click", () => {
+    const collapsed = strip.classList.toggle("collapsed");
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    toggle.textContent = collapsed ? "年表" : "收起";
+  });
+}

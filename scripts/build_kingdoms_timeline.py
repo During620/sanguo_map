@@ -119,7 +119,7 @@ def main():
                 print("缺数据:", source, frm)
                 continue
             geom = smooth(geom, iters=4)
-            geom = roughen(geom, amp=0.08, step=0.09).simplify(0.03, preserve_topology=True)
+            geom = roughen(geom, amp=0.10, step=0.08).simplify(0.025, preserve_topology=True)
             if geom is None:
                 continue
             features.append({
