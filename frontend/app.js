@@ -667,7 +667,7 @@ function drawOverviewMap() {
     visibleEventCount += 1;
     const war = props.event_type_candidate === "war";
     const tone = EVENT_COLORS[props.event_type_candidate] || ["#3b4a40", "#22302a"];
-    const marker = L.circleMarker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], { radius: war ? 4.2 : 2.5, color: tone[1], weight: .6, fillColor: tone[0], fillOpacity: .85 });
+    const marker = L.circleMarker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], { radius: war ? 6.2 : 4, color: tone[1], weight: .8, fillColor: tone[0], fillOpacity: .88 });
     marker.bindPopup(popupNode(`${EVENT_LABELS[props.event_type_candidate] || props.event_type_candidate} · ${props.historical_toponym}`, `第 ${props.chapter_order} 章 · ${props.paragraph_id}`, props.source_excerpt, () => jumpToParagraph(props.chapter_id, props.paragraph_id), [props.historical_toponym]));
     marker.on("click", () => {
       const event = state.events.find(row => row.event_id === props.event_id);
@@ -698,7 +698,7 @@ function drawOverviewMap() {
     const names = rows.map(row=>row.historical_toponym);
     const ancientLabel = names.slice(0,3).join(" · ") + (names.length > 3 ? ` +${names.length-3}` : "");
     const modern=result.matched_period==="modern";
-    const marker=L.circleMarker([result.latitude,result.longitude],{radius:modern?2.6:2.2,color:modern?"#8a7554":"#3a3a30",weight:modern?.9:0,fillColor:modern?"#fbf4e4":"#3a3a30",fillOpacity:modern?.35:.82});
+    const marker=L.circleMarker([result.latitude,result.longitude],{radius:modern?3.4:2.8,color:modern?"#8a7554":"#3a3a30",weight:modern?1:0,fillColor:modern?"#fbf4e4":"#3a3a30",fillOpacity:modern?.4:.85});
     marker.bindPopup(popupNode(names.join("、"),`${result.matched_period||"unknown"} Gazetteer 候选 · ${rows.reduce((sum,row)=>sum+(row.project_source_occurrence_count||0),0)} 次原文命中`,modern?"现代地名志候选坐标；不代表三国地名的历史位置。":"历史地名志候选坐标；地名含义与年代仍需核验。",()=>selectPlace(result)));
     const inView = viewBounds.contains([result.latitude,result.longitude]);
     const placement = showLabels && inView && labelCount < labelLimit ? findLabelPlacement(map, [result.latitude,result.longitude], ancientLabel, labelBoxes) : null;

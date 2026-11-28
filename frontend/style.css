@@ -580,7 +580,7 @@ summary{cursor:pointer;color:#698156;padding:5px 0}summary:hover{color:#365a35}
 
 /* —— 图例卡片：可收起 —— */
 .map-cartouche{transition:padding .15s}
-.map-cartouche .legend-toggle{position:absolute;top:5px;right:5px;width:15px;height:15px;padding:0;border-radius:50%;border:1px solid #b7a582;background:#fbf7ee;color:#6d5a3c;font:11px/13px var(--sans);cursor:pointer;z-index:2}
+.map-cartouche .legend-toggle{position:absolute;top:5px;right:5px;width:16px;height:16px;pointer-events:auto;padding:0;border-radius:50%;border:1px solid #b7a582;background:#fbf7ee;color:#6d5a3c;font:11px/13px var(--sans);cursor:pointer;z-index:2}
 .map-cartouche .legend-toggle:hover{background:#efe4cd}
 .map-cartouche .is-hidden{display:none}
 .map-cartouche.is-collapsed{min-width:0;padding:6px 26px 6px 10px}
