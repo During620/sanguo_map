@@ -255,7 +255,7 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
     }
   }
   const syncZhouLabels = () => {
-    const on = map.getZoom() >= 4;
+    const on = map.getZoom() >= 5;
     if (on && !map.hasLayer(zhouLabels)) zhouLabels.addTo(map);
     if (!on && map.hasLayer(zhouLabels)) map.removeLayer(zhouLabels);
   };
@@ -658,7 +658,7 @@ function drawOverviewMap() {
     if (personId !== "all" && !participants.includes(personId)) return;
     visibleEventCount += 1;
     const war = props.event_type_candidate === "war";
-    const marker = L.circleMarker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], { radius: war ? 6 : 4, color: war ? "#8d473e" : "#397f79", weight: 1, fillColor: war ? "#c76556" : "#66aaa0", fillOpacity: .78 });
+    const marker = L.circleMarker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], { radius: war ? 4.6 : 2.8, color: war ? "#5c1b11" : "#2f3a33", weight: .7, fillColor: war ? "#a3301d" : "#3b4a40", fillOpacity: .88 });
     marker.bindPopup(popupNode(`${EVENT_LABELS[props.event_type_candidate] || props.event_type_candidate} · ${props.historical_toponym}`, `第 ${props.chapter_order} 章 · ${props.paragraph_id}`, props.source_excerpt, () => jumpToParagraph(props.chapter_id, props.paragraph_id), [props.historical_toponym]));
     marker.on("click", () => {
       const event = state.events.find(row => row.event_id === props.event_id);
@@ -689,7 +689,7 @@ function drawOverviewMap() {
     const names = rows.map(row=>row.historical_toponym);
     const ancientLabel = names.slice(0,3).join(" · ") + (names.length > 3 ? ` +${names.length-3}` : "");
     const modern=result.matched_period==="modern";
-    const marker=L.circleMarker([result.latitude,result.longitude],{radius:4,color:modern?"#596f89":"#397f79",weight:1.15,fillColor:modern?"#8299b5":"#68b3a9",fillOpacity:.86});
+    const marker=L.circleMarker([result.latitude,result.longitude],{radius:modern?2.6:2.2,color:modern?"#8a7554":"#3a3a30",weight:modern?.9:0,fillColor:modern?"#fbf4e4":"#3a3a30",fillOpacity:modern?.35:.82});
     marker.bindPopup(popupNode(names.join("、"),`${result.matched_period||"unknown"} Gazetteer 候选 · ${rows.reduce((sum,row)=>sum+(row.project_source_occurrence_count||0),0)} 次原文命中`,modern?"现代地名志候选坐标；不代表三国地名的历史位置。":"历史地名志候选坐标；地名含义与年代仍需核验。",()=>selectPlace(result)));
     const inView = viewBounds.contains([result.latitude,result.longitude]);
     const placement = showLabels && inView && labelCount < labelLimit ? findLabelPlacement(map, [result.latitude,result.longitude], ancientLabel, labelBoxes) : null;

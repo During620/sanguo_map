@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "005DD559C944AFA8546580B0D5C11626",
-    "loaderId": "3643091CC151FE518092FEF18B9DF3F5",
+    "frameId": "260A9DDFA5EF8721B6306E15B8C697CF",
+    "loaderId": "92B2D48776360A42F4927C5A213551AE",
     "isDownload": false
   },
   "desktopOverview": {
@@ -112,18 +112,13 @@
     "horizontalOverflow": false,
     "navItems": 8
   },
-  "externalRequests": [],
+  "externalRequests": [
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E",
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"
+  ],
   "httpErrors": [
     {
       "url": "http://127.0.0.1:8765/data/core.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/events.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/mentions.json",
       "status": 404
     },
     {
@@ -131,7 +126,15 @@
       "status": 404
     },
     {
+      "url": "http://127.0.0.1:8765/data/events.json",
+      "status": 404
+    },
+    {
       "url": "http://127.0.0.1:8765/data/basemap-admin.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/mentions.json",
       "status": 404
     },
     {
@@ -143,10 +146,6 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/core.json",
-      "status": 404
-    },
-    {
       "url": "http://127.0.0.1:8765/data/events.json",
       "status": 404
     },
@@ -155,11 +154,15 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/geocodes.json",
+      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
+      "url": "http://127.0.0.1:8765/data/core.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/geocodes.json",
       "status": 404
     },
     {
