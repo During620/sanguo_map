@@ -13,6 +13,7 @@ from shapely.geometry import Polygon, mapping, shape
 from shapely.ops import unary_union
 
 from territory_texture import roughen
+from territory_partition import make_partition
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "historical", "_incoming", "cliopatria.geojson")
@@ -113,21 +114,25 @@ def main():
 
     features = []
     for frm, to, items in PERIODS:
+        entries = []
         for source, label, key, order in items:
             geom = geometry_for(source, frm)
             if geom is None:
                 print("缺数据:", source, frm)
                 continue
             geom = smooth(geom, iters=4)
-            geom = roughen(geom, amp=0.10, step=0.08).simplify(0.025, preserve_topology=True)
-            if geom is None:
+            geom = roughen(geom, amp=0.09, step=0.055).simplify(0.02, preserve_topology=True)
+            geom = geom.buffer(0.02, join_style=1).buffer(-0.02, join_style=1)  # 磨掉尖刺
+            if geom is None or geom.is_empty:
                 continue
-            features.append({
-                "type": "Feature",
-                "properties": {"name": label, "label": label, "key": key, "color": COLORS[key],
-                               "from": frm, "to": to, "order": order},
-                "geometry": mapping(geom),
-            })
+            entries.append((order, geom, {"name": label, "label": label, "key": key, "color": COLORS[key],
+                                          "from": frm, "to": to, "order": order}))
+        # 同一时间段内整理成无缝、不重叠的拼图
+        for order, geom, props in make_partition(entries):
+            if geom.is_empty:
+                continue
+            geom = geom.simplify(0.02, preserve_topology=True)
+            features.append({"type": "Feature", "properties": props, "geometry": mapping(geom)})
 
     features.sort(key=lambda f: (f["properties"]["from"], f["properties"]["order"]))
     with open(OUT, "w", encoding="utf-8") as fh:

@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "3D29C07966B9BD18DBC6FAAD1CC7A932",
-    "loaderId": "AEE0854465F809CD9CEC592E87B2F4F2",
+    "frameId": "29DC1DEF9972B768B8FC9C562242EC7D",
+    "loaderId": "48C6FC7CBD81EEB7A39EB29220393957",
     "isDownload": false
   },
   "desktopOverview": {
@@ -114,6 +114,14 @@
   },
   "externalRequests": [],
   "httpErrors": [
+    {
+      "url": "http://127.0.0.1:8765/data/core.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/events.json",
+      "status": 404
+    },
     {
       "url": "http://127.0.0.1:8765/data/core.json",
       "status": 404
