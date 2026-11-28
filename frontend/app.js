@@ -8,6 +8,18 @@ const MAP_HOME = { center: [33.5, 110], zoom: 4.5 };
 const TERRAIN_URL = "/frontend/data/historical/terrain_china.jpg";
 const TERRAIN_BOUNDS = [[5.616, 50.625], [58.814, 157.5]];
 const TERRITORY_URL = "/frontend/data/historical/three_kingdoms_250.geojson?v=2";
+const TIMELINE_URL = "/frontend/data/historical/kingdoms_timeline.geojson?v=2";
+// 章 → 年：按原著重大事件锚定，中间线性插值（184 黄巾起事 … 280 三家归晋）
+const CHAPTER_YEARS = [[1,184],[4,190],[9,192],[14,196],[20,200],[26,200],[30,202],[34,207],[42,208],[50,208],[56,210],[59,212],[63,214],[68,216],[72,219],[78,220],[81,221],[84,222],[88,224],[93,228],[101,234],[106,238],[110,249],[112,252],[116,263],[118,265],[119,280]];
+const TERRITORY_LINE = { han: "#8a7850", wei: "#3f5a75", shu: "#7a3a2d", wu: "#3c5539", jin: "#57496b" };
+function chapterYear(ordinal) {
+  const c = Math.max(1, Math.min(119, Number(ordinal) || 1));
+  for (let i = 0; i < CHAPTER_YEARS.length - 1; i++) {
+    const [c1, y1] = CHAPTER_YEARS[i], [c2, y2] = CHAPTER_YEARS[i + 1];
+    if (c >= c1 && c <= c2) return c2 === c1 ? y1 : Math.round(y1 + (y2 - y1) * (c - c1) / (c2 - c1));
+  }
+  return CHAPTER_YEARS[CHAPTER_YEARS.length - 1][1];
+}
 const TERRITORY_STYLE = {
   "魏": { fill: "#6b8cae", line: "#3f5a75" },
   "蜀": { fill: "#b25b4a", line: "#7a3a2d" },
@@ -22,7 +34,7 @@ function bindRecordAction(node, action) {
   node.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); action(); } });
 }
 function paragraphText(id) { return state.paragraphTexts?.get(id) || ""; }
-const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, historical: null, eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
+const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, historical: null, timeline: null, territoryYear: 184, eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
 
 async function json(url) {
   const response = await fetch(url);
@@ -93,12 +105,14 @@ async function legacyData() {
 
 async function loadData() {
   const data = (await bundledData()) || (await legacyData());
+  const timeline = await optionalJson(TIMELINE_URL);
   Object.assign(state, {
     chapters: data.chapters, people: data.people, peopleMentions: data.personMentions,
     placeMentions: data.placeMentions, places: data.places, events: data.events, times: data.times,
     geocodes: data.geocodes, build: data.build, analysis: data.analysis, eventGeo: data.eventGeo,
     bufferGeo: data.bufferGeo, kdeGeo: data.kdeGeo, trackGeo: data.trackGeo,
     historical: data.historical,
+    timeline,
     basemap: { countries: data.countries, rivers: data.rivers, lakes: data.lakes, adminProvince: data.adminProvince, adminCity: data.adminCity, adminCounty: data.adminCounty }
   });
   state.paragraphTexts = new Map();
@@ -206,19 +220,21 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
     }
   }).addTo(map);
 
-  // 三国疆域（250 年）：魏蜀吴三色面，压在事件点之下
-  const territory = state.historical ? L.geoJSON(state.historical, {
+  // 疆域图层：按年份换面，内容由 refreshTerritory() 填充
+  const territory = L.geoJSON(null, {
     pane: "base-territory",
-    style: feature => {
-      const tone = TERRITORY_STYLE[feature.properties.name] || { fill: "#8b8b7a", line: "#5c5c50" };
-      return { color: tone.line, weight: 1.6, opacity: .9, fillColor: tone.fill, fillOpacity: .5 };
-    },
+    style: feature => ({
+      color: TERRITORY_LINE[feature.properties.key] || "#5c5c50",
+      weight: 1.5,
+      opacity: .9,
+      fillColor: feature.properties.color || "#8b8b7a",
+      fillOpacity: .5
+    }),
     onEachFeature: (feature, layer) => {
       const prop = feature.properties;
-      const wan = Math.round((prop.area_km2 || 0) / 10000);
-      layer.bindTooltip(`${prop.name}（${prop.name_en}）· 约 ${wan} 万平方公里`, { sticky: true, className: "map-label territory-label" });
+      layer.bindTooltip(`${prop.label} · ${prop.from}–${prop.to} 年`, { sticky: true, className: "map-label territory-label" });
     }
-  }).addTo(map) : null;
+  }).addTo(map);
 
   // 2024 现代行政界：默认不显示，只留开关
   const adminGroup = L.layerGroup();
@@ -260,7 +276,7 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
 
   map._atlasBaseLayers = { terrain, countries, lakes, rivers, adminGroup, territory };
   map.setAdminBoundaries = setAdminBoundaries;
-  const overlayEntries = { "三国疆域（250 年）": territory || L.layerGroup(), "现代省界（2024）": adminGroup, "河流": rivers, "湖泊": lakes };
+  const overlayEntries = { "疆域（随章节变化）": territory, "现代省界（2024）": adminGroup, "河流": rivers, "湖泊": lakes };
   L.control.layers(null, overlayEntries, { collapsed: true }).addTo(map);
   L.control.scale({ imperial: false, maxWidth: 100 }).addTo(map);
   for (let lat = 15; lat <= 55; lat += 10) L.polyline([[lat, 72], [lat, 135]], { pane: "base-grid", color: "#8c7a5e", weight: .45, opacity: .12, dashArray: "2 6", interactive: false }).addTo(map);
@@ -332,7 +348,8 @@ function renderChapterList() {
 function selectChapter(ordinal) {
   state.selectedChapter = Math.min(119, Math.max(1, Number(ordinal)));
   $("chapter-range").value = String(state.selectedChapter);
-  $("chapter-value").textContent = `第 ${state.selectedChapter} 章 / 共 119 章`;
+  $("chapter-value").textContent = `第 ${state.selectedChapter} 章 · ${chapterYear(state.selectedChapter)} 年`;
+  refreshTerritory(chapterYear(state.selectedChapter));
   updateChapterPresentation();
   document.querySelectorAll(".chapter-item").forEach(node => {
     const selected = Number(node.dataset.chapterOrder) === state.selectedChapter;
@@ -521,6 +538,26 @@ function jumpToParagraph(chapterId, paragraphId) {
   const ordinal = chapter.source_ordinal;
   showPage("reader");
   renderReaderChapter(ordinal, paragraphId);
+}
+
+function territoryFeatures(year) {
+  if (!state.timeline) return [];
+  return state.timeline.features.filter(f => year >= f.properties.from && year <= f.properties.to);
+}
+function refreshTerritory(year) {
+  state.territoryYear = year;
+  const features = territoryFeatures(year);
+  for (const map of Object.values(state.maps)) {
+    const layer = map._atlasBaseLayers?.territory;
+    if (!layer) continue;
+    layer.clearLayers();
+    layer.addData({ type: "FeatureCollection", features });
+  }
+  const box = $("territory-legend");
+  if (box) {
+    box.innerHTML = features.map(f => `<span><i style="background:${f.properties.color}"></i>${f.properties.label}</span>`).join("")
+      + `<span class="territory-note">${year} 年 · 边界为示意</span>`;
+  }
 }
 
 function drawOverviewMap() {
@@ -928,6 +965,7 @@ async function main() {
     await loadData();
     setupNavigation();
     setupMaps();
+    refreshTerritory(chapterYear(state.selectedChapter));
     renderSummary();
     bindControls();
     const initial=location.hash.slice(1);

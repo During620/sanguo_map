@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "847EBDA41BC9A32F68095EA17D61E439",
-    "loaderId": "D387ADAC84A4512C9346B3894E4B29AA",
+    "frameId": "B9F2B49347AAAA8E689D9FF89617C6E8",
+    "loaderId": "E87E3FE7312FEEA0ECA5294CF6C368D0",
     "isDownload": false
   },
   "desktopOverview": {
@@ -24,8 +24,8 @@
     "layerControls": 4,
     "localSources": [
       "/frontend/data/basemap/countries.geojson",
-      "/frontend/data/basemap/lakes.geojson",
       "/frontend/data/basemap/rivers.geojson",
+      "/frontend/data/basemap/lakes.geojson",
       "/frontend/data/basemap/china_admin_2024/province.geojson",
       "/frontend/data/basemap/china_admin_2024/city.geojson",
       "/frontend/data/basemap/china_admin_2024/county.geojson"
@@ -43,9 +43,9 @@
     "labels": 36,
     "events": "8 条候选"
   },
-  "timeline": "第 49 章 / 共 119 章",
+  "timeline": "第 49 章 · 208 年",
   "playback": {
-    "chapter": "第 50 章 / 共 119 章",
+    "chapter": "第 50 章 · 208 年",
     "playing": "true"
   },
   "eventFilter": "第 49 章及以前 · 29 条事件候选 · 211 处有坐标的原文地名 · 当前视野标注 36 个古地名",
@@ -115,11 +115,11 @@
   "externalRequests": [],
   "httpErrors": [
     {
-      "url": "http://127.0.0.1:8765/data/core.json",
+      "url": "http://127.0.0.1:8765/data/events.json",
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/events.json",
+      "url": "http://127.0.0.1:8765/data/core.json",
       "status": 404
     },
     {
@@ -147,7 +147,7 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/events.json",
+      "url": "http://127.0.0.1:8765/data/geocodes.json",
       "status": 404
     },
     {
@@ -155,7 +155,7 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/geocodes.json",
+      "url": "http://127.0.0.1:8765/data/events.json",
       "status": 404
     },
     {
