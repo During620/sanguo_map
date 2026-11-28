@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "260A9DDFA5EF8721B6306E15B8C697CF",
-    "loaderId": "92B2D48776360A42F4927C5A213551AE",
+    "frameId": "FBA2A6B5D076921916D9C7E699B45134",
+    "loaderId": "FCCF8219DC32803EE0DD1C4471146959",
     "isDownload": false
   },
   "desktopOverview": {
@@ -118,43 +118,7 @@
   ],
   "httpErrors": [
     {
-      "url": "http://127.0.0.1:8765/data/core.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/geocodes.json",
-      "status": 404
-    },
-    {
       "url": "http://127.0.0.1:8765/data/events.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/mentions.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-county.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-world.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/events.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/mentions.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
       "status": 404
     },
     {
@@ -162,7 +126,15 @@
       "status": 404
     },
     {
+      "url": "http://127.0.0.1:8765/data/mentions.json",
+      "status": 404
+    },
+    {
       "url": "http://127.0.0.1:8765/data/geocodes.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
       "status": 404
     },
     {

@@ -577,3 +577,37 @@ summary{cursor:pointer;color:#698156;padding:5px 0}summary:hover{color:#365a35}
 /* —— 纸面纤维噪点 —— */
 .map-canvas.leaflet-container::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:900;opacity:.1;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");background-size:160px 160px}
 [data-theme="night"] .map-canvas.leaflet-container::after{opacity:.07;mix-blend-mode:screen}
+
+/* —— 图例卡片：可收起 —— */
+.map-cartouche{transition:padding .15s}
+.map-cartouche .legend-toggle{position:absolute;top:5px;right:5px;width:15px;height:15px;padding:0;border-radius:50%;border:1px solid #b7a582;background:#fbf7ee;color:#6d5a3c;font:11px/13px var(--sans);cursor:pointer;z-index:2}
+.map-cartouche .legend-toggle:hover{background:#efe4cd}
+.map-cartouche .is-hidden{display:none}
+.map-cartouche.is-collapsed{min-width:0;padding:6px 26px 6px 10px}
+#point-legend{left:auto;right:22px;bottom:62px}
+.point-legend .legend-rows{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;margin-top:2px}
+.point-legend .row{display:flex;align-items:center;gap:5px;margin:2px 0;font-size:10.5px;color:#463c2c;white-space:nowrap}
+.point-legend .dot{width:7px;height:7px;border-radius:50%;border:1px solid transparent;flex:none}
+.point-legend .dot-war{width:9px;height:9px}
+.point-legend .dot-ring{width:6px;height:6px;border-radius:50%;border-width:1px;border-style:solid}
+[data-theme="night"] #point-legend{background:rgba(16,32,41,.92);border-color:#3d5a63}
+[data-theme="night"] .point-legend .row{color:#cfdcd8}
+
+/* —— 地名标签去掉白框，做成印在纸上 —— */
+.leaflet-tooltip.historical-place-label{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 1px;font-size:13px;color:#543c22;text-shadow:0 0 3px rgba(252,246,232,.95),0 1px 0 rgba(255,252,244,.9),0 0 6px rgba(252,246,232,.8)}
+.leaflet-tooltip.historical-place-label:before{display:none!important}
+[data-theme="night"] .leaflet-tooltip.historical-place-label{color:#e4d6b6;text-shadow:0 0 4px rgba(10,22,28,.95),0 0 8px rgba(10,22,28,.8)}
+
+/* —— 面板去卡片化：小圆角、无投影、发丝线 —— */
+.panel,.cockpit-world .glass-panel{border-radius:3px!important;box-shadow:none!important}
+.cockpit-world .detail-panel,.cockpit-world .scene-panel{box-shadow:0 1px 0 rgba(80,60,30,.06)!important}
+.stat-card{border-radius:2px!important;box-shadow:none!important}
+.hero-link,.secondary-button,.primary-button{border-radius:2px!important}
+
+/* —— 时间轴与年表：细线、方角 —— */
+.era-strip{border-radius:2px!important;box-shadow:none!important;border-color:#c9b692}
+.era-track{border-radius:0!important;height:12px}
+.era-bands,.era-band{border-radius:0!important}
+.era-toggle,.era-handle span{border-radius:2px!important}
+.timeline-control{border-radius:2px}
+input[type="range"]{-webkit-appearance:none;height:3px;border-radius:0;background:linear-gradient(90deg,#8a6f4a var(--progress,0%),#d8c6a6 var(--progress,0%))}

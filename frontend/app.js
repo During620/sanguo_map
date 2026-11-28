@@ -12,6 +12,14 @@ const TIMELINE_URL = "/frontend/data/historical/kingdoms_timeline.geojson?v=2";
 const ZHOU_URL = "/frontend/data/historical/zhou_boundaries.geojson?v=1";
 // 章 → 年：按原著重大事件锚定，中间线性插值（184 黄巾起事 … 280 三家归晋）
 const CHAPTER_YEARS = [[1,184],[4,190],[9,192],[14,196],[20,200],[26,200],[30,202],[34,207],[42,208],[50,208],[56,210],[59,212],[63,214],[68,216],[72,219],[78,220],[81,221],[84,222],[88,224],[93,228],[101,234],[106,238],[110,249],[112,252],[116,263],[118,265],[119,280]];
+const EVENT_COLORS = {
+  war: ["#a3301d", "#571a0f"],
+  movement: ["#3f6472", "#1d333d"],
+  politics: ["#8a6a3a", "#4b371b"],
+  alliance: ["#5c6b53", "#313d2c"],
+  appointment: ["#6d4b52", "#3b2529"],
+  death: ["#3a3a35", "#1d1d19"]
+};
 const TERRITORY_LINE = { han: "#8a7850", wei: "#3f5a75", shu: "#7a3a2d", wu: "#3c5539", jin: "#57496b" };
 function chapterYear(ordinal) {
   const c = Math.max(1, Math.min(119, Number(ordinal) || 1));
@@ -658,7 +666,8 @@ function drawOverviewMap() {
     if (personId !== "all" && !participants.includes(personId)) return;
     visibleEventCount += 1;
     const war = props.event_type_candidate === "war";
-    const marker = L.circleMarker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], { radius: war ? 4.6 : 2.8, color: war ? "#5c1b11" : "#2f3a33", weight: .7, fillColor: war ? "#a3301d" : "#3b4a40", fillOpacity: .88 });
+    const tone = EVENT_COLORS[props.event_type_candidate] || ["#3b4a40", "#22302a"];
+    const marker = L.circleMarker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], { radius: war ? 4.2 : 2.5, color: tone[1], weight: .6, fillColor: tone[0], fillOpacity: .85 });
     marker.bindPopup(popupNode(`${EVENT_LABELS[props.event_type_candidate] || props.event_type_candidate} · ${props.historical_toponym}`, `第 ${props.chapter_order} 章 · ${props.paragraph_id}`, props.source_excerpt, () => jumpToParagraph(props.chapter_id, props.paragraph_id), [props.historical_toponym]));
     marker.on("click", () => {
       const event = state.events.find(row => row.event_id === props.event_id);

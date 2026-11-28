@@ -7,7 +7,7 @@ function applyAtlasMapTheme(map) {
   if (!layers) return;
   const night = document.documentElement.dataset.theme === "night";
   layers.countries.setStyle({color:night?"#4a5f66":"#b9ac92",fillColor:"#000",fillOpacity:0,weight:.7,opacity:night?.4:.75});
-  layers.lakes.setStyle({color:night?"#335763":"#a3b8ae",fillColor:night?"#14262f":"#cfdcd5",fillOpacity:.85});
+  layers.lakes.setStyle({color:night?"#3f6b78":"#a3b8ae",fillColor:night?"#16333c":"#cfdcd5",fillOpacity:night?.5:.85});
   layers.rivers.setStyle({color:night?"#3c6572":"#8fa9b5",weight:night?.7:.85,opacity:.8});
   if (layers.territory) layers.territory.setStyle(feature=>({stroke:false,fillColor:feature.properties.color||"#8b8b7a",fillOpacity:night?.4:.5}));
   if (layers.territoryEdge) layers.territoryEdge.setStyle(feature=>{
@@ -136,10 +136,12 @@ function setupCockpitShell() {
   hud.innerHTML=`<span>视图中心 <b id="hud-center">—</b></span><span>缩放 <b id="hud-zoom">—</b><span class="hud-separator">/</span>第 <b id="hud-chapter">1</b> 章</span>`;
   const tabs=document.createElement("nav");tabs.className="cockpit-mobile-tabs";tabs.setAttribute("aria-label","地图工作台面板");
   tabs.innerHTML=`<button data-cockpit-sheet="scene" aria-controls="scene-panel" aria-expanded="false">${icon("layers")}<span>场景</span></button><button data-cockpit-sheet="timeline" aria-controls="command-dock" aria-expanded="false">${icon("route")}<span>时间轴</span></button><button data-cockpit-sheet="evidence" aria-controls="overview-evidence" aria-expanded="false">${icon("file")}<span>证据</span></button><button id="mobile-cockpit-search">${icon("search")}<span>检索</span></button>`;
-  const cartouche=document.createElement("div");cartouche.id="map-cartouche";cartouche.className="map-cartouche";cartouche.dataset.mapObstacle="";cartouche.innerHTML='<h4>势力</h4><div id="cartouche-items"></div><p class="yr" id="cartouche-year"></p>';
+  const pointLegend=document.createElement("div");pointLegend.id="point-legend";pointLegend.className="map-cartouche point-legend";pointLegend.dataset.mapObstacle="";
+  pointLegend.innerHTML='<button class="legend-toggle" data-target="point-legend-body" aria-label="收起图例">−</button><div id="point-legend-body"><h4>点位</h4><div class="legend-rows" id="point-legend-rows"></div></div>';
+  const cartouche=document.createElement("div");cartouche.id="map-cartouche";cartouche.className="map-cartouche";cartouche.dataset.mapObstacle="";cartouche.innerHTML='<button class="legend-toggle" data-target="cartouche-body" aria-label="收起图例">−</button><div id="cartouche-body"><h4>势力</h4><div id="cartouche-items"></div><p class="yr" id="cartouche-year"></p></div>';
   const era=document.createElement("div");era.id="era-strip";era.className="era-strip";era.dataset.mapObstacle="";
   era.innerHTML='<div class="era-body"><div class="era-track" id="era-track"><div class="era-bands" id="era-bands"></div><div class="era-handle" id="era-handle"><span id="era-handle-label">184 年</span></div></div><div class="era-ticks" id="era-ticks"></div></div><button id="era-toggle" class="era-toggle" aria-expanded="true" title="收起年表">年表</button>';
-  world.append(heading,scene,evidence,hud,dock,tabs,cartouche,era);
+  world.append(heading,scene,evidence,hud,dock,tabs,cartouche,pointLegend,era);
   oldGrid.remove();overview.querySelector(".notice-bar")?.remove();overview.append(world);
   overview.classList.add("cockpit-page");
   document.querySelector(".map-inscription")?.remove();
@@ -187,6 +189,8 @@ function setupCockpitShell() {
 
 function cockpitReady() {
   if (typeof setupEraStrip === "function") setupEraStrip();
+  if (typeof fillPointLegend === "function") fillPointLegend();
+  if (typeof wireLegendToggles === "function") wireLegendToggles();
   cockpit.ready=true;
   const map=state.maps.overview;
   const telemetry=()=>{const center=map.getCenter();$("hud-center").textContent=`${Math.abs(center.lat).toFixed(3)}°${center.lat>=0?"N":"S"} ${Math.abs(center.lng).toFixed(3)}°${center.lng>=0?"E":"W"}`;$("hud-zoom").textContent=map.getZoom().toFixed(2);$("hud-chapter").textContent=String(state.selectedChapter);};
@@ -272,6 +276,35 @@ function syncEraStrip(year) {
   const y = Number.isFinite(year) ? year : chapterYear(state.selectedChapter);
   handle.style.left = eraPercent(y) + "%";
   if (label) label.textContent = y + " 年";
+}
+
+
+function fillPointLegend() {
+  const rows = document.getElementById("point-legend-rows");
+  if (!rows) return;
+  const labels = typeof EVENT_LABELS !== "undefined" ? EVENT_LABELS : {};
+  const order = ["war", "movement", "politics", "alliance", "appointment", "death"];
+  const eventRows = order.filter(k => labels[k]).map(k => {
+    const tone = (typeof EVENT_COLORS !== "undefined" && EVENT_COLORS[k]) || ["#3b4a40", "#22302a"];
+    const shape = k === "war" ? "dot dot-war" : "dot";
+    return '<p class="row"><i class="' + shape + '" style="background:' + tone[0] + ';border-color:' + tone[1] + '"></i>' + labels[k] + "</p>";
+  }).join("");
+  rows.innerHTML = eventRows
+    + '<p class="row"><i class="dot dot-ink" style="background:#3a3a30"></i>古地名</p>'
+    + '<p class="row"><i class="dot dot-ring" style="background:#fbf4e4;border-color:#8a7554"></i>现代参照</p>';
+}
+
+function wireLegendToggles() {
+  document.querySelectorAll(".legend-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const body = document.getElementById(btn.dataset.target);
+      if (!body) return;
+      const hidden = body.classList.toggle("is-hidden");
+      btn.textContent = hidden ? "+" : "−";
+      btn.setAttribute("aria-label", hidden ? "展开图例" : "收起图例");
+      btn.closest(".map-cartouche")?.classList.toggle("is-collapsed", hidden);
+    });
+  });
 }
 
 function setupEraStrip() {
