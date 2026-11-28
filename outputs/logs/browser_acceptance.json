@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "CF4B84F5ADC26AB9E9BA4D5E9A08A09D",
-    "loaderId": "FFF3A0B2CDB7463104C25C5777BA88FC",
+    "frameId": "CE30A6AF45D7C2098999A5DF5DD04564",
+    "loaderId": "48A4D9CEDF7A91D0601D1A08B7E3B249",
     "isDownload": false
   },
   "desktopOverview": {
@@ -24,8 +24,8 @@
     "layerControls": 4,
     "localSources": [
       "/frontend/data/basemap/countries.geojson",
-      "/frontend/data/basemap/rivers.geojson",
       "/frontend/data/basemap/lakes.geojson",
+      "/frontend/data/basemap/rivers.geojson",
       "/frontend/data/basemap/china_admin_2024/province.geojson",
       "/frontend/data/basemap/china_admin_2024/city.geojson",
       "/frontend/data/basemap/china_admin_2024/county.geojson"
@@ -118,15 +118,15 @@
   ],
   "httpErrors": [
     {
-      "url": "http://127.0.0.1:8765/data/core.json",
-      "status": 404
-    },
-    {
       "url": "http://127.0.0.1:8765/data/mentions.json",
       "status": 404
     },
     {
       "url": "http://127.0.0.1:8765/data/events.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/core.json",
       "status": 404
     },
     {
@@ -178,19 +178,19 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/mentions.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
-      "status": 404
-    },
-    {
       "url": "http://127.0.0.1:8765/data/events.json",
       "status": 404
     },
     {
+      "url": "http://127.0.0.1:8765/data/mentions.json",
+      "status": 404
+    },
+    {
       "url": "http://127.0.0.1:8765/data/geocodes.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
       "status": 404
     },
     {

@@ -269,6 +269,14 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   };
   map.on("zoomend", syncZhouLabels);
   syncZhouLabels();
+  // 缩放后重算点位大小
+  let zoomTimer = null;
+  map.on("zoomend", () => {
+    clearTimeout(zoomTimer);
+    zoomTimer = setTimeout(() => {
+      if (map === state.maps.overview && state.page === "overview") drawOverviewMap();
+    }, 140);
+  });
 
   // 2024 现代行政界：默认不显示，只留开关
   const adminGroup = L.layerGroup();
@@ -643,6 +651,15 @@ function renderTerritoryLabels(features, year) {
   updateCartoucheYear(year);
 }
 
+function zoomRadius(zoom, kind) {
+  // 缩放越大，点越小，避免放大后糊住地图
+  const z = Math.max(3, Math.min(9, zoom));
+  const t = Math.max(0, Math.min(1, (z - 4) / 5));
+  const scale = 1 - 0.6 * t;
+  const base = kind === "war" ? 6.2 : kind === "event" ? 4 : kind === "modern" ? 3.4 : 2.8;
+  const floor = kind === "war" ? 2.6 : kind === "event" ? 2 : kind === "modern" ? 2 : 1.5;
+  return Math.max(floor, base * scale);
+}
 function drawOverviewMap() {
   const map = state.maps.overview, group = state.layers.overview;
   if (!map || !state.eventGeo) return;
@@ -667,7 +684,7 @@ function drawOverviewMap() {
     visibleEventCount += 1;
     const war = props.event_type_candidate === "war";
     const tone = EVENT_COLORS[props.event_type_candidate] || ["#3b4a40", "#22302a"];
-    const marker = L.circleMarker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], { radius: war ? 6.2 : 4, color: tone[1], weight: .8, fillColor: tone[0], fillOpacity: .88 });
+    const marker = L.circleMarker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], { radius: zoomRadius(map.getZoom(), war ? "war" : "event"), color: tone[1], weight: .8, fillColor: tone[0], fillOpacity: .88 });
     marker.bindPopup(popupNode(`${EVENT_LABELS[props.event_type_candidate] || props.event_type_candidate} · ${props.historical_toponym}`, `第 ${props.chapter_order} 章 · ${props.paragraph_id}`, props.source_excerpt, () => jumpToParagraph(props.chapter_id, props.paragraph_id), [props.historical_toponym]));
     marker.on("click", () => {
       const event = state.events.find(row => row.event_id === props.event_id);
@@ -698,7 +715,7 @@ function drawOverviewMap() {
     const names = rows.map(row=>row.historical_toponym);
     const ancientLabel = names.slice(0,3).join(" · ") + (names.length > 3 ? ` +${names.length-3}` : "");
     const modern=result.matched_period==="modern";
-    const marker=L.circleMarker([result.latitude,result.longitude],{radius:modern?3.4:2.8,color:modern?"#8a7554":"#3a3a30",weight:modern?1:0,fillColor:modern?"#fbf4e4":"#3a3a30",fillOpacity:modern?.4:.85});
+    const marker=L.circleMarker([result.latitude,result.longitude],{radius:zoomRadius(map.getZoom(), modern?"modern":"place"),color:modern?"#8a7554":"#3a3a30",weight:modern?1:0,fillColor:modern?"#fbf4e4":"#3a3a30",fillOpacity:modern?.4:.85});
     marker.bindPopup(popupNode(names.join("、"),`${result.matched_period||"unknown"} Gazetteer 候选 · ${rows.reduce((sum,row)=>sum+(row.project_source_occurrence_count||0),0)} 次原文命中`,modern?"现代地名志候选坐标；不代表三国地名的历史位置。":"历史地名志候选坐标；地名含义与年代仍需核验。",()=>selectPlace(result)));
     const inView = viewBounds.contains([result.latitude,result.longitude]);
     const placement = showLabels && inView && labelCount < labelLimit ? findLabelPlacement(map, [result.latitude,result.longitude], ancientLabel, labelBoxes) : null;
