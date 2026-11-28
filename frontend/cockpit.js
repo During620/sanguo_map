@@ -9,10 +9,11 @@ function applyAtlasMapTheme(map) {
   layers.countries.setStyle({color:night?"#4a5f66":"#b9ac92",fillColor:"#000",fillOpacity:0,weight:.7,opacity:night?.4:.75});
   layers.lakes.setStyle({color:night?"#335763":"#a3b8ae",fillColor:night?"#14262f":"#cfdcd5",fillOpacity:.85});
   layers.rivers.setStyle({color:night?"#3c6572":"#8fa9b5",weight:night?.7:.85,opacity:.8});
-  if (layers.territory) layers.territory.setStyle(feature=>{
+  if (layers.territory) layers.territory.setStyle(feature=>({stroke:false,fillColor:feature.properties.color||"#8b8b7a",fillOpacity:night?.4:.5}));
+  if (layers.territoryEdge) layers.territoryEdge.setStyle(feature=>{
     const key=feature.properties.key||"";
     const line=(typeof TERRITORY_LINE!=="undefined"&&TERRITORY_LINE[key])||"#5c5c50";
-    return {color:line,weight:1.5,opacity:.9,fillColor:feature.properties.color||"#8b8b7a",fillOpacity:night?.4:.5};
+    return {color:line,weight:1.4,opacity:.9,fill:false};
   });
   const level=map._adminBoundaryLevel;
   if (level) layers.adminGroup.eachLayer(layer=>layer.setStyle?.({color:night?"#4d6b75":"#9ea98f",weight:level==="province"?.8:level==="city"?.6:.45,opacity:night?.5:.7,fillOpacity:0}));

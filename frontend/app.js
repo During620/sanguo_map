@@ -183,7 +183,7 @@ function showPage(name, updateHash = true) {
 function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   const map = L.map(elementId, { zoomControl: false, attributionControl: true, preferCanvas: true, minZoom: 3, maxZoom: 9, zoomSnap: .25 }).setView(center, zoom);
   L.control.zoom({ position: "bottomright", zoomInTitle: "放大地图", zoomOutTitle: "缩小地图" }).addTo(map);
-  for (const [name, zIndex] of [["base-terrain", 140], ["base-land", 200], ["base-territory", 210], ["base-water", 220], ["base-grid", 230]]) {
+  for (const [name, zIndex] of [["base-terrain", 140], ["base-land", 200], ["base-territory", 210], ["base-territory-edge", 212], ["base-water", 220], ["base-grid", 230]]) {
     map.createPane(name);
     map.getPane(name).style.zIndex = String(zIndex);
   }
@@ -223,17 +223,16 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   // 疆域图层：按年份换面，内容由 refreshTerritory() 填充
   const territory = L.geoJSON(null, {
     pane: "base-territory",
-    style: feature => ({
-      color: TERRITORY_LINE[feature.properties.key] || "#5c5c50",
-      weight: 1.5,
-      opacity: .9,
-      fillColor: feature.properties.color || "#8b8b7a",
-      fillOpacity: .5
-    }),
+    style: feature => territoryStyle(feature, 1, false),
     onEachFeature: (feature, layer) => {
       const prop = feature.properties;
       layer.bindTooltip(`${prop.label} · ${prop.from}–${prop.to} 年`, { sticky: true, className: "map-label territory-label" });
     }
+  }).addTo(map);
+  const territoryEdge = L.geoJSON(null, {
+    pane: "base-territory-edge",
+    interactive: false,
+    style: feature => territoryStyle(feature, 1, true)
   }).addTo(map);
 
   // 2024 现代行政界：默认不显示，只留开关
@@ -274,7 +273,7 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   map.on("zoomend", drawAdminLevel);
   map.on("zoomend", () => { if (territory) territory.bringToFront?.(); });
 
-  map._atlasBaseLayers = { terrain, countries, lakes, rivers, adminGroup, territory };
+  map._atlasBaseLayers = { terrain, countries, lakes, rivers, adminGroup, territory, territoryEdge };
   map.setAdminBoundaries = setAdminBoundaries;
   const overlayEntries = { "疆域（随章节变化）": territory, "现代省界（2024）": adminGroup, "河流": rivers, "湖泊": lakes };
   L.control.layers(null, overlayEntries, { collapsed: true }).addTo(map);
@@ -545,22 +544,23 @@ function territoryFeatures(year) {
   return state.timeline.features.filter(f => year >= f.properties.from && year <= f.properties.to);
 }
 let territoryToken = 0;
-function territoryAlpha(layer, alpha) {
-  layer.setStyle(feature => ({
-    color: TERRITORY_LINE[feature.properties.key] || "#5c5c50",
-    weight: 1.5,
-    opacity: 0.9 * alpha,
-    fillColor: feature.properties.color || "#8b8b7a",
-    fillOpacity: 0.5 * alpha
-  }));
+function territoryStyle(feature, alpha, edge) {
+  // 填充层只填色不描边；界线单独一层画在最上面，避免同色描边在边界外侧留下浅色光晕
+  if (edge) {
+    return { color: TERRITORY_LINE[feature.properties.key] || "#5c5c50", weight: 1.4, opacity: 0.9 * alpha, fill: false };
+  }
+  return { stroke: false, fillColor: feature.properties.color || "#8b8b7a", fillOpacity: 0.5 * alpha };
 }
-function tweenTerritory(layers, from, to, ms) {
+function paintTerritory(fills, edges, alpha) {
+  for (const layer of fills) layer.setStyle(feature => territoryStyle(feature, alpha, false));
+  for (const layer of edges) layer.setStyle(feature => territoryStyle(feature, alpha, true));
+}
+function tweenTerritory(fills, edges, from, to, ms) {
   return new Promise(resolve => {
     const start = performance.now();
     const step = now => {
       const t = Math.min(1, (now - start) / ms);
-      const v = from + (to - from) * t;
-      for (const layer of layers) territoryAlpha(layer, v);
+      paintTerritory(fills, edges, from + (to - from) * t);
       if (t < 1) requestAnimationFrame(step); else resolve();
     };
     requestAnimationFrame(step);
@@ -577,21 +577,23 @@ function refreshTerritory(year, instant = false) {
     return;
   }
   const token = ++territoryToken;
-  const layers = Object.values(state.maps).map(m => m._atlasBaseLayers?.territory).filter(Boolean);
+  const maps = Object.values(state.maps);
+  const fills = maps.map(m => m._atlasBaseLayers?.territory).filter(Boolean);
+  const edges = maps.map(m => m._atlasBaseLayers?.territoryEdge).filter(Boolean);
   const swap = () => {
     if (token !== territoryToken) return;
     state.territoryPeriod = periodKey;
     syncEraStrip(year);
-    for (const layer of layers) {
+    for (const layer of [...fills, ...edges]) {
       layer.clearLayers();
       layer.addData({ type: "FeatureCollection", features });
-      territoryAlpha(layer, 0);
     }
+    paintTerritory(fills, edges, 0);
     renderTerritoryLabels(features, year);
-    if (!instant) tweenTerritory(layers, 0, 1, 320);
-    else for (const layer of layers) territoryAlpha(layer, 1);
+    if (!instant) tweenTerritory(fills, edges, 0, 1, 320);
+    else paintTerritory(fills, edges, 1);
   };
-  if (!instant && layers.length) tweenTerritory(layers, 1, 0, 180).then(swap);
+  if (!instant && fills.length) tweenTerritory(fills, edges, 1, 0, 180).then(swap);
   else swap();
 }
 function updateCartoucheYear(year) {

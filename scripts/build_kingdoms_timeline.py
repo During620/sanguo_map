@@ -121,7 +121,7 @@ def main():
                 print("缺数据:", source, frm)
                 continue
             geom = smooth(geom, iters=4)
-            geom = roughen(geom, amp=0.09, step=0.055).simplify(0.02, preserve_topology=True)
+            geom = roughen(geom, amp=0.09, step=0.055).simplify(0.03, preserve_topology=True)
             geom = geom.buffer(0.02, join_style=1).buffer(-0.02, join_style=1)  # 磨掉尖刺
             if geom is None or geom.is_empty:
                 continue
@@ -131,7 +131,6 @@ def main():
         for order, geom, props in make_partition(entries):
             if geom.is_empty:
                 continue
-            geom = geom.simplify(0.02, preserve_topology=True)
             features.append({"type": "Feature", "properties": props, "geometry": mapping(geom)})
 
     features.sort(key=lambda f: (f["properties"]["from"], f["properties"]["order"]))
