@@ -12,11 +12,13 @@ import os
 from shapely.geometry import Polygon, mapping, shape
 from shapely.ops import unary_union
 
+from territory_texture import roughen
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "historical", "_incoming", "cliopatria.geojson")
 OUT = os.path.join(ROOT, "frontend", "data", "historical", "kingdoms_timeline.geojson")
 
-COLORS = {"han": "#cdbc93", "wei": "#6b8cae", "shu": "#b25b4a", "wu": "#5d7e5a", "jin": "#8a7aa0"}
+COLORS = {"han": "#c9b183", "wei": "#6b8cae", "shu": "#b25b4a", "wu": "#5d7e5a", "jin": "#8a7aa0"}
 
 # (起始年, 结束年, [(几何来源, 显示名, 颜色键, 叠放次序)])
 # 几何来源可用：Han Dynasty / Cao Wei / Shu Han / Eastern Wu / Western Jin
@@ -59,7 +61,11 @@ def chaikin(ring, iters=2):
     return pts
 
 
-def smooth(geom, iters=2, grow=0.004):
+def smooth(geom, iters=2, grow=0.004, despeckle=0.18):
+    # 先做一次开闭运算，抹掉源数据 0.1° 网格留下的锯齿台阶
+    geom = geom.simplify(0.12, preserve_topology=True)  # 先抹掉 0.1° 网格台阶
+    if despeckle:
+        geom = geom.buffer(despeckle, join_style=1).buffer(-despeckle, join_style=1)
     polys = list(geom.geoms) if geom.geom_type == "MultiPolygon" else [geom]
     out = []
     for poly in polys:
@@ -112,14 +118,15 @@ def main():
             if geom is None:
                 print("缺数据:", source, frm)
                 continue
-            geom = smooth(geom)
+            geom = smooth(geom, iters=4)
+            geom = roughen(geom, amp=0.08, step=0.09).simplify(0.03, preserve_topology=True)
             if geom is None:
                 continue
             features.append({
                 "type": "Feature",
                 "properties": {"name": label, "label": label, "key": key, "color": COLORS[key],
                                "from": frm, "to": to, "order": order},
-                "geometry": mapping(geom.simplify(0.02, preserve_topology=True)),
+                "geometry": mapping(geom),
             })
 
     features.sort(key=lambda f: (f["properties"]["from"], f["properties"]["order"]))

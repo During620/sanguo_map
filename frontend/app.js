@@ -544,20 +544,54 @@ function territoryFeatures(year) {
   if (!state.timeline) return [];
   return state.timeline.features.filter(f => year >= f.properties.from && year <= f.properties.to);
 }
-function refreshTerritory(year) {
+let territoryToken = 0;
+function territoryAlpha(layer, alpha) {
+  layer.setStyle(feature => ({
+    color: TERRITORY_LINE[feature.properties.key] || "#5c5c50",
+    weight: 1.5,
+    opacity: 0.9 * alpha,
+    fillColor: feature.properties.color || "#8b8b7a",
+    fillOpacity: 0.5 * alpha
+  }));
+}
+function tweenTerritory(layers, from, to, ms) {
+  return new Promise(resolve => {
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / ms);
+      const v = from + (to - from) * t;
+      for (const layer of layers) territoryAlpha(layer, v);
+      if (t < 1) requestAnimationFrame(step); else resolve();
+    };
+    requestAnimationFrame(step);
+  });
+}
+function refreshTerritory(year, instant = false) {
   state.territoryYear = year;
   const features = territoryFeatures(year);
-  for (const map of Object.values(state.maps)) {
-    const layer = map._atlasBaseLayers?.territory;
-    if (!layer) continue;
-    layer.clearLayers();
-    layer.addData({ type: "FeatureCollection", features });
-  }
-  const box = $("territory-legend");
+  const token = ++territoryToken;
+  const layers = Object.values(state.maps).map(m => m._atlasBaseLayers?.territory).filter(Boolean);
+  const swap = () => {
+    if (token !== territoryToken) return;
+    for (const layer of layers) {
+      layer.clearLayers();
+      layer.addData({ type: "FeatureCollection", features });
+      territoryAlpha(layer, 0);
+    }
+    renderTerritoryLabels(features, year);
+    if (!instant) tweenTerritory(layers, 0, 1, 320);
+    else for (const layer of layers) territoryAlpha(layer, 1);
+  };
+  if (!instant && layers.length) tweenTerritory(layers, 1, 0, 180).then(swap);
+  else swap();
+}
+function renderTerritoryLabels(features, year) {
+  const box = $("cartouche-items");
   if (box) {
-    box.innerHTML = features.map(f => `<span><i style="background:${f.properties.color}"></i>${f.properties.label}</span>`).join("")
-      + `<span class="territory-note">${year} 年 · 边界为示意</span>`;
+    box.innerHTML = features.map(f => `<p class="row"><i style="background:${f.properties.color}"></i>${f.properties.label}</p>`).join("");
   }
+  const yr = $("cartouche-year");
+  if (yr) yr.textContent = `${year} 年 · 边界为示意`;
 }
 
 function drawOverviewMap() {
@@ -965,7 +999,7 @@ async function main() {
     await loadData();
     setupNavigation();
     setupMaps();
-    refreshTerritory(chapterYear(state.selectedChapter));
+    refreshTerritory(chapterYear(state.selectedChapter), true);
     renderSummary();
     bindControls();
     const initial=location.hash.slice(1);
