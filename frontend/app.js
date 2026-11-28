@@ -9,6 +9,7 @@ const TERRAIN_URL = "/frontend/data/historical/terrain_china.jpg";
 const TERRAIN_BOUNDS = [[5.616, 50.625], [58.814, 157.5]];
 const TERRITORY_URL = "/frontend/data/historical/three_kingdoms_250.geojson?v=2";
 const TIMELINE_URL = "/frontend/data/historical/kingdoms_timeline.geojson?v=2";
+const ZHOU_URL = "/frontend/data/historical/zhou_boundaries.geojson?v=1";
 // 章 → 年：按原著重大事件锚定，中间线性插值（184 黄巾起事 … 280 三家归晋）
 const CHAPTER_YEARS = [[1,184],[4,190],[9,192],[14,196],[20,200],[26,200],[30,202],[34,207],[42,208],[50,208],[56,210],[59,212],[63,214],[68,216],[72,219],[78,220],[81,221],[84,222],[88,224],[93,228],[101,234],[106,238],[110,249],[112,252],[116,263],[118,265],[119,280]];
 const TERRITORY_LINE = { han: "#8a7850", wei: "#3f5a75", shu: "#7a3a2d", wu: "#3c5539", jin: "#57496b" };
@@ -34,7 +35,7 @@ function bindRecordAction(node, action) {
   node.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); action(); } });
 }
 function paragraphText(id) { return state.paragraphTexts?.get(id) || ""; }
-const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, historical: null, timeline: null, territoryYear: 184, territoryPeriod: "", eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
+const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, historical: null, timeline: null, zhou: null, territoryYear: 184, territoryPeriod: "", eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
 
 async function json(url) {
   const response = await fetch(url);
@@ -106,6 +107,7 @@ async function legacyData() {
 async function loadData() {
   const data = (await bundledData()) || (await legacyData());
   const timeline = await optionalJson(TIMELINE_URL);
+  const zhou = await optionalJson(ZHOU_URL);
   Object.assign(state, {
     chapters: data.chapters, people: data.people, peopleMentions: data.personMentions,
     placeMentions: data.placeMentions, places: data.places, events: data.events, times: data.times,
@@ -113,6 +115,7 @@ async function loadData() {
     bufferGeo: data.bufferGeo, kdeGeo: data.kdeGeo, trackGeo: data.trackGeo,
     historical: data.historical,
     timeline,
+    zhou,
     basemap: { countries: data.countries, rivers: data.rivers, lakes: data.lakes, adminProvince: data.adminProvince, adminCity: data.adminCity, adminCounty: data.adminCounty }
   });
   state.paragraphTexts = new Map();
@@ -183,7 +186,7 @@ function showPage(name, updateHash = true) {
 function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   const map = L.map(elementId, { zoomControl: false, attributionControl: true, preferCanvas: true, minZoom: 3, maxZoom: 9, zoomSnap: .25 }).setView(center, zoom);
   L.control.zoom({ position: "bottomright", zoomInTitle: "放大地图", zoomOutTitle: "缩小地图" }).addTo(map);
-  for (const [name, zIndex] of [["base-terrain", 140], ["base-land", 200], ["base-territory", 210], ["base-territory-edge", 212], ["base-water", 220], ["base-grid", 230]]) {
+  for (const [name, zIndex] of [["base-terrain", 140], ["base-land", 200], ["base-territory", 210], ["base-territory-edge", 212], ["base-zhou", 214], ["base-water", 220], ["base-grid", 230]]) {
     map.createPane(name);
     map.getPane(name).style.zIndex = String(zIndex);
   }
@@ -235,6 +238,30 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
     style: feature => territoryStyle(feature, 1, true)
   }).addTo(map);
 
+  // 州界示意：细虚线 + 楷体州名，只在放大到 4 级以上显示
+  const zhou = L.geoJSON(state.zhou || { type: "FeatureCollection", features: [] }, {
+    pane: "base-zhou",
+    interactive: false,
+    style: { color: "#9c7647", weight: 1, opacity: .45, dashArray: "7 5", fill: false }
+  }).addTo(map);
+  const zhouLabels = L.layerGroup();
+  if (state.zhou) {
+    for (const feat of state.zhou.features) {
+      const p = feat.properties;
+      L.marker([p.label_y, p.label_x], {
+        interactive: false,
+        icon: L.divIcon({ className: "zhou-label", html: `<span>${p.name}</span>`, iconSize: null })
+      }).addTo(zhouLabels);
+    }
+  }
+  const syncZhouLabels = () => {
+    const on = map.getZoom() >= 4;
+    if (on && !map.hasLayer(zhouLabels)) zhouLabels.addTo(map);
+    if (!on && map.hasLayer(zhouLabels)) map.removeLayer(zhouLabels);
+  };
+  map.on("zoomend", syncZhouLabels);
+  syncZhouLabels();
+
   // 2024 现代行政界：默认不显示，只留开关
   const adminGroup = L.layerGroup();
   let activeAdminLevel = null;
@@ -273,7 +300,7 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   map.on("zoomend", drawAdminLevel);
   map.on("zoomend", () => { if (territory) territory.bringToFront?.(); });
 
-  map._atlasBaseLayers = { terrain, countries, lakes, rivers, adminGroup, territory, territoryEdge };
+  map._atlasBaseLayers = { terrain, countries, lakes, rivers, adminGroup, territory, territoryEdge, zhou };
   map.setAdminBoundaries = setAdminBoundaries;
   const overlayEntries = { "疆域（随章节变化）": territory, "现代省界（2024）": adminGroup, "河流": rivers, "湖泊": lakes };
   L.control.layers(null, overlayEntries, { collapsed: true }).addTo(map);

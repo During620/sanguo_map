@@ -554,3 +554,22 @@ summary{cursor:pointer;color:#698156;padding:5px 0}summary:hover{color:#365a35}
  .back-top{right:16px;bottom:18px;width:40px;height:40px}.loading-banner{padding:16px;gap:12px;flex-wrap:wrap}.loading-banner strong{font-size:16px}
  .loading-banner #loading-message{font-size:11px}.loading-banner .secondary-button{margin-left:38px}
 }
+
+/* —— 古地图风格：楷体地名、州名 —— */
+:root{--kai:"KaiTi","STKaiti","Kaiti SC","楷体","Kaiti TC",serif}
+.leaflet-tooltip.map-label{font-family:var(--kai);font-size:12.5px;letter-spacing:.12em;color:#5b4327;background:#fbf5e6;border:1px solid #cbb794;box-shadow:0 1px 4px rgba(90,66,34,.18);padding:1px 6px}
+.leaflet-tooltip.map-label.water-label{font-size:11px;color:#5a7b86;border-color:#b9cdd2;background:#f3f7f6}
+.zhou-label{background:none!important;border:0!important}
+.zhou-label span{display:block;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--kai);font-size:16px;font-weight:600;letter-spacing:.3em;color:#7b5730;opacity:.9;text-shadow:0 1px 0 rgba(255,250,236,.95),0 0 8px rgba(245,236,216,.9)}
+[data-theme="night"] .leaflet-tooltip.map-label{background:#16262e;border-color:#3f5a63;color:#d6c9ad}
+[data-theme="night"] .zhou-label span{color:#cdb489;text-shadow:0 0 8px rgba(10,22,28,.9)}
+/* 让羊皮纸更旧一点 */
+.terrain-overlay{filter:sepia(.16) saturate(1.04) contrast(.98) brightness(1.01)}
+
+/* —— 古地图质感：地名标签改楷体、去掉现代感边框 —— */
+.leaflet-tooltip.historical-place-label{border:1px solid rgba(176,146,102,.45);background:rgba(252,246,232,.86);color:#5b4327;font:500 12.5px/1.45 var(--kai);letter-spacing:.06em;padding:2px 6px;border-radius:2px;box-shadow:0 1px 3px rgba(90,66,34,.12)}
+.leaflet-tooltip.historical-place-label:before{opacity:.5}
+/* 面板配色往旧纸靠一点 */
+:root{--bg:#f3ecdd;--panel:#fdf8ec;--panel2:#f0e7d4;--line:#e0d2b8;--ink:#3b3025;--muted:#7d705c;--paper:#faf4e6}
+.page-heading h1,.panel-head h2{color:#3f3222}
+.sidebar{background:#1f2b26}
