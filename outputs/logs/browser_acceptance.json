@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "CE30A6AF45D7C2098999A5DF5DD04564",
-    "loaderId": "48A4D9CEDF7A91D0601D1A08B7E3B249",
+    "frameId": "C46E1738F6C72161DA9900B9DA7D7466",
+    "loaderId": "BAF4C879402B597CCF89FB029D93D2D1",
     "isDownload": false
   },
   "desktopOverview": {
@@ -24,8 +24,8 @@
     "layerControls": 4,
     "localSources": [
       "/frontend/data/basemap/countries.geojson",
-      "/frontend/data/basemap/lakes.geojson",
       "/frontend/data/basemap/rivers.geojson",
+      "/frontend/data/basemap/lakes.geojson",
       "/frontend/data/basemap/china_admin_2024/province.geojson",
       "/frontend/data/basemap/china_admin_2024/city.geojson",
       "/frontend/data/basemap/china_admin_2024/county.geojson"
@@ -39,7 +39,7 @@
     "events": "14 条候选"
   },
   "chapterFortyNine": {
-    "status": "第 49 章及以前 · 45 条事件候选 · 211 处有坐标的原文地名 · 当前视野标注 36 个古地名",
+    "status": "第 49 章及以前 · 45 条事件候选 · 214 处有坐标的原文地名 · 当前视野标注 36 个古地名",
     "labels": 36,
     "events": "8 条候选"
   },
@@ -48,7 +48,7 @@
     "chapter": "第 50 章 · 208 年",
     "playing": "true"
   },
-  "eventFilter": "第 49 章及以前 · 29 条事件候选 · 211 处有坐标的原文地名 · 当前视野标注 36 个古地名",
+  "eventFilter": "第 49 章及以前 · 29 条事件候选 · 214 处有坐标的原文地名 · 当前视野标注 36 个古地名",
   "labelsOff": 0,
   "labelsOn": 36,
   "zoomedLabels": 0,
@@ -118,34 +118,6 @@
   ],
   "httpErrors": [
     {
-      "url": "http://127.0.0.1:8765/data/mentions.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/events.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/core.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/geocodes.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-county.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/basemap-world.json",
-      "status": 404
-    },
-    {
       "url": "http://127.0.0.1:8765/data/core.json",
       "status": 404
     },
@@ -174,15 +146,7 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/core.json",
-      "status": 404
-    },
-    {
       "url": "http://127.0.0.1:8765/data/events.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/mentions.json",
       "status": 404
     },
     {
@@ -190,11 +154,19 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
+      "url": "http://127.0.0.1:8765/data/core.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/mentions.json",
       "status": 404
     },
     {
       "url": "http://127.0.0.1:8765/data/basemap-county.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/basemap-admin.json",
       "status": 404
     },
     {

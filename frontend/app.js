@@ -672,9 +672,15 @@ function drawOverviewMap() {
   });
   map.getContainer().querySelectorAll(".historical-place-label").forEach(node=>node.remove());
   group.clearLayers();
+  const zoom = map.getZoom();
+  // 同一屏幕格子里的事件合成一个点，避免低缩放时糊成一团
+  const px = 360 / (256 * Math.pow(2, zoom));
+  const cell = Math.max(0.02, 14 * px);        // 事件：14px 一格
+  const placeCell = Math.max(0.015, 9 * px);   // 地名：9px 一格，保留更细的分布
   const type = $("event-filter").value;
   const personId = $("person-filter").value;
   let visibleEventCount = 0;
+  const eventBuckets = new Map();
   state.eventGeo.features.forEach(feature => {
     if ($("layer-events")?.checked === false) return;
     const props = feature.properties;
@@ -682,29 +688,48 @@ function drawOverviewMap() {
     const participants = JSON.parse(props.candidate_person_ids || "[]");
     if (personId !== "all" && !participants.includes(personId)) return;
     visibleEventCount += 1;
+    const [lon, lat] = feature.geometry.coordinates;
     const war = props.event_type_candidate === "war";
-    const tone = EVENT_COLORS[props.event_type_candidate] || ["#3b4a40", "#22302a"];
-    const marker = L.circleMarker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], { radius: zoomRadius(map.getZoom(), war ? "war" : "event"), color: tone[1], weight: .8, fillColor: tone[0], fillOpacity: .88 });
-    marker.bindPopup(popupNode(`${EVENT_LABELS[props.event_type_candidate] || props.event_type_candidate} · ${props.historical_toponym}`, `第 ${props.chapter_order} 章 · ${props.paragraph_id}`, props.source_excerpt, () => jumpToParagraph(props.chapter_id, props.paragraph_id), [props.historical_toponym]));
-    marker.on("click", () => {
-      const event = state.events.find(row => row.event_id === props.event_id);
-      if (event) selectEvent(event);
-    });
-    marker.addTo(group);
+    const key = `${Math.round(lat / cell)}_${Math.round(lon / cell)}_${war ? "w" : "e"}`;
+    if (!eventBuckets.has(key)) eventBuckets.set(key, { war, lat: 0, lon: 0, items: [] });
+    const bucket = eventBuckets.get(key);
+    bucket.lat += lat;
+    bucket.lon += lon;
+    bucket.items.push(feature);
   });
+  for (const bucket of eventBuckets.values()) {
+    const n = bucket.items.length;
+    const lat = bucket.lat / n, lon = bucket.lon / n;
+    const props = bucket.items[0].properties;
+    const tone = EVENT_COLORS[props.event_type_candidate] || ["#3b4a40", "#22302a"];
+    const radius = zoomRadius(zoom, bucket.war ? "war" : "event") * (n > 1 ? Math.min(2.1, 1 + 0.3 * Math.log2(n)) : 1);
+    const marker = L.circleMarker([lat, lon], { radius, color: tone[1], weight: n > 1 ? 1.1 : .8, fillColor: tone[0], fillOpacity: n > 1 ? .92 : .88 });
+    if (n === 1) {
+      marker.bindPopup(popupNode(`${EVENT_LABELS[props.event_type_candidate] || props.event_type_candidate} · ${props.historical_toponym}`, `第 ${props.chapter_order} 章 · ${props.paragraph_id}`, props.source_excerpt, () => jumpToParagraph(props.chapter_id, props.paragraph_id), [props.historical_toponym]));
+      marker.on("click", () => {
+        const event = state.events.find(row => row.event_id === props.event_id);
+        if (event) selectEvent(event);
+      });
+    } else {
+      const names = bucket.items.slice(0, 8).map(item => `${item.properties.historical_toponym}（第 ${item.properties.chapter_order} 章）`);
+      marker.bindPopup(popupNode(`${n} 条事件候选`, names.join("、") + (n > 8 ? " 等" : ""), "点一下放大查看具体条目。", () => map.setView([lat, lon], Math.min(9, zoom + 1)), []));
+      marker.bindTooltip(`${n} 条`, { direction: "top", className: "map-label cluster-label" });
+    }
+    marker.addTo(group);
+  }
+
   const visibleNames = new Set(state.placeMentions.filter(row=>row.chapter_order<=state.selectedChapter).map(row=>row.historical_toponym));
-  const coordinateGroups = new Map();
+  const placeBuckets = new Map();
   for (const result of state.geocodes) {
     if (result.geocode_status !== "OK" || result.longitude == null || !visibleNames.has(result.historical_toponym)) continue;
     if (result.matched_period === "modern" && $("layer-modern")?.checked === false) continue;
     if (result.matched_period !== "modern" && $("layer-historic")?.checked === false) continue;
-    const key = `${Number(result.longitude).toFixed(5)},${Number(result.latitude).toFixed(5)}`;
-    if (!coordinateGroups.has(key)) coordinateGroups.set(key, []);
-    coordinateGroups.get(key).push(result);
+    const key = `${Math.round(result.latitude / placeCell)}_${Math.round(result.longitude / placeCell)}`;
+    if (!placeBuckets.has(key)) placeBuckets.set(key, []);
+    placeBuckets.get(key).push(result);
   }
-  const placeGroups = [...coordinateGroups.values()].map(rows => rows.sort((a,b)=>(b.project_source_occurrence_count||0)-(a.project_source_occurrence_count||0)));
+  const placeGroups = [...placeBuckets.values()].map(rows => rows.sort((a,b)=>(b.project_source_occurrence_count||0)-(a.project_source_occurrence_count||0)));
   placeGroups.sort((a,b)=>(b[0].project_source_occurrence_count||0)-(a[0].project_source_occurrence_count||0));
-  const zoom = map.getZoom();
   const labelLimit = zoom < 4.1 ? 12 : zoom < 5.1 ? 36 : zoom < 6.4 ? 70 : 110;
   const showLabels = $("place-label-toggle")?.checked !== false;
   const viewBounds = map.getBounds();
@@ -713,20 +738,28 @@ function drawOverviewMap() {
   placeGroups.forEach(rows => {
     const result = rows[0];
     const names = rows.map(row=>row.historical_toponym);
-    const ancientLabel = names.slice(0,3).join(" · ") + (names.length > 3 ? ` +${names.length-3}` : "");
-    const modern=result.matched_period==="modern";
-    const marker=L.circleMarker([result.latitude,result.longitude],{radius:zoomRadius(map.getZoom(), modern?"modern":"place"),color:modern?"#8a7554":"#3a3a30",weight:modern?1:0,fillColor:modern?"#fbf4e4":"#3a3a30",fillOpacity:modern?.4:.85});
-    marker.bindPopup(popupNode(names.join("、"),`${result.matched_period||"unknown"} Gazetteer 候选 · ${rows.reduce((sum,row)=>sum+(row.project_source_occurrence_count||0),0)} 次原文命中`,modern?"现代地名志候选坐标；不代表三国地名的历史位置。":"历史地名志候选坐标；地名含义与年代仍需核验。",()=>selectPlace(result)));
-    const inView = viewBounds.contains([result.latitude,result.longitude]);
-    const placement = showLabels && inView && labelCount < labelLimit ? findLabelPlacement(map, [result.latitude,result.longitude], ancientLabel, labelBoxes) : null;
-    if (placement) {
-      bindHistoricalPlaceLabel(marker, ancientLabel, placement, names);
-      labelCount += 1;
+    const modern = result.matched_period === "modern";
+    const lat = rows.reduce((sum,row)=>sum+row.latitude,0) / rows.length;
+    const lon = rows.reduce((sum,row)=>sum+row.longitude,0) / rows.length;
+    const clustered = rows.length > 1;
+    const radius = zoomRadius(zoom, modern ? "modern" : "place") * (clustered ? Math.min(1.9, 1 + 0.25 * Math.log2(rows.length)) : 1);
+    const marker = L.circleMarker([lat, lon], { radius, color: modern ? "#8a7554" : "#3a3a30", weight: modern ? 1 : 0, fillColor: modern ? "#fbf4e4" : "#3a3a30", fillOpacity: modern ? .4 : .85 });
+    if (clustered) {
+      marker.bindPopup(popupNode(names.slice(0,5).join("、") + (names.length>5? ` 等 ${names.length} 处` : ""), `${rows.length} 处地名/候选坐标`, "放大后可以看到每个点位。", () => map.setView([lat, lon], Math.min(9, zoom + 1)), names.slice(0,5)));
+    } else {
+      const ancientLabel = names.join(" · ");
+      marker.bindPopup(popupNode(names.join("、"),`${result.matched_period||"unknown"} Gazetteer 候选 · ${rows.reduce((sum,row)=>sum+(row.project_source_occurrence_count||0),0)} 次原文命中`,modern?"现代地名志候选坐标；不代表三国地名的历史位置。":"历史地名志候选坐标；地名含义与年代仍需核验。",()=>selectPlace(result)));
+      const inView = viewBounds.contains([lat, lon]);
+      const placement = showLabels && inView && labelCount < labelLimit ? findLabelPlacement(map, [lat, lon], ancientLabel, labelBoxes) : null;
+      if (placement) {
+        bindHistoricalPlaceLabel(marker, ancientLabel, placement, names);
+        labelCount += 1;
+      }
+      marker.on("click",()=>openPlaceProfile(result.historical_toponym, names));
     }
-    marker.on("click",()=>openPlaceProfile(result.historical_toponym, names));
     marker.addTo(group);
   });
-  $("map-dynamic-status").textContent = `第 ${state.selectedChapter} 章及以前 · ${number(visibleEventCount)} 条事件候选 · ${number(placeGroups.length)} 处有坐标的原文地名${showLabels ? ` · 当前视野标注 ${number(labelCount)} 个古地名` : " · 地名标签已关闭"}`;
+  $("map-dynamic-status").textContent = `第 ${state.selectedChapter} 章及以前 · ${number(visibleEventCount)} 条事件候选 · ${number(placeGroups.reduce((sum,rows)=>sum+rows.length,0))} 处有坐标的原文地名${showLabels ? ` · 当前视野标注 ${number(labelCount)} 个古地名` : " · 地名标签已关闭"}`;
 }
 function mapLabelObstacles(map) {
   const rect = map.getContainer().getBoundingClientRect();
