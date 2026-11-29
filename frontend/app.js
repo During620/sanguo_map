@@ -652,13 +652,15 @@ function renderTerritoryLabels(features, year) {
 }
 
 function zoomRadius(zoom, kind) {
-  // 缩放越大，点越小，避免放大后糊住地图
   const z = Math.max(3, Math.min(9, zoom));
+  // 300 比例尺（5 级）以上：沿用原来的逐级缩小逻辑
   const t = Math.max(0, Math.min(1, (z - 4) / 5));
-  const scale = 1 - 0.6 * t;
+  let scale = 1 - 0.6 * t;
+  // 300 比例尺（5 级）以下：越往外越淡，到 1000 比例尺（3 级）几乎看不见
+  if (z < 5) scale *= Math.max(0.06, Math.pow((z - 3) / 2, 1.35));
   const base = kind === "war" ? 6.2 : kind === "event" ? 4 : kind === "modern" ? 3.4 : 2.8;
   const floor = kind === "war" ? 2.6 : kind === "event" ? 2 : kind === "modern" ? 2 : 1.5;
-  return Math.max(floor, base * scale);
+  return Math.max(floor * Math.min(1, scale), base * scale);
 }
 function drawOverviewMap() {
   const map = state.maps.overview, group = state.layers.overview;

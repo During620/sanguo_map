@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "http": {
-    "frameId": "C46E1738F6C72161DA9900B9DA7D7466",
-    "loaderId": "BAF4C879402B597CCF89FB029D93D2D1",
+    "frameId": "6C1863F7265B923644053588650AC0C4",
+    "loaderId": "AE356F5E9B452EEBA721F3EE417B398E",
     "isDownload": false
   },
   "desktopOverview": {
@@ -146,15 +146,11 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/events.json",
-      "status": 404
-    },
-    {
-      "url": "http://127.0.0.1:8765/data/geocodes.json",
-      "status": 404
-    },
-    {
       "url": "http://127.0.0.1:8765/data/core.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/events.json",
       "status": 404
     },
     {
@@ -162,11 +158,15 @@
       "status": 404
     },
     {
-      "url": "http://127.0.0.1:8765/data/basemap-county.json",
+      "url": "http://127.0.0.1:8765/data/geocodes.json",
       "status": 404
     },
     {
       "url": "http://127.0.0.1:8765/data/basemap-admin.json",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8765/data/basemap-county.json",
       "status": 404
     },
     {
