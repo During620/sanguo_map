@@ -3,8 +3,8 @@
   color-scheme:light;--bg:#f5f4ef;--panel:#fffefb;--panel2:#eeeee6;--ink:#273a32;--muted:#778078;
   --dim:#879087;--line:#e4e6dc;--jade:#345e4f;--jade-soft:#eaf0e7;--amber:#9a763f;--amber2:#b18d52;
   --teal:#4f806b;--blue:#738c9d;--red:#b86b54;--paper:#fbfaf6;--sidebar:208px;
-  --sans:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;--serif:"Noto Serif SC","STSong","SimSun",serif;
-  --mono:"Cascadia Code","SFMono-Regular",Consolas,monospace;
+  --sans:"Songti SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun","宋体",serif;--serif:"Kaiti SC","STKaiti","KaiTi","楷体","楷体_GB2312",serif;
+  --mono:"Georgia","Songti SC","Noto Serif SC","SimSun","宋体",serif;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--sans)}

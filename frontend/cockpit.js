@@ -203,6 +203,22 @@ function cockpitReady() {
   document.querySelectorAll(".nav-item").forEach(button=>button.title=PAGE_LABELS[button.dataset.page]);
   refreshCockpitPanels();
 }
+
+// 数据是分阶段补进来的：后台数据到齐后，把依赖它的面板再刷一遍
+function cockpitRefreshData() {
+  if (typeof state === "undefined") return;
+  if (state.timeline && typeof buildEraStrip === "function" && typeof syncEraStrip === "function") {
+    buildEraStrip();
+    syncEraStrip(chapterYear(state.selectedChapter));
+  }
+  const places = ["洛阳", "成都", "襄阳", "江夏"].map(name => geocodeByName(name)).filter(row => row?.geocode_status === "OK");
+  const host = $("scene-places");
+  if (host) {
+    host.innerHTML = places.map(row => `<button data-scene-place="${escapeHTML(row.historical_toponym)}" title="${row.matched_period === "modern" ? "现代参照坐标，历史含义待核验" : "历史库候选坐标"}">${escapeHTML(row.historical_toponym)} ${icon("arrow")}</button>`).join("");
+    host.querySelectorAll("[data-scene-place]").forEach(button => button.addEventListener("click", () => locateCockpitPlace(button.dataset.scenePlace)));
+  }
+  if (typeof fillPointLegend === "function") fillPointLegend();
+}
 document.addEventListener("DOMContentLoaded",setupCockpitShell);
 
 

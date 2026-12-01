@@ -112,29 +112,132 @@ async function legacyData() {
   return { chapters, people, personMentions, placeMentions, places, events, times, geocodes, build, analysis, eventGeo, bufferGeo, kdeGeo, trackGeo, countries, rivers, lakes, adminProvince, adminCity, adminCounty, historical };
 }
 
+const DATA_BASE = "data/";
+
+function indexParagraphs(chapters) {
+  const map = new Map();
+  for (const chapter of chapters) {
+    if (!chapter || typeof chapter.body !== "string") continue;
+    chapter.body.split(/\n[\t ]*\n+/).filter(text => text.length).forEach((text, index) => {
+      map.set(`${chapter.chapter_id}_p_${String(index + 1).padStart(4, "0")}`, text);
+    });
+  }
+  return map;
+}
+
+function indexMentions() {
+  state.placeMentionsByParagraph = new Map();
+  state.peopleMentionsByParagraph = new Map();
+  for (const row of state.placeMentions) {
+    if (!state.placeMentionsByParagraph.has(row.paragraph_id)) state.placeMentionsByParagraph.set(row.paragraph_id, []);
+    state.placeMentionsByParagraph.get(row.paragraph_id).push(row);
+  }
+  for (const row of state.peopleMentions) {
+    if (!state.peopleMentionsByParagraph.has(row.paragraph_id)) state.peopleMentionsByParagraph.set(row.paragraph_id, []);
+    state.peopleMentionsByParagraph.get(row.paragraph_id).push(row);
+  }
+}
+
+// 首屏只等这一小份：正文、人物提及、事件明细、郡界全部挪到后台再补
+async function loadCriticalData() {
+  const [core, world, historical, zhou] = await Promise.all([
+    optionalJson(DATA_BASE + "core.json"),
+    optionalJson(DATA_BASE + "basemap-world.json"),
+    optionalJson(TERRITORY_URL),
+    optionalJson(ZHOU_URL)
+  ]);
+  if (!core) return null;
+  return { core, world, historical, zhou };
+}
+
 async function loadData() {
-  const data = (await bundledData()) || (await legacyData());
-  const timeline = await optionalJson(TIMELINE_URL);
-  const zhou = await optionalJson(ZHOU_URL);
+  const critical = await loadCriticalData().catch(error => { console.error(error); return null; });
+  if (critical) {
+    const { core, world, historical, zhou } = critical;
+    Object.assign(state, {
+      chapters: core.chapters, people: core.people, places: core.places, times: core.times,
+      build: core.build, analysis: core.analysis, eventGeo: core.eventGeo,
+      bufferGeo: core.bufferGeo, trackGeo: core.trackGeo,
+      historical, zhou,
+      basemap: {
+        countries: world?.countries ?? { type: "FeatureCollection", features: [] },
+        rivers: world?.rivers ?? { type: "FeatureCollection", features: [] },
+        lakes: world?.lakes ?? { type: "FeatureCollection", features: [] },
+        adminProvince: null, adminCity: null, adminCounty: null
+      }
+    });
+    state.paragraphTexts = indexParagraphs(core.chapters);
+    state.staged = true;
+    $("load-status").textContent = "地图已就绪，正在补全数据…";
+    $("reader-chapter-count").textContent = `${core.chapters.length} 章`;
+    return;
+  }
+  // 本地开发时没有 data/*.json，回退到仓库根目录的原始布局，一次性载入
+  const data = await legacyData();
   Object.assign(state, {
     chapters: data.chapters, people: data.people, peopleMentions: data.personMentions,
     placeMentions: data.placeMentions, places: data.places, events: data.events, times: data.times,
     geocodes: data.geocodes, build: data.build, analysis: data.analysis, eventGeo: data.eventGeo,
     bufferGeo: data.bufferGeo, kdeGeo: data.kdeGeo, trackGeo: data.trackGeo,
     historical: data.historical,
-    timeline,
-    zhou,
+    timeline: await optionalJson(TIMELINE_URL),
+    zhou: await optionalJson(ZHOU_URL),
     basemap: { countries: data.countries, rivers: data.rivers, lakes: data.lakes, adminProvince: data.adminProvince, adminCity: data.adminCity, adminCounty: data.adminCounty }
   });
-  state.paragraphTexts = new Map();
+  state.paragraphTexts = indexParagraphs(data.chapters);
   state.geocodeIndex = new Map(data.geocodes.map(row => [row.historical_toponym,row]));
-  for (const chapter of data.chapters) chapter.body.split(/\n[\t ]*\n+/).filter(text => text.length).forEach((text, index) => {
-    state.paragraphTexts.set(`${chapter.chapter_id}_p_${String(index + 1).padStart(4,"0")}`, text);
-  });
-  for (const row of data.placeMentions) { if (!state.placeMentionsByParagraph.has(row.paragraph_id)) state.placeMentionsByParagraph.set(row.paragraph_id, []); state.placeMentionsByParagraph.get(row.paragraph_id).push(row); }
-  for (const row of data.personMentions) { if (!state.peopleMentionsByParagraph.has(row.paragraph_id)) state.peopleMentionsByParagraph.set(row.paragraph_id, []); state.peopleMentionsByParagraph.get(row.paragraph_id).push(row); }
+  indexMentions();
+  state.staged = false;
   $("load-status").textContent = "站点数据已载入";
   $("reader-chapter-count").textContent = `${data.chapters.length} 章`;
+}
+
+const loadOptional = url => optionalJson(url).catch(() => null);
+
+// 地图画出来之后再跑：时间轴、事件明细、地名坐标、人物提及、章节正文
+async function loadDeferredData() {
+  if (!state.staged) return;
+  const [timeline, events, geocodes, mentions, bodies] = await Promise.all([
+    loadOptional(TIMELINE_URL),
+    loadOptional(DATA_BASE + "events.json"),
+    loadOptional(DATA_BASE + "geocodes.json"),
+    loadOptional(DATA_BASE + "mentions.json"),
+    loadOptional(DATA_BASE + "bodies.json")
+  ]);
+  if (timeline) state.timeline = timeline;
+  if (events) { state.events = events.events || []; state.kdeGeo = events.kdeGeo || null; }
+  if (geocodes) {
+    state.geocodes = geocodes.geocodes || [];
+    state.geocodeIndex = new Map(state.geocodes.map(row => [row.historical_toponym, row]));
+  }
+  if (mentions) {
+    state.peopleMentions = mentions.characterMentions || [];
+    state.placeMentions = mentions.placeMentions || [];
+    indexMentions();
+  }
+  if (bodies?.chapters) {
+    const byId = new Map(bodies.chapters.map(row => [row.chapter_id, row.body]));
+    for (const chapter of state.chapters) {
+      if (!chapter.body && byId.has(chapter.chapter_id)) chapter.body = byId.get(chapter.chapter_id);
+    }
+    state.paragraphTexts = indexParagraphs(state.chapters);
+  }
+  $("load-status").textContent = "站点数据已载入";
+  refreshAfterDeferred();
+}
+
+function refreshAfterDeferred() {
+  const jobs = [
+    () => refreshTerritory(chapterYear(state.selectedChapter), true),
+    renderChapterEvents, drawOverviewMap, renderPlaces, fillPeopleSelectors, renderFindings, drawNetwork, renderBufferCards,
+    () => { if (typeof cockpitRefreshData === "function") cockpitRefreshData(); }
+  ];
+  for (const job of jobs) {
+    try { job(); } catch (error) { console.error("[补全数据后重绘]", error); }
+  }
+  if (state.page === "reader") {
+    try { renderReaderChapter(state.selectedChapter); } catch (error) { console.error(error); }
+  }
 }
 
 function setupNavigation() {
@@ -282,10 +385,28 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   const adminGroup = L.layerGroup();
   let activeAdminLevel = null;
   let adminVisible = false;
+  let adminRequest = null;
+  // 现代省界/郡界体积很大（合计 6 MB），默认收起，勾选这个图层时才去下载
+  const ensureAdminData = () => {
+    if (state.basemap.adminProvince && state.basemap.adminCounty) return Promise.resolve();
+    if (!adminRequest) {
+      adminRequest = Promise.all([
+        loadOptional(DATA_BASE + "basemap-admin.json"),
+        loadOptional(DATA_BASE + "basemap-county.json")
+      ]).then(([admin, county]) => {
+        if (admin) { state.basemap.adminProvince = admin.adminProvince; state.basemap.adminCity = admin.adminCity; }
+        if (county) state.basemap.adminCounty = county.adminCounty;
+        adminRequest = null;
+      }).catch(() => { adminRequest = null; });
+    }
+    return adminRequest;
+  };
   const drawAdminLevel = () => {
     if (!adminVisible) return;
     const zoom = map.getZoom();
     const level = zoom < 5 ? "province" : zoom < 7 ? "city" : "county";
+    const data = state.basemap[`admin${level[0].toUpperCase()}${level.slice(1)}`];
+    if (!data) return;
     if (level === activeAdminLevel) return;
     activeAdminLevel = level;
     adminGroup.clearLayers();
@@ -294,7 +415,6 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
       : level === "city"
         ? { color: "#aab49b", weight: .6, opacity: .7, fillOpacity: 0 }
       : { color: "#b4bca7", weight: .45, opacity: .6, fillOpacity: 0 };
-    const data = state.basemap[`admin${level[0].toUpperCase()}${level.slice(1)}`];
     L.geoJSON(data, { pane: "base-land", style, interactive: false }).addTo(adminGroup);
     map._adminBoundaryLevel = level;
     map.getContainer().dataset.adminBoundaryLevel = level;
@@ -304,7 +424,7 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
     adminVisible = Boolean(on);
     if (adminVisible) {
       map.addLayer(adminGroup);
-      drawAdminLevel();
+      ensureAdminData().then(() => { if (adminVisible) drawAdminLevel(); });
     } else {
       map.removeLayer(adminGroup);
       adminGroup.clearLayers();
@@ -467,6 +587,13 @@ function renderReaderChapter(ordinal, targetParagraph = null) {
   $("reader-title").textContent = chapter.original_title;
   const article = $("reader-text");
   article.replaceChildren();
+  if (typeof chapter.body !== "string" || !chapter.body) {
+    const pending = document.createElement("p");
+    pending.className = "reader-pending";
+    pending.textContent = "正文正在载入，稍候会自动显示…";
+    article.append(pending);
+    return;
+  }
   chapter.body.split(/\n[\t ]*\n+/).filter(text => text.length).forEach((text, index) => {
     const p = document.createElement("p");
     p.dataset.paragraphOrder = String(index + 1);
@@ -499,6 +626,10 @@ function appendHighlighted(parent, text, term) {
 function searchText() {
   const term = $("text-search").value.trim();
   if (!term) { clearTextSearch(); return; }
+  if (!state.chapters.some(chapter => typeof chapter.body === "string" && chapter.body)) {
+    toast("正文正在载入，请稍候再搜索");
+    return;
+  }
   $("clear-text-search").disabled = false;
   state.selectedText = term;
   const hits = [];
@@ -653,11 +784,10 @@ function renderTerritoryLabels(features, year) {
 
 function zoomRadius(zoom, kind) {
   const z = Math.max(3, Math.min(9, zoom));
-  // 300 比例尺（5 级）以上：沿用原来的逐级缩小逻辑
+  // 以 200 比例尺（6 级）为基准：放大方向沿用原来的逐级缩小；缩小方向额外压一档，到 1000 级几乎不可见
   const t = Math.max(0, Math.min(1, (z - 4) / 5));
   let scale = 1 - 0.6 * t;
-  // 300 比例尺（5 级）以下：越往外越淡，到 1000 比例尺（3 级）几乎看不见
-  if (z < 5) scale *= Math.max(0.06, Math.pow((z - 3) / 2, 1.35));
+  if (z < 6) scale *= Math.max(0.05, Math.pow((z - 3) / 3, 1.35));
   const base = kind === "war" ? 6.2 : kind === "event" ? 4 : kind === "modern" ? 3.4 : 2.8;
   const floor = kind === "war" ? 2.6 : kind === "event" ? 2 : kind === "modern" ? 2 : 1.5;
   return Math.max(floor * Math.min(1, scale), base * scale);
@@ -1109,6 +1239,10 @@ async function main() {
     if (state.chapters.length !== 119) throw new Error(`Expected 119 chapters, loaded ${state.chapters.length}`);
     $("app-loading").hidden = true;
     if (typeof cockpitReady === "function") cockpitReady();
+    // 地图已经画出来了，剩下的数据在后台补，不挡首屏
+    setTimeout(() => {
+      loadDeferredData().catch(error => console.error("[后台补数据]", error));
+    }, 80);
   } catch (error) {
     console.error(error);
     $("load-status").textContent = "站点数据加载失败";
