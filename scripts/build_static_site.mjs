@@ -27,11 +27,17 @@ fs.cpSync(path.join(root, "frontend"), path.join(dist, "frontend"), {
 });
 fs.copyFileSync(path.join(root, "docs", "FINAL_PROJECT_REPORT.md"), path.join(dist, "docs", "FINAL_PROJECT_REPORT.md"));
 
+// 首屏只给"地图要用"的部分：章节正文、地名清单都拆出去，等地图出来再补
+const chapters = readJson("data/processed/chapters.json");
+const bodies = chapters.map(chapter => ({ chapter_id: chapter.chapter_id, body: chapter.body || "" }));
+const chaptersMeta = chapters.map(({ body, ...rest }) => rest);
+
 const chunks = {
+  bodies: { chapters: bodies },
+  places: { places: readJson("data/extracted/places.json") },
   core: {
-    chapters: readJson("data/processed/chapters.json"),
+    chapters: chaptersMeta,
     people: readJson("data/extracted/characters.json"),
-    places: readJson("data/extracted/places.json"),
     times: readJsonl("data/extracted/time_expressions.jsonl"),
     build: readJson("outputs/logs/build_manifest.json"),
     analysis: readJson("outputs/analysis/analysis_summary.json"),

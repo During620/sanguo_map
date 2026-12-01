@@ -611,3 +611,6 @@ summary{cursor:pointer;color:#698156;padding:5px 0}summary:hover{color:#365a35}
 .era-toggle,.era-handle span{border-radius:2px!important}
 .timeline-control{border-radius:2px}
 input[type="range"]{-webkit-appearance:none;height:3px;border-radius:0;background:linear-gradient(90deg,#8a6f4a var(--progress,0%),#d8c6a6 var(--progress,0%))}
+
+/* —— 地图区域先用羊皮纸地形图打底，避免加载时出现灰块 —— */
+.map-canvas.leaflet-container{background:#efe3c9 url("frontend/data/historical/terrain_china.jpg") center/cover no-repeat}

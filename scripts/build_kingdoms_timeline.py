@@ -121,7 +121,7 @@ def main():
                 print("缺数据:", source, frm)
                 continue
             geom = smooth(geom, iters=4)
-            geom = roughen(geom, amp=0.09, step=0.055).simplify(0.03, preserve_topology=True)
+            geom = roughen(geom, amp=0.09, step=0.055).simplify(0.055, preserve_topology=True)
             geom = geom.buffer(0.02, join_style=1).buffer(-0.02, join_style=1)  # 磨掉尖刺
             if geom is None or geom.is_empty:
                 continue

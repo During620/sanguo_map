@@ -140,29 +140,28 @@ function indexMentions() {
 
 // 首屏只等这一小份：正文、人物提及、事件明细、郡界全部挪到后台再补
 async function loadCriticalData() {
-  const [core, world, historical, zhou] = await Promise.all([
+  const [core, historical, zhou] = await Promise.all([
     optionalJson(DATA_BASE + "core.json"),
-    optionalJson(DATA_BASE + "basemap-world.json"),
     optionalJson(TERRITORY_URL),
     optionalJson(ZHOU_URL)
   ]);
   if (!core) return null;
-  return { core, world, historical, zhou };
+  return { core, historical, zhou };
 }
 
 async function loadData() {
   const critical = await loadCriticalData().catch(error => { console.error(error); return null; });
   if (critical) {
-    const { core, world, historical, zhou } = critical;
+    const { core, historical, zhou } = critical;
     Object.assign(state, {
-      chapters: core.chapters, people: core.people, places: core.places, times: core.times,
+      chapters: core.chapters, people: core.people, places: core.places ?? [], times: core.times,
       build: core.build, analysis: core.analysis, eventGeo: core.eventGeo,
       bufferGeo: core.bufferGeo, trackGeo: core.trackGeo,
       historical, zhou,
       basemap: {
-        countries: world?.countries ?? { type: "FeatureCollection", features: [] },
-        rivers: world?.rivers ?? { type: "FeatureCollection", features: [] },
-        lakes: world?.lakes ?? { type: "FeatureCollection", features: [] },
+        countries: { type: "FeatureCollection", features: [] },
+        rivers: { type: "FeatureCollection", features: [] },
+        lakes: { type: "FeatureCollection", features: [] },
         adminProvince: null, adminCity: null, adminCounty: null
       }
     });
@@ -197,14 +196,30 @@ const loadOptional = url => optionalJson(url).catch(() => null);
 // 地图画出来之后再跑：时间轴、事件明细、地名坐标、人物提及、章节正文
 async function loadDeferredData() {
   if (!state.staged) return;
-  const [timeline, events, geocodes, mentions, bodies] = await Promise.all([
+  const [timeline, events, geocodes, mentions, bodies, places, world] = await Promise.all([
     loadOptional(TIMELINE_URL),
     loadOptional(DATA_BASE + "events.json"),
     loadOptional(DATA_BASE + "geocodes.json"),
     loadOptional(DATA_BASE + "mentions.json"),
-    loadOptional(DATA_BASE + "bodies.json")
+    loadOptional(DATA_BASE + "bodies.json"),
+    loadOptional(DATA_BASE + "places.json"),
+    loadOptional(DATA_BASE + "basemap-world.json")
   ]);
   if (timeline) state.timeline = timeline;
+  if (places?.places) state.places = places.places;
+  if (world) {
+    state.basemap.countries = world.countries;
+    state.basemap.rivers = world.rivers;
+    state.basemap.lakes = world.lakes;
+    for (const map of Object.values(state.maps)) {
+      const layers = map._atlasBaseLayers;
+      if (!layers) continue;
+      layers.countries?.addData(world.countries);
+      layers.rivers?.addData(world.rivers);
+      layers.lakes?.addData(world.lakes);
+      if (typeof applyAtlasMapTheme === "function") applyAtlasMapTheme(map);
+    }
+  }
   if (events) { state.events = events.events || []; state.kdeGeo = events.kdeGeo || null; }
   if (geocodes) {
     state.geocodes = geocodes.geocodes || [];
