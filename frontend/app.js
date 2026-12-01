@@ -5,11 +5,11 @@ const EVENT_LABELS = { war: "战争", movement: "行军", politics: "政治", al
 const STATUS_LABELS = { OK: "唯一坐标", MULTIPLE_MATCHES: "多候选", NO_MATCH: "未匹配", NOT_RUN_LIMIT: "未运行", COORDINATE_FAILURE: "坐标异常" };
 const MAP_HOME = { center: [33.5, 110], zoom: 4.5 };
 // 地形底图与三国疆域（250 年）。底图为 Web Mercator，范围见 scripts/build_terrain_base.py
-const TERRAIN_URL = "/frontend/data/historical/terrain_china.jpg";
+const TERRAIN_URL = "frontend/data/historical/terrain_china.jpg";
 const TERRAIN_BOUNDS = [[5.616, 50.625], [58.814, 157.5]];
-const TERRITORY_URL = "/frontend/data/historical/three_kingdoms_250.geojson?v=2";
-const TIMELINE_URL = "/frontend/data/historical/kingdoms_timeline.geojson?v=2";
-const ZHOU_URL = "/frontend/data/historical/zhou_boundaries.geojson?v=1";
+const TERRITORY_URL = "frontend/data/historical/three_kingdoms_250.geojson?v=2";
+const TIMELINE_URL = "frontend/data/historical/kingdoms_timeline.geojson?v=2";
+const ZHOU_URL = "frontend/data/historical/zhou_boundaries.geojson?v=1";
 // 章 → 年：按原著重大事件锚定，中间线性插值（184 黄巾起事 … 280 三家归晋）
 const CHAPTER_YEARS = [[1,184],[4,190],[9,192],[14,196],[20,200],[26,200],[30,202],[34,207],[42,208],[50,208],[56,210],[59,212],[63,214],[68,216],[72,219],[78,220],[81,221],[84,222],[88,224],[93,228],[101,234],[106,238],[110,249],[112,252],[116,263],[118,265],[119,280]];
 const EVENT_COLORS = {
@@ -72,7 +72,7 @@ async function optionalJson(url) {
 }
 
 async function bundledData() {
-  const base = "/data/";
+  const base = "data/";
   const [core, events, mentions, geocoding, admin, county, world, historical] = await Promise.all([
     optionalJson(base + "core.json"), optionalJson(base + "events.json"), optionalJson(base + "mentions.json"),
     optionalJson(base + "geocodes.json"), optionalJson(base + "basemap-admin.json"),
@@ -93,20 +93,20 @@ async function bundledData() {
 }
 
 async function legacyData() {
-  const base = "/data/";
+  const base = "data/";
   const [chapters, people, personMentions, placeMentions, places, events, times, geocodes, build, analysis, eventGeo, bufferGeo, kdeGeo, trackGeo, countries, rivers, lakes, adminProvince, adminCity, adminCounty, historical] = await Promise.all([
     json(base + "processed/chapters.json"), json(base + "extracted/characters.json"),
     jsonl(base + "extracted/character_mentions.jsonl"), jsonl(base + "extracted/place_mentions.jsonl"),
     json(base + "extracted/places.json"), jsonl(base + "extracted/event_candidates.jsonl"),
     jsonl(base + "extracted/time_expressions.jsonl"), jsonl(base + "extracted/geocoding_results.jsonl"),
-    json("/outputs/logs/build_manifest.json"), json("/outputs/analysis/analysis_summary.json"),
-    json("/outputs/geojson/event_candidates_resolved.geojson"), json("/outputs/geojson/battlefield_buffers.geojson"),
-    json("/outputs/geojson/war_candidate_kde.geojson"), json("/outputs/geojson/character_narrative_tracks.geojson"),
-    json("/frontend/data/basemap/countries.geojson"),
-    json("/frontend/data/basemap/rivers.geojson"), json("/frontend/data/basemap/lakes.geojson"),
-    json("/frontend/data/basemap/china_admin_2024/province.geojson"),
-    json("/frontend/data/basemap/china_admin_2024/city.geojson"),
-    json("/frontend/data/basemap/china_admin_2024/county.geojson"),
+    json("outputs/logs/build_manifest.json"), json("outputs/analysis/analysis_summary.json"),
+    json("outputs/geojson/event_candidates_resolved.geojson"), json("outputs/geojson/battlefield_buffers.geojson"),
+    json("outputs/geojson/war_candidate_kde.geojson"), json("outputs/geojson/character_narrative_tracks.geojson"),
+    json("frontend/data/basemap/countries.geojson"),
+    json("frontend/data/basemap/rivers.geojson"), json("frontend/data/basemap/lakes.geojson"),
+    json("frontend/data/basemap/china_admin_2024/province.geojson"),
+    json("frontend/data/basemap/china_admin_2024/city.geojson"),
+    json("frontend/data/basemap/china_admin_2024/county.geojson"),
     optionalJson(TERRITORY_URL)
   ]);
   return { chapters, people, personMentions, placeMentions, places, events, times, geocodes, build, analysis, eventGeo, bufferGeo, kdeGeo, trackGeo, countries, rivers, lakes, adminProvince, adminCity, adminCounty, historical };
