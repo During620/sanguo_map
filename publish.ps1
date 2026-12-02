@@ -1,5 +1,5 @@
 ﻿# 一键发布：把源码推到 GitHub(main)，再把打包结果发布到 gh-pages
-# 用法：双击本文件，或在项目根目录执行  powershell -ExecutionPolicy Bypass -File 发布.ps1
+# 用法：双击同目录下的「发布.cmd」，或执行 powershell -ExecutionPolicy Bypass -File publish.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
