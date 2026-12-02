@@ -31,7 +31,16 @@ try {
     Write-Host "3/4 推送到 gh-pages…"
     $pushArgs = @("-c", "http.sslBackend=openssl")
     if ($credHelper) { $pushArgs += @("-c", ("credential.helper=" + $credHelper)) }
-    git @pushArgs push --force $Repo HEAD:gh-pages
+    $pushed = $false
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        git @pushArgs push --force $Repo HEAD:gh-pages
+        if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+        if ($attempt -lt 3) {
+            Write-Host "推送失败（第 $attempt 次），15 秒后重试…" -ForegroundColor Yellow
+            Start-Sleep -Seconds 15
+        }
+    }
+    if (-not $pushed) { throw "推送 gh-pages 失败：GitHub 连接不稳定，稍后重跑一次即可。" }
     Pop-Location
 
     Write-Host "4/4 清理…"

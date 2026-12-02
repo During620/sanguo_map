@@ -35,8 +35,16 @@ try {
     }
 
     Write-Step "2/3 推送到 GitHub（main）"
-    git @credArg -c http.sslBackend=openssl push origin master:main
-    if ($LASTEXITCODE -ne 0) { Pause-Exit 1 }
+    $pushed = $false
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        git @credArg -c http.sslBackend=openssl push origin master:main
+        if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+        if ($attempt -lt 3) {
+            Write-Host "推送失败（第 $attempt 次），15 秒后重试…" -ForegroundColor Yellow
+            Start-Sleep -Seconds 15
+        }
+    }
+    if (-not $pushed) { Pause-Exit 1 }
 
     Write-Step "3/3 打包并发布到 gh-pages"
     & powershell -ExecutionPolicy Bypass -File (Join-Path $root "scripts\deploy_pages.ps1")
