@@ -802,7 +802,7 @@ function zoomRadius(zoom, kind) {
   // 以 200 比例尺（6 级）为基准：放大方向沿用原来的逐级缩小；缩小方向额外压一档，到 1000 级几乎不可见
   const t = Math.max(0, Math.min(1, (z - 4) / 5));
   let scale = 1 - 0.6 * t;
-  if (z < 6) scale *= Math.max(0.05, Math.pow((z - 3) / 3, 1.35));
+  if (z < 6) scale *= Math.max(0.04, Math.pow((z - 3) / 3, 1.6));
   const base = kind === "war" ? 6.2 : kind === "event" ? 4 : kind === "modern" ? 3.4 : 2.8;
   const floor = kind === "war" ? 2.6 : kind === "event" ? 2 : kind === "modern" ? 2 : 1.5;
   return Math.max(floor * Math.min(1, scale), base * scale);
@@ -849,7 +849,7 @@ function drawOverviewMap() {
     const lat = bucket.lat / n, lon = bucket.lon / n;
     const props = bucket.items[0].properties;
     const tone = EVENT_COLORS[props.event_type_candidate] || ["#3b4a40", "#22302a"];
-    const radius = zoomRadius(zoom, bucket.war ? "war" : "event") * (n > 1 ? Math.min(2.1, 1 + 0.3 * Math.log2(n)) : 1);
+    const radius = zoomRadius(zoom, bucket.war ? "war" : "event") * (n > 1 ? Math.min(1.6, 1 + 0.22 * Math.log2(n)) : 1);
     const marker = L.circleMarker([lat, lon], { radius, color: tone[1], weight: n > 1 ? 1.1 : .8, fillColor: tone[0], fillOpacity: n > 1 ? .92 : .88 });
     if (n === 1) {
       marker.bindPopup(popupNode(`${EVENT_LABELS[props.event_type_candidate] || props.event_type_candidate} · ${props.historical_toponym}`, `第 ${props.chapter_order} 章 · ${props.paragraph_id}`, props.source_excerpt, () => jumpToParagraph(props.chapter_id, props.paragraph_id), [props.historical_toponym]));
@@ -889,7 +889,7 @@ function drawOverviewMap() {
     const lat = rows.reduce((sum,row)=>sum+row.latitude,0) / rows.length;
     const lon = rows.reduce((sum,row)=>sum+row.longitude,0) / rows.length;
     const clustered = rows.length > 1;
-    const radius = zoomRadius(zoom, modern ? "modern" : "place") * (clustered ? Math.min(1.9, 1 + 0.25 * Math.log2(rows.length)) : 1);
+    const radius = zoomRadius(zoom, modern ? "modern" : "place") * (clustered ? Math.min(1.5, 1 + 0.2 * Math.log2(rows.length)) : 1);
     const marker = L.circleMarker([lat, lon], { radius, color: modern ? "#8a7554" : "#3a3a30", weight: modern ? 1 : 0, fillColor: modern ? "#fbf4e4" : "#3a3a30", fillOpacity: modern ? .4 : .85 });
     if (clustered) {
       marker.bindPopup(popupNode(names.slice(0,5).join("、") + (names.length>5? ` 等 ${names.length} 处` : ""), `${rows.length} 处地名/候选坐标`, "放大后可以看到每个点位。", () => map.setView([lat, lon], Math.min(9, zoom + 1)), names.slice(0,5)));
