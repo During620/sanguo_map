@@ -10,6 +10,13 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 
+# credential.helper=manager 在本机指向的程序并未安装，改用 wincred 读 Windows 凭据管理器
+$credHelper = @(
+    "C:/Git/ucrt64/libexec/git-core/git-credential-wincred.exe",
+    "C:/Program Files/Git/mingw64/libexec/git-core/git-credential-wincred.exe",
+    "C:/Git/mingw64/libexec/git-core/git-credential-wincred.exe"
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+
 try {
     $dist = Join-Path $env:TEMP ("sanguo_deploy_" + [guid]::NewGuid().ToString("N"))
     Write-Host "1/4 打包静态站点…"
@@ -22,7 +29,9 @@ try {
     git -c user.name="deploy" -c user.email="deploy@local" commit -q -m ("deploy " + (Get-Date -Format "yyyy-MM-dd HH:mm"))
 
     Write-Host "3/4 推送到 gh-pages…"
-    git -c http.sslBackend=openssl push --force $Repo HEAD:gh-pages
+    $pushArgs = @("-c", "http.sslBackend=openssl")
+    if ($credHelper) { $pushArgs += @("-c", ("credential.helper=" + $credHelper)) }
+    git @pushArgs push --force $Repo HEAD:gh-pages
     Pop-Location
 
     Write-Host "4/4 清理…"

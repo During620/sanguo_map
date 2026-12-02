@@ -4,6 +4,15 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 
+# 这台机器上 credential.helper=manager 指向的程序其实没装，git 会直接报「读不到用户名」。
+# 这里改成能找到的 wincred（凭据存在 Windows 凭据管理器里，就是 git:https://github.com 那条）。
+$helpers = @(
+    "C:/Git/ucrt64/libexec/git-core/git-credential-wincred.exe",
+    "C:/Program Files/Git/mingw64/libexec/git-core/git-credential-wincred.exe",
+    "C:/Git/mingw64/libexec/git-core/git-credential-wincred.exe"
+) | Where-Object { Test-Path $_ }
+$credArg = if ($helpers) { @("-c", ("credential.helper=" + $helpers[0])) } else { @() }
+
 function Write-Step($text) { Write-Host ""; Write-Host "== $text ==" -ForegroundColor Cyan }
 function Pause-Exit($code) {
     Write-Host ""
@@ -26,7 +35,7 @@ try {
     }
 
     Write-Step "2/3 推送到 GitHub（main）"
-    git push origin master:main
+    git @credArg -c http.sslBackend=openssl push origin master:main
     if ($LASTEXITCODE -ne 0) { Pause-Exit 1 }
 
     Write-Step "3/3 打包并发布到 gh-pages"
