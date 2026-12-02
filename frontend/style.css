@@ -614,3 +614,13 @@ input[type="range"]{-webkit-appearance:none;height:3px;border-radius:0;backgroun
 
 /* —— 地图区域先用羊皮纸地形图打底，避免加载时出现灰块 —— */
 .map-canvas.leaflet-container{background:#efe3c9 url("frontend/data/historical/terrain_china.jpg") center/cover no-repeat}
+
+/* —— 人物头像（替换单字圆牌） —— */
+.person-monogram{overflow:hidden;position:relative}
+.person-monogram img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.02)}
+.person-monogram.has-portrait{border-color:#b9a887;background:#f3ead6}
+[data-theme=night] .person-monogram.has-portrait{border-color:#5d6f5a}
+
+/* —— 人物标题旁的小头像 —— */
+.title-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;border:1px solid #c5b28c;box-shadow:0 1px 2px rgba(90,70,40,.15);filter:saturate(.92)}
+[data-theme=night] .title-avatar{border-color:#4f6357}

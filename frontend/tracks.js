@@ -88,8 +88,10 @@ function resetTrackPlayback() {
   const all = trackPlayback.series.flatMap(series => series.nodes);
   ui.trackBounds = all.length ? L.latLngBounds(all.map(node => [node.latitude, node.longitude])) : null;
   const names = trackPlayback.series.map(s => s.person?.canonical_name || s.id);
+  const portrait = compare ? null : PORTRAITS[names[0]];
   $("track-monogram").textContent = compare ? "比" : (names[0]?.slice(0, 1) || "人");
-  $("track-map-title").textContent = `${names.join(" × ") || "请选择人物"} · ${compare ? "同章对比" : "叙事地点顺序"}`;
+  $("track-map-title").innerHTML = (portrait ? `<img class="title-avatar" src="frontend/assets/portraits/${portrait}" alt="${names[0]}">` : "")
+    + `${names.join(" × ") || "请选择人物"} · ${compare ? "同章对比" : "叙事地点顺序"}`;
   renderTrackFrame();
   const generation = ++trackPlayback.generation;
   setTimeout(() => {
@@ -101,6 +103,15 @@ function resetTrackPlayback() {
     refreshTrackLabels();
   }, 80);
 }
+
+const PORTRAITS = {
+  "刘备": "liubei.jpg",
+  "诸葛亮": "zhugeliang.jpg",
+  "曹操": "caocao.jpg",
+  "孙权": "sunquan.jpg",
+  "关羽": "guanyu.jpg",
+  "张飞": "zhangfei.jpg"
+};
 
 function renderTrackFrame() {
   const group = state.layers.tracks, map = state.maps.tracks;
