@@ -1,0 +1,45 @@
+﻿# 一键发布：把源码推到 GitHub(main)，再把打包结果发布到 gh-pages
+# 用法：双击本文件，或在项目根目录执行  powershell -ExecutionPolicy Bypass -File 发布.ps1
+$ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+Set-Location $root
+
+function Write-Step($text) { Write-Host ""; Write-Host "== $text ==" -ForegroundColor Cyan }
+function Pause-Exit($code) {
+    Write-Host ""
+    if ($code -eq 0) { Write-Host "发布完成。" -ForegroundColor Green }
+    else { Write-Host "出错了，请看上面的提示。" -ForegroundColor Red }
+    Read-Host "按回车关闭窗口"
+    exit $code
+}
+
+try {
+    Write-Step "1/3 检查改动"
+    $status = git status --porcelain
+    if ($status) {
+        Write-Host "有未提交的改动：" -ForegroundColor Yellow
+        Write-Host $status
+        Write-Host "这些改动不会被发布（需要先提交）。继续？Ctrl+C 可取消。" -ForegroundColor Yellow
+        Start-Sleep -Seconds 5
+    } else {
+        Write-Host "工作区干净。"
+    }
+
+    Write-Step "2/3 推送到 GitHub（main）"
+    git push origin master:main
+    if ($LASTEXITCODE -ne 0) { Pause-Exit 1 }
+
+    Write-Step "3/3 打包并发布到 gh-pages"
+    & powershell -ExecutionPolicy Bypass -File (Join-Path $root "scripts\deploy_pages.ps1")
+    if ($LASTEXITCODE -ne 0) { Pause-Exit 1 }
+
+    Write-Host ""
+    Write-Host "线上地址：https://during620.github.io/sanguo_map/" -ForegroundColor Green
+    Write-Host "大约 1 分钟后生效，刷新时记得 Ctrl+F5。"
+    Pause-Exit 0
+}
+catch {
+    Write-Host ""
+    Write-Host "执行失败：$($_.Exception.Message)" -ForegroundColor Red
+    Pause-Exit 1
+}
