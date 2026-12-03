@@ -32,9 +32,22 @@ const chapters = readJson("data/processed/chapters.json");
 const bodies = chapters.map(chapter => ({ chapter_id: chapter.chapter_id, body: chapter.body || "" }));
 const chaptersMeta = chapters.map(({ body, ...rest }) => rest);
 
+// 历史地名清洗：Aho-Corasick 切词会把「上马」「万岁」这类普通词当成地名，
+// 人工复核后的删除清单写在 data/extracted/place_exclusions.json。
+const placeExclusions = readJson("data/extracted/place_exclusions.json");
+const excludedNames = new Set(placeExclusions.removed.map(item => item.name));
+const allPlaces = readJson("data/extracted/places.json");
+const keptPlaces = allPlaces.filter(place => !excludedNames.has(place.historical_toponym));
+const keptPlaceIds = new Set(keptPlaces.map(place => place.place_id));
+const keptPlaceMentions = readJsonl("data/extracted/place_mentions.jsonl")
+  .filter(row => keptPlaceIds.has(row.place_id) && !excludedNames.has(row.historical_toponym));
+const keptGeocodes = readJsonl("data/extracted/geocoding_results.jsonl")
+  .filter(row => !excludedNames.has(row.historical_toponym));
+console.log(`地名清洗 ${allPlaces.length} → ${keptPlaces.length}（删 ${excludedNames.size}）`);
+
 const chunks = {
   bodies: { chapters: bodies },
-  places: { places: readJson("data/extracted/places.json") },
+  places: { places: keptPlaces },
   core: {
     chapters: chaptersMeta,
     people: readJson("data/extracted/characters.json"),
@@ -51,10 +64,10 @@ const chunks = {
   },
   mentions: {
     characterMentions: readJsonl("data/extracted/character_mentions.jsonl"),
-    placeMentions: readJsonl("data/extracted/place_mentions.jsonl")
+    placeMentions: keptPlaceMentions
   },
   geocodes: {
-    geocodes: readJsonl("data/extracted/geocoding_results.jsonl")
+    geocodes: keptGeocodes
   },
   "basemap-admin": {
     adminProvince: readJson("frontend/data/basemap/china_admin_2024/province.geojson"),

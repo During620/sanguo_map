@@ -1,0 +1,2151 @@
+{
+ "generated_by": "scripts/filter_place_names.py",
+ "rule": "原文中必须有一次“地名语境”（前接于/在/至/自/从/往/入/出/奔/投/取/攻/围/守/驻/经/越/临/抵…，或后接之/人/城/郡/县/关/州/府/山/水/河/太守/刺史…），或词本身带地名尾字（郡县州府城关山…）；两者皆无则视为切词误匹配。",
+ "removed_count": 343,
+ "removed": [
+  {
+   "name": "上马",
+   "pid": "place_a89c6a6dc6dc",
+   "mentions": 190,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "忠义",
+   "pid": "place_239d52ef5530",
+   "mentions": 50,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "长子",
+   "pid": "place_76ace59482b7",
+   "mentions": 43,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "建安",
+   "pid": "place_5d73eb0abc88",
+   "mentions": 38,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "大都",
+   "pid": "place_f204096c0d36",
+   "mentions": 31,
+   "reason": "无证据"
+  },
+  {
+   "name": "开城",
+   "pid": "place_a1c9f50f670e",
+   "mentions": 25,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "招安",
+   "pid": "place_c40f0ddc4f2f",
+   "mentions": 22,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "淳于",
+   "pid": "place_2de5bf67ec4c",
+   "mentions": 19,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "太平",
+   "pid": "place_20ad6bbe194d",
+   "mentions": 19,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "久居",
+   "pid": "place_1734a270bdef",
+   "mentions": 17,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "奉先",
+   "pid": "place_89d5e6035791",
+   "mentions": 16,
+   "reason": "无证据"
+  },
+  {
+   "name": "建兴",
+   "pid": "place_32ae07fceb4b",
+   "mentions": 16,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "大名",
+   "pid": "place_2b153837ebb7",
+   "mentions": 15,
+   "reason": "无证据"
+  },
+  {
+   "name": "京师",
+   "pid": "place_0ad2b0ba575f",
+   "mentions": 15,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "江山",
+   "pid": "place_1a29cd776f0c",
+   "mentions": 14,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "建业",
+   "pid": "place_1ccfa82306e2",
+   "mentions": 14,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "吴国",
+   "pid": "place_8c0ecc4c34a6",
+   "mentions": 14,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "光武",
+   "pid": "place_211bd184e38b",
+   "mentions": 13,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "奉天",
+   "pid": "place_ddf28d1e9520",
+   "mentions": 12,
+   "reason": "无证据"
+  },
+  {
+   "name": "尽忠",
+   "pid": "place_7af703f5e1ae",
+   "mentions": 12,
+   "reason": "无证据"
+  },
+  {
+   "name": "归顺",
+   "pid": "place_f6607a60405f",
+   "mentions": 12,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "应天",
+   "pid": "place_c5e1c13a6383",
+   "mentions": 11,
+   "reason": "无证据"
+  },
+  {
+   "name": "镇南",
+   "pid": "place_f834b6bc3178",
+   "mentions": 11,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "镇西",
+   "pid": "place_beb335615ae4",
+   "mentions": 10,
+   "reason": "无证据"
+  },
+  {
+   "name": "河上",
+   "pid": "place_d1c78ebe3ea3",
+   "mentions": 10,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "汉寿",
+   "pid": "place_5dea2fd4a5f5",
+   "mentions": 10,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "河上",
+   "pid": "place_d1c78ebe3ea3",
+   "mentions": 10,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "北山",
+   "pid": "place_0f73474761ba",
+   "mentions": 10,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "无虞",
+   "pid": "place_afe35f4b21bd",
+   "mentions": 9,
+   "reason": "无证据"
+  },
+  {
+   "name": "万岁",
+   "pid": "place_632305bd960b",
+   "mentions": 9,
+   "reason": "无证据"
+  },
+  {
+   "name": "镇东",
+   "pid": "place_ce7748ccc8ac",
+   "mentions": 9,
+   "reason": "无证据"
+  },
+  {
+   "name": "天长",
+   "pid": "place_651b3041c3f9",
+   "mentions": 9,
+   "reason": "无证据"
+  },
+  {
+   "name": "黄金",
+   "pid": "place_bbb72f61f117",
+   "mentions": 9,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "信义",
+   "pid": "place_71df5c8651a2",
+   "mentions": 9,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "千秋",
+   "pid": "place_57e81a9bf2e1",
+   "mentions": 9,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "高明",
+   "pid": "place_570811401ee9",
+   "mentions": 9,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "中书",
+   "pid": "place_86fc34dbf5f9",
+   "mentions": 9,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "下落",
+   "pid": "place_3b73afd9c950",
+   "mentions": 8,
+   "reason": "无证据"
+  },
+  {
+   "name": "龙冈",
+   "pid": "place_51561acc0170",
+   "mentions": 8,
+   "reason": "无证据"
+  },
+  {
+   "name": "临城",
+   "pid": "place_54d054ca800b",
+   "mentions": 8,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "平定",
+   "pid": "place_9be5a78f15dc",
+   "mentions": 8,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "相如",
+   "pid": "place_6c9c0ff7c5fd",
+   "mentions": 8,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "章武",
+   "pid": "place_6883e4474355",
+   "mentions": 8,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "东兴",
+   "pid": "place_23eb21a18305",
+   "mentions": 8,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "建阳",
+   "pid": "place_0c2aa3faa061",
+   "mentions": 7,
+   "reason": "无证据"
+  },
+  {
+   "name": "分明",
+   "pid": "place_b17d55034d2e",
+   "mentions": 7,
+   "reason": "无证据"
+  },
+  {
+   "name": "甘泉",
+   "pid": "place_9b0994956d00",
+   "mentions": 7,
+   "reason": "无证据"
+  },
+  {
+   "name": "屏山",
+   "pid": "place_f6f3bf8a1763",
+   "mentions": 7,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "荡山",
+   "pid": "place_2f65dd1e10e3",
+   "mentions": 7,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "建宁",
+   "pid": "place_48e78305647c",
+   "mentions": 7,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "凤凰",
+   "pid": "place_4dcefb1d667a",
+   "mentions": 7,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "下城",
+   "pid": "place_b4b91d158443",
+   "mentions": 7,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "神武",
+   "pid": "place_e70e97eccfce",
+   "mentions": 7,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "蔡阳",
+   "pid": "place_1a5d162637ec",
+   "mentions": 7,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "山西",
+   "pid": "place_4ccea2d1993d",
+   "mentions": 7,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "许田",
+   "pid": "place_d0c79b6648c6",
+   "mentions": 7,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "白河",
+   "pid": "place_0dcbc6f11473",
+   "mentions": 7,
+   "reason": "人工：非地名用法（动词/年号/人名/泛称）"
+  },
+  {
+   "name": "上高",
+   "pid": "place_a8759bdc787f",
+   "mentions": 6,
+   "reason": "无证据"
+  },
+  {
+   "name": "安居",
+   "pid": "place_61b4a2aa5a53",
+   "mentions": 6,
+   "reason": "无证据"
+  },
+  {
+   "name": "三门",
+   "pid": "place_8c99f4be2a3d",
+   "mentions": 6,
+   "reason": "无证据"
+  },
+  {
+   "name": "满城",
+   "pid": "place_6bfda9193057",
+   "mentions": 6,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "长蛇",
+   "pid": "place_4111a3ced0c1",
+   "mentions": 6,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "道人",
+   "pid": "place_df563e2f010e",
+   "mentions": 6,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "招谕",
+   "pid": "place_d09e4c602c81",
+   "mentions": 6,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "中兴",
+   "pid": "place_0e6e48aba166",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "归乡",
+   "pid": "place_e7086b3150be",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "安国",
+   "pid": "place_032cc177a216",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "青衣",
+   "pid": "place_5d22590688ce",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "下相",
+   "pid": "place_1dc39b833393",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "礼贤",
+   "pid": "place_9600b6cc2a94",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "平西",
+   "pid": "place_5da00b420cde",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "安东",
+   "pid": "place_141823906b7c",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "武乡",
+   "pid": "place_6025916a8857",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "安乐",
+   "pid": "place_53e3968c7f5d",
+   "mentions": 5,
+   "reason": "无证据"
+  },
+  {
+   "name": "长水",
+   "pid": "place_b9dbdc6fb011",
+   "mentions": 5,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "陵城",
+   "pid": "place_9c1045f4810d",
+   "mentions": 5,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "万世",
+   "pid": "place_06168939c9a3",
+   "mentions": 5,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "玄武",
+   "pid": "place_1065da857370",
+   "mentions": 5,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "万全",
+   "pid": "place_144d8dbb4a07",
+   "mentions": 5,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "于陆",
+   "pid": "place_9aed899d93fe",
+   "mentions": 5,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "来南",
+   "pid": "place_4f67929bfce5",
+   "mentions": 5,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "广宗",
+   "pid": "place_0d4832f27e26",
+   "mentions": 5,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "玄武",
+   "pid": "place_1065da857370",
+   "mentions": 5,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "兴仁",
+   "pid": "place_983493c5fb4e",
+   "mentions": 4,
+   "reason": "无证据"
+  },
+  {
+   "name": "夙夜",
+   "pid": "place_a265e32e7e51",
+   "mentions": 4,
+   "reason": "无证据"
+  },
+  {
+   "name": "高台",
+   "pid": "place_43e17cf8fd14",
+   "mentions": 4,
+   "reason": "无证据"
+  },
+  {
+   "name": "忠孝",
+   "pid": "place_03ebe78468c0",
+   "mentions": 4,
+   "reason": "无证据"
+  },
+  {
+   "name": "广元",
+   "pid": "place_b2770ed2e2fc",
+   "mentions": 4,
+   "reason": "无证据"
+  },
+  {
+   "name": "安汉",
+   "pid": "place_c594699e01ce",
+   "mentions": 4,
+   "reason": "无证据"
+  },
+  {
+   "name": "州县",
+   "pid": "place_929bb71123ae",
+   "mentions": 4,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "连城",
+   "pid": "place_c5baab107535",
+   "mentions": 4,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "锦屏",
+   "pid": "place_a5b91319f027",
+   "mentions": 4,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "承天",
+   "pid": "place_606c14e2c617",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "新定",
+   "pid": "place_8004c7e7ae14",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "武安",
+   "pid": "place_aa38facbd3d3",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "上桥",
+   "pid": "place_14645d5372bb",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "万年",
+   "pid": "place_549ba61017ec",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "感恩",
+   "pid": "place_43b2b857919c",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "蒙恩",
+   "pid": "place_d8ae0125f41e",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "涌泉",
+   "pid": "place_919cee3ca4f1",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "方与",
+   "pid": "place_764d8261990e",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "镇北",
+   "pid": "place_1bf9cf4d3157",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "梁父",
+   "pid": "place_af472564c120",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "至来",
+   "pid": "place_461129fafc0d",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "京兆尹",
+   "pid": "place_445a0cb642d2",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "望都",
+   "pid": "place_9610732bf61e",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "和亲",
+   "pid": "place_a6830bf5176c",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "至德",
+   "pid": "place_3e78df1caf37",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "上明",
+   "pid": "place_1ea5d314b197",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "梁兴",
+   "pid": "place_26b8697be684",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "建始",
+   "pid": "place_4d05a1693f46",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "太和",
+   "pid": "place_bd75e4d1f44f",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "贵乡",
+   "pid": "place_8a2811ad3f81",
+   "mentions": 3,
+   "reason": "无证据"
+  },
+  {
+   "name": "东路",
+   "pid": "place_f3ed512c5121",
+   "mentions": 3,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "诸县",
+   "pid": "place_10d5b772f6b2",
+   "mentions": 3,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "逢山",
+   "pid": "place_87538a34b104",
+   "mentions": 3,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "嘉平",
+   "pid": "place_75bd9cfc0b8e",
+   "mentions": 3,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "五寨",
+   "pid": "place_2320ca6da04a",
+   "mentions": 3,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "都上",
+   "pid": "place_09f7aa176395",
+   "mentions": 3,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "陕西",
+   "pid": "place_7049339bb48d",
+   "mentions": 3,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "大兴",
+   "pid": "place_3a0310acb5fb",
+   "mentions": 3,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "京城",
+   "pid": "place_b704af2f27a3",
+   "mentions": 3,
+   "reason": "人工：泛称/年号/非地名"
+  },
+  {
+   "name": "宣化",
+   "pid": "place_b3f3cb5c3699",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "遂平",
+   "pid": "place_dbdb08b3cbcb",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "来安",
+   "pid": "place_0a71b5b5f8e1",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "阳春",
+   "pid": "place_43028e67c38c",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "都安",
+   "pid": "place_82dbeb83d3ae",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "兴平",
+   "pid": "place_24e844d0c42c",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "武平",
+   "pid": "place_7fb54318f063",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "无为",
+   "pid": "place_9aefc2b367cb",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "保安",
+   "pid": "place_73632c37fd07",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "宜善",
+   "pid": "place_0149b09fcf88",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "鸿门",
+   "pid": "place_baf703ef554d",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "三台",
+   "pid": "place_c99afba1aba0",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "正平",
+   "pid": "place_1cf9b8a1f786",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "德安",
+   "pid": "place_bf28a57a7423",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "翼成",
+   "pid": "place_6282bfed561a",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "守节",
+   "pid": "place_ee8286a0ee84",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "高阳",
+   "pid": "place_640cd17a0790",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "平江",
+   "pid": "place_30f9bedaeb03",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "龙潭",
+   "pid": "place_eb824d64333e",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "太仓",
+   "pid": "place_2ef3a0602214",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "朝阳",
+   "pid": "place_53c9dd5e587c",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "即是",
+   "pid": "place_5e18941fc4cd",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "云安",
+   "pid": "place_e97cebd48a3a",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "全忠",
+   "pid": "place_ed47c96cf688",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "富民",
+   "pid": "place_c8538b8a4cdd",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "同乐",
+   "pid": "place_dc5c416ce226",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "镇远",
+   "pid": "place_c7a07e8f2eb6",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "修文",
+   "pid": "place_39b203948e63",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "化成",
+   "pid": "place_e3acaf00cbf3",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "盘石",
+   "pid": "place_bb4767d8e575",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "上虞",
+   "pid": "place_a5d453e31dcb",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "龙兴",
+   "pid": "place_5110bdc9f8ce",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "同夏",
+   "pid": "place_7615b39dcf33",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "嘉禾",
+   "pid": "place_cfbcb4b9d9cb",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "天柱",
+   "pid": "place_138534d137b7",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "夹江",
+   "pid": "place_7c61c20ea250",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "所聚",
+   "pid": "place_a37791fa9092",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "遂安",
+   "pid": "place_a34e359c0f06",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "六番",
+   "pid": "place_8e42aa42efa5",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "圣武",
+   "pid": "place_4297b4947743",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "防东",
+   "pid": "place_bf21e3840d60",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "魏平",
+   "pid": "place_40672d8d4382",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "怀德",
+   "pid": "place_053a8d558805",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "安西",
+   "pid": "place_b46503f871dd",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "思善",
+   "pid": "place_b6cba5707bb0",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "令丘",
+   "pid": "place_33034032271c",
+   "mentions": 2,
+   "reason": "无证据"
+  },
+  {
+   "name": "带水",
+   "pid": "place_d375d543d816",
+   "mentions": 2,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "修城",
+   "pid": "place_2631448afae6",
+   "mentions": 2,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "吾城",
+   "pid": "place_f6a2b096326b",
+   "mentions": 2,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "望水",
+   "pid": "place_7996d39942ed",
+   "mentions": 2,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "分水",
+   "pid": "place_0fb76da78330",
+   "mentions": 2,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "东山",
+   "pid": "place_734e5b878d97",
+   "mentions": 2,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "须城",
+   "pid": "place_470b82f83d75",
+   "mentions": 2,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "汝原",
+   "pid": "place_22dd09cf29ea",
+   "mentions": 2,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "崇信",
+   "pid": "place_af2971841108",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "要术",
+   "pid": "place_5d0a718c619d",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "白土",
+   "pid": "place_c1cf92d6c76f",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "盐渎",
+   "pid": "place_8be3909fa4e2",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "下密",
+   "pid": "place_67572e2cf626",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "平寇",
+   "pid": "place_f7fb403bf99f",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "舞阳",
+   "pid": "place_5264824a69fb",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "中部",
+   "pid": "place_6b4b83b7a023",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "千乘",
+   "pid": "place_6d0ad04bc8a0",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "永乐",
+   "pid": "place_a26a570170bb",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "下忠",
+   "pid": "place_e9f256f4f42c",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "怀安",
+   "pid": "place_d7f3d656325c",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "祁乡",
+   "pid": "place_bca6e641ab79",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "汉东",
+   "pid": "place_318d3025bd9b",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "始兴",
+   "pid": "place_d27c1847ea75",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "太谷",
+   "pid": "place_01df5ea773e5",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "江都",
+   "pid": "place_d68d88bac0d4",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "昭阳",
+   "pid": "place_247f9d97bef5",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "池阳",
+   "pid": "place_daa2528a88bf",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "美阳",
+   "pid": "place_9a202ee6b268",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "抚安",
+   "pid": "place_594f962795ae",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "建德",
+   "pid": "place_ed885f43fea8",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "怀义",
+   "pid": "place_80835357b686",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "浙江",
+   "pid": "place_8631ef491b6a",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "北连",
+   "pid": "place_c799564c165a",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "当涂",
+   "pid": "place_f91751ddcd12",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "都救",
+   "pid": "place_4b58b10b3831",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "顺从",
+   "pid": "place_ad175b07fc86",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "祁阳",
+   "pid": "place_c1cac664cbdc",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "民复",
+   "pid": "place_93a4b54ab8a5",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "朱虚",
+   "pid": "place_bf0104924904",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "东夏",
+   "pid": "place_1a0ec96f23a8",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "宣恩",
+   "pid": "place_7374d79c740c",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "阳阿",
+   "pid": "place_e0e543cb28f1",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "南乐",
+   "pid": "place_ab9ddd3ebbce",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "长武",
+   "pid": "place_cf17bdf2020f",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "且居",
+   "pid": "place_d12af3b5ebf1",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "黄沙",
+   "pid": "place_805c5203bf3d",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "善文",
+   "pid": "place_6fd26da39696",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "合聚",
+   "pid": "place_50c9c985af37",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "下溪",
+   "pid": "place_4ac41c761e02",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "南漳",
+   "pid": "place_cacc7b5946c5",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "正安",
+   "pid": "place_daf1cd6debc0",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "西和",
+   "pid": "place_23a99cc08632",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "广纳",
+   "pid": "place_9159cf66733f",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "乌伤",
+   "pid": "place_19a8216a770e",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "蒙舍",
+   "pid": "place_e9cd11d7e8fa",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "就新",
+   "pid": "place_95468e6d614a",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "马平",
+   "pid": "place_e171cabb317b",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "江西",
+   "pid": "place_0882a98a00d2",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "东安",
+   "pid": "place_3d0757ecc8b5",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "相桓",
+   "pid": "place_70a309e64368",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "临机",
+   "pid": "place_c5254b36202b",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "文安",
+   "pid": "place_8345af5a2f5b",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "仁化",
+   "pid": "place_d3a4b2912d28",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "无极",
+   "pid": "place_7d8b8647fb41",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "永固",
+   "pid": "place_88d40923193a",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "合江",
+   "pid": "place_15448148ee02",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "湘潭",
+   "pid": "place_7aee810e79e6",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "龙勒",
+   "pid": "place_7811f0892c51",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "凤台",
+   "pid": "place_9421a5191ecf",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "赞皇",
+   "pid": "place_5d06489d7f43",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "汉安",
+   "pid": "place_17b36cb0f02b",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "龙南",
+   "pid": "place_46cf6b508fef",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "南国",
+   "pid": "place_b7b6aeaaa4c8",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "元和",
+   "pid": "place_f9160160e929",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "永年",
+   "pid": "place_682b22ffacda",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "德平",
+   "pid": "place_290dbd7fd5d8",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "龙英",
+   "pid": "place_887e54a108d2",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "万载",
+   "pid": "place_d6ba9db3551d",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "会同",
+   "pid": "place_0d0e5af25634",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "将乐",
+   "pid": "place_b3f54d9858b1",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "德兴",
+   "pid": "place_907e8ff21b9e",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "汉兴",
+   "pid": "place_b0870936cefc",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "都结",
+   "pid": "place_b17bc21639c3",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "上黄",
+   "pid": "place_24bb627a39a3",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "治平",
+   "pid": "place_618d774001cf",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "杨氏",
+   "pid": "place_71e1274f3427",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "伏强",
+   "pid": "place_ff31868414c5",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "无盐",
+   "pid": "place_5a3e42134f5c",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "长青",
+   "pid": "place_72b24dec9db1",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "凌云",
+   "pid": "place_ec862df087cc",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "即丘",
+   "pid": "place_ee3a9e572d49",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "馆陶",
+   "pid": "place_07ba24401166",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "大年",
+   "pid": "place_592329db81fe",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "始安",
+   "pid": "place_86bd1c887fb7",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "大牢",
+   "pid": "place_46e98c6acfce",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "升迁",
+   "pid": "place_3a6faff1256f",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "安宁",
+   "pid": "place_8fe0c9e8abb9",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "龙游",
+   "pid": "place_5b796513ec48",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "夕阳",
+   "pid": "place_3b7f5f1a9fd8",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "神木",
+   "pid": "place_9569cb41d94f",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "安乡",
+   "pid": "place_b4e587f4ce13",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "王朝",
+   "pid": "place_2c922454f2d6",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "重华",
+   "pid": "place_76b705ede81e",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "阳泉",
+   "pid": "place_771589700b3c",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "昭文",
+   "pid": "place_4b3db184ee86",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "嗣武",
+   "pid": "place_e30d7dd86d1f",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "永绥",
+   "pid": "place_4d546530ed07",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "西乡",
+   "pid": "place_c427574dc35a",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "安喜",
+   "pid": "place_2070f42eb891",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "紫阳",
+   "pid": "place_ae1c4de1ecae",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "大武",
+   "pid": "place_bfa02c82428b",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "重安",
+   "pid": "place_17d8037326a5",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "三泉",
+   "pid": "place_5994cdcf4bee",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "长松",
+   "pid": "place_1432d4b0a9c0",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "盐井",
+   "pid": "place_8db8c3241cae",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "思王",
+   "pid": "place_c193a201f703",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "定远",
+   "pid": "place_679a8b1504d1",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "安远",
+   "pid": "place_29add2682d70",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "昭武",
+   "pid": "place_764d1f452ecf",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "京军",
+   "pid": "place_39caec5d8fab",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "顺平",
+   "pid": "place_0209f36f44f9",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "双流",
+   "pid": "place_474c7a5ad1b0",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "偃武",
+   "pid": "place_0b5c148e4bbf",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "平康",
+   "pid": "place_14d3a1feeeb7",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "天台",
+   "pid": "place_10bdab2b8029",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "水东",
+   "pid": "place_fa7821b943ad",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "阳寿",
+   "pid": "place_6a403b57fad0",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "进贤",
+   "pid": "place_47574eb9e6ac",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "安静",
+   "pid": "place_04403982ac17",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "雅歌",
+   "pid": "place_fb1bb09aaf4b",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "相武",
+   "pid": "place_44f7170a4d98",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "延安",
+   "pid": "place_568fa7ae922d",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "平襄",
+   "pid": "place_f7b853e70ba0",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "九龙",
+   "pid": "place_d94f1489e853",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "南乡",
+   "pid": "place_326fb84b0501",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "中卫",
+   "pid": "place_38c1db860491",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "师宗",
+   "pid": "place_467acd224a4f",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "南江",
+   "pid": "place_8ae24200fe69",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "鸿沟",
+   "pid": "place_329908e13acb",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "威远",
+   "pid": "place_bd53b6f80d7e",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "欣乐",
+   "pid": "place_081cd40596db",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "镇边",
+   "pid": "place_f1f1264d03cf",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "岭西",
+   "pid": "place_cf5505f98df7",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "遂成",
+   "pid": "place_abbf5daa10ab",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "安人",
+   "pid": "place_fb1798986c06",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "白起",
+   "pid": "place_0b964e2f5225",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "始宁",
+   "pid": "place_db15a3023435",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "恩施",
+   "pid": "place_092cf77530b8",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "宝鼎",
+   "pid": "place_73e15bfec2cc",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "安吴",
+   "pid": "place_ae684d2381f9",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "广武",
+   "pid": "place_af0a54984c50",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "冠军",
+   "pid": "place_11740fe5f5f7",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "百丈",
+   "pid": "place_1745177cb60e",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "乐乡",
+   "pid": "place_97bf50d3e4c3",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "乌飞",
+   "pid": "place_192438b9e20b",
+   "mentions": 1,
+   "reason": "无证据"
+  },
+  {
+   "name": "都城",
+   "pid": "place_77c6758563ff",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "子城",
+   "pid": "place_554f6a029c46",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "横水",
+   "pid": "place_ccf229ae7a51",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "丹山",
+   "pid": "place_af596f5997ba",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "潮水",
+   "pid": "place_3a0eab60ef45",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "岭山",
+   "pid": "place_5e53836541d5",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "四川",
+   "pid": "place_981aae92d74e",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "文山",
+   "pid": "place_889498a7f7d3",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "青山",
+   "pid": "place_d344c8c990f5",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "和川",
+   "pid": "place_71981853a762",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "观城",
+   "pid": "place_abdb10b52aaf",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "高城",
+   "pid": "place_659161b61ba5",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "胡城",
+   "pid": "place_09ed3ff4094e",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "期城",
+   "pid": "place_f9883571f06f",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "安城",
+   "pid": "place_685fab521934",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "诸城",
+   "pid": "place_576e0203ab48",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "南州",
+   "pid": "place_5bed652c2dc8",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "沂水",
+   "pid": "place_de1d2df33617",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "胶水",
+   "pid": "place_2932d52b08a3",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  },
+  {
+   "name": "平城",
+   "pid": "place_a89aefd09884",
+   "mentions": 1,
+   "reason": "人工：词尾像地名但非地名"
+  }
+ ],
+ "rescued": [
+  {
+   "name": "济南",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "顿丘",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "右北平",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "山都",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "雁门",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "野王",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "济阴",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "东平",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "南海",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "江阳",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "犍为",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "信都",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "蓝田",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "朝歌",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "魏兴",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "代郡",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "汶山",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "西陵",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "鲁国",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "南昌",
+   "why": "原文确为地名，规则漏判"
+  },
+  {
+   "name": "武威",
+   "why": "原文确为地名，规则漏判"
+  }
+ ]
+}
