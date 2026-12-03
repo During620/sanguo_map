@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="frontend/style.css?v=18">
   <link rel="stylesheet" href="frontend/cockpit.css?v=13">
   <link rel="stylesheet" href="frontend/interactions.css?v=7">
-  <link rel="stylesheet" href="frontend/atlas-refinement.css?v=6">
+  <link rel="stylesheet" href="frontend/atlas-refinement.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#workspace-main">跳到主要内容</a>
@@ -173,6 +173,33 @@
       </section>
 
       <section class="panel prot-panel">
+        <div class="panel-head"><div><p class="eyebrow">二之二 · 零水印</p><h2>凸包分层指纹</h2><p>不往数据里写任何东西，只从矢量几何的凸包层结构导出一串指纹。数据被增删或挪动，指纹就会变，据此可以核验来源与完整性。</p></div><span class="pill" id="zw-length">—</span></div>
+        <div class="prot-wm">
+          <dl class="prot-wm-meta">
+            <div><dt>登记数据</dt><dd id="zw-source">正在读取登记值…</dd></div>
+            <div><dt>顶点数</dt><dd id="zw-points">—</dd></div>
+            <div><dt>凸包层数 h</dt><dd id="zw-layers">—</dd></div>
+            <div><dt>水印长度 l = h − 1</dt><dd id="zw-len">—</dd></div>
+            <div><dt>登记日期</dt><dd id="zw-date">—</dd></div>
+            <div><dt>指纹前 16 位（十六进制）</dt><dd id="zw-hex">—</dd></div>
+          </dl>
+          <div id="zw-bits" class="prot-wm-bits" aria-label="水印位序列"></div>
+          <div class="prot-wm-verify">
+            <button id="zw-check" class="secondary-button" type="button">重新提取并核验</button>
+            <p id="zw-result" class="caption" role="status">尚未核验。点这个按钮，会用当前矢量数据重算一遍指纹，再与登记值比对。</p>
+          </div>
+        </div>
+        <details class="prot-wm-steps"><summary>算法步骤（Zhou et al. 2025）</summary>
+          <ol>
+            <li>把矢量数据的全部顶点当作平面点集；</li>
+            <li>反复求凸包并剥掉凸包顶点，记下每层顶点数 q<sub>k</sub> 与面积 a<sub>k</sub>，直到剩余点不足 3 个或共线，共 h 层；</li>
+            <li>第 k 层包住的点数 v<sub>k</sub> = n − Σq，点密度 s<sub>k</sub> = v<sub>k</sub> / a<sub>k</sub>；</li>
+            <li>水印位 w<sub>i</sub> = 1（当 s<sub>i</sub> &lt; s<sub>i+1</sub>），否则 0，长度 l = h − 1。</li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="panel prot-panel">
         <div class="panel-head"><div><p class="eyebrow">三 · 加工</p><h2>从栅格底图到矢量图层</h2></div><span class="pill">5 步</span></div>
         <ol class="prot-flow">
           <li><strong>原始底图</strong><span>SRTM / GMTED2010 高程，公有领域，按 z6 分块入库</span></li>
@@ -229,6 +256,7 @@
   <script src="frontend/tracks.js?v=13"></script>
   <script src="frontend/map-assistant.js?v=7"></script>
   <script src="frontend/cockpit.js?v=18"></script>
-  <script src="frontend/protection.js?v=1"></script>
+  <script src="frontend/zero-watermark.js?v=1"></script>
+  <script src="frontend/protection.js?v=2"></script>
 </body>
 </html>

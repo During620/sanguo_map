@@ -153,3 +153,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .admin-only[hidden],#admin-badge[hidden],#page-protection[hidden]{display:none!important}
 .leaflet-container{background:var(--paper,#f5f4ef)}[data-theme=night] .leaflet-container{background:#0c1922}.leaflet-tile{background:transparent}
 .graticule-canvas{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
+
+/* —— 凸包分层零水印 —— */
+.prot-wm{padding:4px 24px 20px;display:flex;flex-direction:column;gap:16px}
+.prot-wm-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin:0}
+.prot-wm-meta div{display:flex;flex-direction:column;gap:3px}
+.prot-wm-meta dt{font-size:11px;color:var(--ink-soft);letter-spacing:.04em}
+.prot-wm-meta dd{margin:0;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.prot-wm-bits{display:flex;flex-wrap:wrap;gap:2px;max-height:92px;overflow:hidden;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.prot-wm-bits i{width:7px;height:13px;border-radius:1px;background:#d3cab7;display:block}
+.prot-wm-bits i.on{background:var(--accent)}
+.prot-wm-verify{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.prot-wm-verify p{margin:0;flex:1 1 320px}
+.prot-wm-steps{padding:0 24px 20px;font-size:12px;color:var(--ink-soft)}
+.prot-wm-steps summary{cursor:pointer;font-size:12px;color:var(--ink);margin-bottom:8px}
+.prot-wm-steps ol{margin:0;padding-left:20px;line-height:1.9}
+@media(max-width:980px){.prot-wm-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}

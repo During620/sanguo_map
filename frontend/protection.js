@@ -67,6 +67,63 @@ function setupAdmin() {
   });
 
   setupWatermarkDemo();
+  setupZeroWatermark();
+}
+
+/* —— 凸包分层零水印：登记值来自构建时，核验时用当前矢量数据重算 —— */
+function renderWatermarkBits(container, bits) {
+  if (!container) return;
+  const frag = document.createDocumentFragment();
+  for (const bit of bits) {
+    const cell = document.createElement("i");
+    cell.className = bit ? "on" : "off";
+    cell.title = String(bit);
+    frag.appendChild(cell);
+  }
+  container.textContent = "";
+  container.appendChild(frag);
+}
+
+async function setupZeroWatermark() {
+  if (!$("zw-source") || !window.ConvexWatermark) return;
+  let baseline = null;
+  try {
+    baseline = await fetch("frontend/data/historical/watermark_baseline.json").then(response => response.json());
+  } catch {
+    $("zw-source").textContent = "登记值读取失败";
+    return;
+  }
+  $("zw-source").textContent = baseline.source;
+  $("zw-points").textContent = Number(baseline.points).toLocaleString("zh-CN");
+  $("zw-layers").textContent = baseline.layers;
+  $("zw-len").textContent = baseline.length;
+  if ($("zw-length")) $("zw-length").textContent = `${baseline.length} bit`;
+  $("zw-date").textContent = baseline.registeredAt;
+  $("zw-hex").textContent = String(baseline.hex || "").slice(0, 16).toUpperCase();
+  renderWatermarkBits($("zw-bits"), baseline.bits.split("").map(Number));
+
+  $("zw-check")?.addEventListener("click", async event => {
+    const button = event.currentTarget;
+    const output = $("zw-result");
+    button.disabled = true;
+    output.textContent = "正在读取矢量数据、重新剥离凸包…";
+    try {
+      const geo = await fetch("frontend/data/historical/three_kingdoms_250.geojson?v=3").then(response => response.json());
+      const points = ConvexWatermark.extractPoints(geo);
+      const started = performance.now();
+      const fresh = ConvexWatermark.convexLayerWatermark(points);
+      const elapsed = Math.round(performance.now() - started);
+      const registered = baseline.bits.split("").map(Number);
+      const nc = ConvexWatermark.normalizedCorrelation(registered, fresh.bits);
+      const identical = fresh.bits.join("") === baseline.bits;
+      output.textContent = `重新提取：${points.length} 个顶点、${fresh.layers} 层、${fresh.bits.length} 位，用时 ${elapsed} ms；`
+        + `与登记值 NC = ${nc.toFixed(4)}。${identical ? "逐位一致，数据未被改动。" : "存在差异，数据可能已被修改。"}`;
+    } catch (error) {
+      output.textContent = `核验失败：${error.message}`;
+    } finally {
+      button.disabled = false;
+    }
+  });
 }
 
 /* —— 水印登记：把「单位编号 + 图幅号 + 日期」压到样图上，做成可追溯的可见水印 —— */
