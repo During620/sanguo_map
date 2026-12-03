@@ -417,7 +417,19 @@ function setAtlasMode(map, mode) {
 
 function attachAtlasHud(map) {
   const container = map.getContainer();
-  const readout = L.DomUtil.create("div", "map-coord-readout", container);
+  const hud = L.DomUtil.create("div", "map-hud", container);
+
+  const toggle = L.DomUtil.create("div", "map-mode-toggle", hud);
+  toggle.innerHTML = '<button type="button" data-mode="raster" class="active">栅格</button><button type="button" data-mode="vector">矢量</button>';
+  toggle.setAttribute("role", "group");
+  toggle.setAttribute("aria-label", "底图显示方式");
+  L.DomEvent.disableClickPropagation(toggle);
+  toggle.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (button) setAtlasMode(map, button.dataset.mode);
+  });
+
+  const readout = L.DomUtil.create("div", "map-coord-readout", hud);
   readout.textContent = "移动鼠标查看坐标";
   const update = (latlng) => {
     if (!latlng) return;
@@ -428,26 +440,18 @@ function attachAtlasHud(map) {
     const tileX = Math.floor((latlng.lng + 180) / 360 * tileSpan);
     const latRad = latlng.lat * Math.PI / 180;
     const tileY = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * tileSpan);
-    const tile = { x: tileX, y: tileY };
     const scale = Math.round(scaleDenominator(latlng.lat, zoom));
-    readout.textContent = `光标 ${Math.abs(latlng.lng).toFixed(2)}°${latlng.lng >= 0 ? "E" : "W"}　${Math.abs(latlng.lat).toFixed(2)}°${latlng.lat >= 0 ? "N" : "S"}　·　瓦片 ${Math.round(zoom)}/${tile.x}/${tile.y}　·　图幅 G-${Math.round(zoom)}-${tile.x}-${tile.y}　·　1:${scale.toLocaleString("zh-CN")}`;
+    readout.textContent = `${Math.abs(latlng.lng).toFixed(2)}°${latlng.lng >= 0 ? "E" : "W"}  ${Math.abs(latlng.lat).toFixed(2)}°${latlng.lat >= 0 ? "N" : "S"}  1:${scale.toLocaleString("zh-CN")}`;
+    readout.title = `瓦片 ${tileZoom}/${tileX}/${tileY} · 图幅 G-${tileZoom}-${tileX}-${tileY} · 比例尺 1:${scale.toLocaleString("zh-CN")}`;
   };
   map.on("mousemove", event => update(event.latlng));
   map.on("zoomend", () => update(map.getCenter()));
   update(map.getCenter());
 
-  const toggle = L.DomUtil.create("div", "map-mode-toggle", container);
-  toggle.innerHTML = '<button type="button" data-mode="raster" class="active">栅格底图</button><button type="button" data-mode="vector">矢量线划</button>';
-  toggle.setAttribute("role", "group");
-  toggle.setAttribute("aria-label", "底图显示方式");
-  L.DomEvent.disableClickPropagation(toggle);
-  toggle.addEventListener("click", event => {
-    const button = event.target.closest("button");
-    if (button) setAtlasMode(map, button.dataset.mode);
-  });
   window.addEventListener("resize", () => map.invalidateSize());
   map._coordReadout = readout;
   map._modeToggle = toggle;
+  map._hud = hud;
 }
 
 function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
@@ -610,7 +614,8 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   map.setAdminBoundaries = setAdminBoundaries;
   const overlayEntries = { "疆域（随章节变化）": territory, "现代省界（2024）": adminGroup, "河流": rivers, "湖泊": lakes };
   L.control.layers(null, overlayEntries, { collapsed: true }).addTo(map);
-  L.control.scale({ imperial: false, maxWidth: 100 }).addTo(map);
+  // 比例尺放左下、紧贴信息条上方，避免压住图例与时间轴
+  L.control.scale({ imperial: false, maxWidth: 90, position: 'bottomleft' }).addTo(map);
   // 经纬网（瓦片化绘制，随缩放变密）
   const graticule = new GraticuleOverlay().addTo(map);
   // 瓦片编号图层：默认关闭，勾选后显示 z/x/y 边界，用来证明底图是瓦片拼的
@@ -621,7 +626,7 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   setAtlasMode(map, "raster");
 
   // 瓦片编号开关：勾上就画出 z/x/y 网格，直观说明底图是分块瓦片而不是一张大图
-  const indexToggle = L.DomUtil.create("label", "map-tile-toggle", map.getContainer());
+  const indexToggle = L.DomUtil.create("label", "map-tile-toggle", map._hud);
   indexToggle.innerHTML = '<input type="checkbox"><span>瓦片编号</span>';
   L.DomEvent.disableClickPropagation(indexToggle);
   indexToggle.querySelector("input").addEventListener("change", event => {

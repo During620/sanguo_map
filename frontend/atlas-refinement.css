@@ -169,3 +169,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .prot-wm-steps summary{cursor:pointer;font-size:12px;color:var(--ink);margin-bottom:8px}
 .prot-wm-steps ol{margin:0;padding-left:20px;line-height:1.9}
 @media(max-width:980px){.prot-wm-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* —— 底图信息条：模式、坐标、比例尺、瓦片编号合并成一条，避免与图例/比例尺打架 —— */
+.map-hud{position:absolute;left:22px;bottom:2px;z-index:640;display:flex;align-items:center;gap:10px;
+  height:18px;padding:0 8px;border:1px solid rgba(140,118,84,.22);border-radius:3px;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);
+  font:10px/16px ui-monospace,Consolas,monospace;color:var(--ink-soft);
+  white-space:nowrap;max-width:calc(100% - 44px);overflow:hidden}
+.map-hud .map-mode-toggle{position:static;left:auto;bottom:auto;border:0;background:none;display:flex;gap:2px;overflow:visible}
+.map-hud .map-mode-toggle button{padding:0 5px;height:14px;line-height:14px;font:10px/14px var(--serif);border-radius:2px}
+.map-hud .map-coord-readout{position:static;left:auto;bottom:auto;border:0;background:none;padding:0;
+  max-width:none;font:10px/16px ui-monospace,Consolas,monospace;overflow:visible}
+.map-hud .map-tile-toggle{position:static;right:auto;bottom:auto;border:0;background:none;padding:0;
+  font:10px/16px var(--serif);gap:4px}
+.map-hud .map-tile-toggle input{width:11px;height:11px}
+[data-theme=night] .map-hud{border-color:rgba(150,140,110,.2)}
+@media(max-width:780px){.map-hud{left:6px;bottom:2px;gap:6px;font-size:9px}.map-hud .map-coord-readout{display:none}.map-hud .map-mode-toggle button{font-size:9px}}
+.leaflet-control-scale{margin-bottom:24px!important;margin-left:22px!important}
+.cockpit-world .leaflet-control-scale{margin-bottom:26px!important;margin-left:22px!important}
