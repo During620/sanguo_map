@@ -90,7 +90,7 @@ function resetTrackPlayback() {
   const names = trackPlayback.series.map(s => s.person?.canonical_name || s.id);
   const portrait = compare ? null : PORTRAITS[names[0]];
   $("track-monogram").textContent = compare ? "比" : (names[0]?.slice(0, 1) || "人");
-  $("track-map-title").innerHTML = (portrait ? `<img class="title-avatar" src="frontend/assets/portraits/${portrait}" alt="${names[0]}">` : "")
+  $("track-map-title").innerHTML = (portrait ? `<img class="title-avatar" src="frontend/assets/portraits/${portrait}?v=2" alt="${names[0]}">` : "")
     + `${names.join(" × ") || "请选择人物"} · ${compare ? "同章对比" : "叙事地点顺序"}`;
   renderTrackFrame();
   const generation = ++trackPlayback.generation;
@@ -116,38 +116,42 @@ const PORTRAITS = {
    - Catmull-Rom 样条穿过每个叙事地点，端点不变；
    - 每段再叠加一点固定种子的侧向摆动，模拟真实行走不是尺子画的直线；
    - 种子只跟人物序号有关，所以每次刷新形状一致，不会跳。 */
+/* 把「点对点直连」改成有手绘感的路程线：
+   - 每段先按 0.01° 采样成密集基线；
+   - 沿法线叠加三层正弦摆动（波长 2.6° / 0.95° / 0.32°，幅度约 10 / 5.5 / 2.6 公里）；
+   - 两端用 sin^0.5 包络收回，保证叙事地点本身仍然落在原位；
+   - 相位由人物序号和段号决定，固定不随机，刷新后形状不变。 */
 function curvedTrack(points, seed = 0) {
   if (!Array.isArray(points) || points.length < 2) return points;
+  const octaves = [[2.6, 0.10], [0.95, 0.055], [0.32, 0.026]];
   const rand = (i) => {
     const x = Math.sin((i + 1) * 12.9898 + (seed + 1) * 78.233) * 43758.5453;
     return x - Math.floor(x);
   };
-  const at = (i) => points[Math.max(0, Math.min(points.length - 1, i))];
-  const cr = (p0, p1, p2, p3, t) => {
-    const t2 = t * t, t3 = t2 * t;
-    const f = (k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t +
-      (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 +
-      (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3);
-    return [f(0), f(1)];
-  };
   const out = [];
   for (let i = 0; i < points.length - 1; i++) {
-    const p1 = points[i], p2 = points[i + 1];
-    const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
-    const len = Math.hypot(dx, dy) || 1e-6;
-    const steps = Math.max(8, Math.min(28, Math.round(len / 0.08)));
-    const bow = Math.min(0.035, len * 0.05) * (rand(i) - 0.5) * 2;
+    const [lat1, lng1] = points[i];
+    const [lat2, lng2] = points[i + 1];
+    const dLat = lat2 - lat1, dLng = lng2 - lng1;
+    const len = Math.hypot(dLat, dLng) || 1e-6;
+    const steps = Math.max(30, Math.min(200, Math.round(len / 0.01)));
+    const nLat = -dLng / len, nLng = dLat / len;
     for (let s = 0; s < steps; s++) {
       const t = s / steps;
-      const p = cr(at(i - 1), p1, p2, at(i + 2), t);
-      const off = Math.sin(t * Math.PI) * bow;
-      out.push([p[0] + (dy / len) * off * 0.35, p[1] - (dx / len) * off]);
+      let offset = 0;
+      for (let k = 0; k < octaves.length; k++) {
+        const wavelength = octaves[k][0], amplitude = octaves[k][1];
+        const phase = rand(i * 7 + k) * Math.PI * 2;
+        offset += amplitude * Math.sin((len / wavelength) * Math.PI * 2 * t + phase);
+      }
+      const envelope = Math.sqrt(Math.sin(Math.PI * t));
+      out.push([lat1 + dLat * t + nLat * offset * envelope,
+                lng1 + dLng * t + nLng * offset * envelope]);
     }
   }
   out.push(points[points.length - 1]);
   return out;
 }
-
 
 function renderTrackFrame() {
   const group = state.layers.tracks, map = state.maps.tracks;

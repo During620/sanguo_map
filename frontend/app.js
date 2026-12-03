@@ -5,7 +5,7 @@ const EVENT_LABELS = { war: "战争", movement: "行军", politics: "政治", al
 const STATUS_LABELS = { OK: "唯一坐标", MULTIPLE_MATCHES: "多候选", NO_MATCH: "未匹配", NOT_RUN_LIMIT: "未运行", COORDINATE_FAILURE: "坐标异常" };
 const MAP_HOME = { center: [33.5, 110], zoom: 4.5 };
 // 地形底图与三国疆域（250 年）。底图是真正的瓦片金字塔（z4–z6），切法见 scripts/build_terrain_tiles.py
-const TERRAIN_TILE_URL = "frontend/data/tiles/{z}/{x}/{y}.webp";
+const TERRAIN_TILE_URL = "frontend/data/tiles/{z}/{x}/{y}.webp?v=2";
 const TERRAIN_TILE_MIN = 4;
 const TERRAIN_TILE_MAX = 6;
 const TERRAIN_BOUNDS = [[5.616, 50.625], [58.814, 157.5]];
