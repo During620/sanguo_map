@@ -1,6 +1,6 @@
 /* Local-only WebGIS client. All narrative claims come from generated local source evidence. */
 const $ = (id) => document.getElementById(id);
-const PAGE_LABELS = { overview: "时空总览", reader: "原著阅读", people: "人物行踪", analysis: "战争分析", places: "历史地名", network: "知识网络", findings: "研究发现", assistant: "地图问答" };
+const PAGE_LABELS = { overview: "时空总览", reader: "原著阅读", people: "人物行踪", analysis: "战争分析", places: "历史地名", network: "知识网络", findings: "研究发现", assistant: "地图问答", protection: "数据保护" };
 const EVENT_LABELS = { war: "战争", movement: "行军", politics: "政治", alliance: "结盟", appointment: "任职", death: "死亡" };
 const STATUS_LABELS = { OK: "唯一坐标", MULTIPLE_MATCHES: "多候选", NO_MATCH: "未匹配", NOT_RUN_LIMIT: "未运行", COORDINATE_FAILURE: "坐标异常" };
 const MAP_HOME = { center: [33.5, 110], zoom: 4.5 };
@@ -284,6 +284,8 @@ function setupNavigation() {
 }
 function showPage(name, updateHash = true) {
   if (!PAGE_LABELS[name]) return;
+  // 数据保护页只对管理员开放，直接改地址栏也进不去
+  if (name === "protection" && typeof isAdmin === "function" && !isAdmin()) { if (updateHash) history.replaceState(null, "", "#overview"); name = "overview"; }
   const previous = state.page;
   if (previous !== name) ui.pageScroll[previous] = window.scrollY;
   state.page = name;

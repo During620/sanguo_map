@@ -1,0 +1,128 @@
+/* 数据保护面板：管理员入口 + 水印登记演示。
+ *
+ * 说明（重要）：本站是纯静态页面，所有代码都会下发到访客浏览器。
+ * 这里的密钥校验只用于「把入口藏起来、防止误入」，不是真实的服务端鉴权，
+ * 懂技术的人查看源码仍可绕过。真正的数据保护要靠后端接口 + 权限，等有服务器再接。
+ */
+const ADMIN_KEY_HASH = "791d5ee0fdb28652919002d9717738acedaa2239d9d05f945104913c272e805e";
+const ADMIN_FLAG = "sanguo-admin";
+
+const protection = { watermark: null, watermarkText: "", redraw: null };
+
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function isAdmin() {
+  try { return sessionStorage.getItem(ADMIN_FLAG) === "1"; } catch { return false; }
+}
+
+function setAdmin(on) {
+  try { if (on) sessionStorage.setItem(ADMIN_FLAG, "1"); else sessionStorage.removeItem(ADMIN_FLAG); } catch { /* 隐私模式下忽略 */ }
+  document.documentElement.dataset.admin = on ? "on" : "off";
+  for (const node of document.querySelectorAll(".admin-only")) node.hidden = !on;
+  const page = $("page-protection");
+  if (page) page.hidden = !on;
+  const badge = $("admin-badge");
+  if (badge) badge.hidden = !on;
+  const entry = $("admin-entry");
+  if (entry) entry.textContent = on ? "退出管理员" : "管理员入口";
+  if (!on && state.page === "protection" && typeof switchPage === "function") switchPage("overview");
+}
+
+function openAdminLogin() {
+  const dialog = $("admin-login");
+  if (!dialog) return;
+  $("admin-key").value = "";
+  $("admin-error").hidden = true;
+  dialog.showModal();
+  setTimeout(() => $("admin-key").focus(), 30);
+}
+
+function setupAdmin() {
+  setAdmin(isAdmin());
+
+  $("admin-entry")?.addEventListener("click", () => {
+    if (isAdmin()) setAdmin(false);
+    else openAdminLogin();
+  });
+  $("admin-cancel")?.addEventListener("click", () => $("admin-login").close());
+  $("admin-login-form")?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const key = $("admin-key").value.trim();
+    if (!key) return;
+    let hash = "";
+    try { hash = await sha256Hex(key); } catch { $("admin-error").textContent = "当前浏览器不支持密钥校验，请用 Chrome / Edge 打开。"; $("admin-error").hidden = false; return; }
+    if (hash !== ADMIN_KEY_HASH) {
+      $("admin-error").textContent = "密钥不对。";
+      $("admin-error").hidden = false;
+      $("admin-key").select();
+      return;
+    }
+    setAdmin(true);
+    $("admin-login").close();
+    switchPage("protection");
+  });
+
+  setupWatermarkDemo();
+}
+
+/* —— 水印登记：把「单位编号 + 图幅号 + 日期」压到样图上，做成可追溯的可见水印 —— */
+function drawWatermark() {
+  const canvas = $("watermark-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const width = canvas.width;
+  const height = canvas.height;
+  const unit = ($("watermark-unit")?.value || "展示单位").slice(0, 16);
+  const sheet = ($("watermark-sheet")?.value || "G-6-52-24").slice(0, 20);
+  const visible = $("watermark-visible")?.checked !== false;
+
+  ctx.fillStyle = "#f3efe4";
+  ctx.fillRect(0, 0, width, height);
+  ctx.strokeStyle = "rgba(150,130,98,.22)";
+  ctx.lineWidth = 1;
+  for (let x = 40; x < width; x += 40) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, height); ctx.stroke(); }
+  for (let y = 40; y < height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(width, y + .5); ctx.stroke(); }
+  ctx.strokeStyle = "rgba(120,100,70,.5)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  for (let i = 0; i < 7; i += 1) {
+    ctx.moveTo(20 + i * 90, 60 + Math.sin(i) * 30);
+    ctx.lineTo(70 + i * 90, 200 + Math.cos(i * 1.7) * 40);
+  }
+  ctx.stroke();
+
+  if (visible) {
+    ctx.save();
+    ctx.translate(width / 2, height / 2);
+    ctx.rotate(-Math.PI / 7);
+    ctx.font = "500 15px KaiTi, STKaiti, serif";
+    ctx.fillStyle = "rgba(120,60,40,.16)";
+    ctx.textAlign = "center";
+    for (let row = -4; row <= 4; row += 1) {
+      ctx.fillText(`${unit} · ${sheet} · 仅限授权使用`, 0, row * 44);
+    }
+    ctx.restore();
+  }
+
+  ctx.fillStyle = "rgba(70,60,50,.7)";
+  ctx.font = "12px ui-monospace, Consolas, monospace";
+  ctx.fillText(`${unit} / ${sheet} / ${new Date().toISOString().slice(0, 10)}`, 12, height - 12);
+
+  protection.watermarkText = `${unit} · ${sheet}`;
+  const note = $("watermark-note");
+  if (note) note.textContent = visible
+    ? `已叠加可见水印：${unit} · ${sheet} · 每次导出会写入使用单位与时间，泄漏后可据此追查。`
+    : "可见水印已关闭；不可见校验串仍会写入瓦片像素（此处为演示，实际需服务端参与）。";
+}
+
+function setupWatermarkDemo() {
+  for (const id of ["watermark-unit", "watermark-sheet"]) $(id)?.addEventListener("input", drawWatermark);
+  $("watermark-visible")?.addEventListener("change", drawWatermark);
+  drawWatermark();
+}
+
+document.addEventListener("DOMContentLoaded", setupAdmin);

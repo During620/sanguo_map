@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="frontend/style.css?v=18">
   <link rel="stylesheet" href="frontend/cockpit.css?v=13">
   <link rel="stylesheet" href="frontend/interactions.css?v=7">
-  <link rel="stylesheet" href="frontend/atlas-refinement.css?v=3">
+  <link rel="stylesheet" href="frontend/atlas-refinement.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#workspace-main">跳到主要内容</a>
@@ -32,6 +32,7 @@
     <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
   </defs></svg>
   <header class="topbar">
     <a class="brand" href="#overview" aria-label="返回时空总览">
@@ -50,9 +51,12 @@
       <button class="nav-item" data-page="network"><svg class="icon"><use href="#icon-network"/></svg><span>知识网络</span></button>
       <button class="nav-item" data-page="findings"><svg class="icon"><use href="#icon-chart"/></svg><span>研究发现</span></button>
       <button class="nav-item" data-page="assistant"><svg class="icon"><use href="#icon-search"/></svg><span>地图问答</span></button>
+      <button class="nav-item admin-only" data-page="protection" hidden><svg class="icon"><use href="#icon-shield"/></svg><span>数据保护</span></button>
     </nav>
     <div class="sidebar-note"><svg class="icon"><use href="#icon-compass"/></svg><p>关于这些地图</p><span>位置来自原文提及与历史地名库匹配，未唯一匹配的不标坐标。</span><a href="docs/FINAL_PROJECT_REPORT.md" target="_blank" rel="noopener">了解数据与方法 <span aria-hidden="true">↗</span></a></div>
     <div class="header-meta"><span class="live-dot"></span><div><span class="meta-key">站点数据</span><span id="load-status" role="status">正在载入站点数据…</span></div></div>
+    <span id="admin-badge" class="admin-badge" hidden>管理员</span>
+    <button id="admin-entry" class="admin-entry" type="button" aria-haspopup="dialog" title="管理员密钥入口">管理员入口</button>
   </header>
 
   <div class="workspace-bar"><div class="workspace-breadcrumb"><span>三国演义</span><span aria-hidden="true">/</span><strong id="current-page-label">时空总览</strong></div><div class="workspace-meta"><span><svg class="icon"><use href="#icon-check"/></svg> 原文可溯</span><span class="workspace-offline"><span class="live-dot"></span>离线探索</span><a href="https://github.com/ANXU-CRAZY/sanguo_map" target="_blank" rel="noopener" aria-label="打开项目 GitHub 仓库">GitHub ↗</a></div></div>
@@ -136,6 +140,84 @@
       <div class="page-heading"><div><h1>地图问答</h1><p class="lede">问地名、找人物足迹、比较叙事交集。回答来自本地 119 章与地名志结果，每一条观察都能回到原文。</p></div></div>
       <div class="assistant-layout"><section class="panel assistant-chat"><div class="panel-head"><div><p class="eyebrow">有出处的地图问答</p><h2>三国地图助手</h2></div><span class="pill">离线检索分析</span></div><p class="caption">当前为本地规则与数据检索助手，非大模型推理；不联网、不产生 API 费用。叙事统计用于发现线索，不等同于真实历史结论。</p><div id="assistant-messages" class="assistant-messages" role="log" aria-label="地图问答记录" aria-live="polite"><article class="assistant-answer"><p>想从哪里开始？可以问“洛阳有什么故事”“刘备和曹操有哪些共同地名”，或“地图里有什么有趣的现象”。</p></article></div><form id="assistant-form"><label class="sr-only" for="assistant-input">询问地图数据</label><textarea id="assistant-input" rows="2" maxlength="500" placeholder="例如：刘备和曹操有哪些共同地名？"></textarea><div class="assistant-compose"><span>Enter 发送 · Shift+Enter 换行</span><button class="primary-button" type="submit">询问地图 ↗</button></div></form></section><aside class="panel assistant-suggestions"><h2>试着问一问</h2><button data-ask="洛阳有什么故事？">洛阳在小说里扮演什么角色？</button><button data-ask="刘备和曹操有哪些共同地名？">两条人物线索在哪里交汇？</button><button data-ask="刘备的轨迹经过哪些地方？">沿刘备的叙事地点走一遍</button><button data-ask="地图里有什么有趣的现象？">发现地图里隐藏的叙事线索</button><button data-ask="哪些地名出现得最多？">小说最常写到哪些地方？</button><div class="evidence-note">数字仅统计当前文本与规则提取记录。共现不代表会面、驻扎或实际到访；未定位地名也会保留文本证据。</div></aside></div>
     </section>
+    <section class="page" id="page-protection" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">数据保护</p>
+          <h1>地图数据的分级、水印与留痕</h1>
+          <p class="lede">本页只对管理员开放。这里集中说明本平台的数据分级、水印登记方式、栅格转矢量的加工链路，以及每一次数据调用的留痕规则。</p>
+        </div>
+      </div>
+
+      <section class="panel prot-panel">
+        <div class="panel-head"><div><p class="eyebrow">一 · 分级</p><h2>数据分级与开放范围</h2></div><span class="pill">3 级</span></div>
+        <div class="prot-table" role="table" aria-label="数据分级">
+          <div class="prot-row prot-head" role="row"><span>级别</span><span>包含内容</span><span>可见范围</span><span>获取方式</span></div>
+          <div class="prot-row" role="row"><span>公开</span><span>原著章节、历史地名、人物行踪、疆域示意</span><span>所有访客</span><span>直接浏览</span></div>
+          <div class="prot-row" role="row"><span>受限</span><span>高精度地名坐标、矢量图层原始文件、地形瓦片金字塔</span><span>项目成员 / 合作方</span><span>申请后按图幅分发</span></div>
+          <div class="prot-row" role="row"><span>内部</span><span>水印登记表、分发记录、坐标校正底稿</span><span>管理员</span><span>本文档页面查看</span></div>
+        </div>
+      </section>
+
+      <section class="panel prot-panel">
+        <div class="panel-head"><div><p class="eyebrow">二 · 水印</p><h2>水印登记与预览</h2><p>每一次对外分发都写入使用单位、图幅号与日期。样图为示意，实际分发时按同一规则逐瓦片合成。</p></div></div>
+        <div class="prot-watermark">
+          <canvas id="watermark-canvas" width="640" height="360" aria-label="水印效果预览"></canvas>
+          <div class="prot-form">
+            <label>使用单位<input id="watermark-unit" type="text" maxlength="16" value="演示单位"></label>
+            <label>图幅号<input id="watermark-sheet" type="text" maxlength="20" value="G-6-52-24"></label>
+            <label class="prot-check"><input id="watermark-visible" type="checkbox" checked>叠加可见水印</label>
+            <p id="watermark-note" class="caption" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel prot-panel">
+        <div class="panel-head"><div><p class="eyebrow">三 · 加工</p><h2>从栅格底图到矢量图层</h2></div><span class="pill">5 步</span></div>
+        <ol class="prot-flow">
+          <li><strong>原始底图</strong><span>SRTM / GMTED2010 高程，公有领域，按 z6 分块入库</span></li>
+          <li><strong>几何校正</strong><span>统一到 Web Mercator，与经纬网、瓦片编号对齐</span></li>
+          <li><strong>晕渲与配准</strong><span>整块坡度计算后再切瓦片，避免接缝；输出 z4–z6 金字塔</span></li>
+          <li><strong>矢量化</strong><span>水系、行政界、疆域转成点线面要素，逐要素记录来源与许可</span></li>
+          <li><strong>质检入库</strong><span>检查坐标范围、拓扑重叠、图层版本，签署后发布</span></li>
+        </ol>
+      </section>
+
+      <section class="panel prot-panel">
+        <div class="panel-head"><div><p class="eyebrow">四 · 留痕</p><h2>访问与分发记录</h2><p>下表为示例，正式运行后由服务端写入，前端不可修改。</p></div></div>
+        <div class="prot-table prot-log" role="table" aria-label="访问记录">
+          <div class="prot-row prot-head" role="row"><span>时间</span><span>对象</span><span>操作</span><span>图幅</span></div>
+          <div class="prot-row" role="row"><span>2026-12-03 09:12</span><span>合作单位 A</span><span>申请矢量包</span><span>G-6-52-24</span></div>
+          <div class="prot-row" role="row"><span>2026-12-03 10:40</span><span>管理员</span><span>登记水印</span><span>G-6-52-25</span></div>
+          <div class="prot-row" role="row"><span>2026-12-03 14:05</span><span>合作单位 B</span><span>预览地形瓦片</span><span>G-5-26-12</span></div>
+        </div>
+      </section>
+
+      <section class="panel prot-panel">
+        <div class="panel-head"><div><p class="eyebrow">五 · 声明</p><h2>使用边界</h2></div></div>
+        <div class="prot-terms">
+          <p>底图来自 SRTM / GMTED2010（公有领域），历史疆域来自 Cliopatria（CC BY 4.0），水系来自 Natural Earth（公有领域）。转载或二次分发须保留以上署名。</p>
+          <p>本平台的地名坐标用于叙事定位，不作测绘成果；疆域与州界为示意，不作为边界依据。</p>
+          <p>含水印的分发件不得去除水印、不得转售；发现泄露时按水印登记表追查来源。</p>
+        </div>
+      </section>
+    </section>
+
+    <dialog id="admin-login" class="admin-login" aria-labelledby="admin-login-title">
+      <form id="admin-login-form" method="dialog">
+        <p class="eyebrow">数据保护</p>
+        <h2 id="admin-login-title">管理员入口</h2>
+        <p>输入管理密钥后可以查看数据保护面板、登记水印。</p>
+        <label class="sr-only" for="admin-key">管理密钥</label>
+        <input id="admin-key" type="password" autocomplete="current-password" placeholder="管理密钥">
+        <p id="admin-error" class="admin-error" role="alert" hidden></p>
+        <div class="admin-login-actions">
+          <button type="button" id="admin-cancel" class="secondary-button">取消</button>
+          <button type="submit" class="primary-button">进入</button>
+        </div>
+      </form>
+    </dialog>
+
     <dialog id="place-profile" class="place-profile" aria-labelledby="place-profile-title"><header><div><p class="eyebrow">地名档案</p><h2 id="place-profile-title"></h2></div><button id="place-profile-close" class="icon-button" aria-label="关闭地点档案">×</button></header><div id="place-profile-body"></div></dialog>
   </main>
 
@@ -147,5 +229,6 @@
   <script src="frontend/tracks.js?v=11"></script>
   <script src="frontend/map-assistant.js?v=7"></script>
   <script src="frontend/cockpit.js?v=18"></script>
+  <script src="frontend/protection.js?v=1"></script>
 </body>
 </html>
