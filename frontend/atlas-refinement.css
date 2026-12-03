@@ -151,3 +151,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(max-width:780px){.prot-table{padding:4px 16px 16px}.prot-watermark,.prot-flow,.prot-terms{padding-left:16px;padding-right:16px}}
 .admin-only[hidden],#admin-badge[hidden],#page-protection[hidden]{display:none!important}
+.leaflet-container{background:var(--paper,#f5f4ef)}[data-theme=night] .leaflet-container{background:#0c1922}.leaflet-tile{background:transparent}

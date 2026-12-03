@@ -419,12 +419,13 @@ function attachAtlasHud(map) {
     const button = event.target.closest("button");
     if (button) setAtlasMode(map, button.dataset.mode);
   });
+  window.addEventListener("resize", () => map.invalidateSize());
   map._coordReadout = readout;
   map._modeToggle = toggle;
 }
 
 function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
-  const map = L.map(elementId, { zoomControl: false, attributionControl: true, preferCanvas: true, minZoom: 3, maxZoom: 9, zoomSnap: .25 }).setView(center, zoom);
+  const map = L.map(elementId, { zoomControl: false, attributionControl: true, preferCanvas: true, minZoom: 3, maxZoom: 9, zoomSnap: .25, maxBounds: [[0, 40], [64, 165]], maxBoundsViscosity: .8 }).setView(center, zoom);
   L.control.zoom({ position: "bottomright", zoomInTitle: "放大地图", zoomOutTitle: "缩小地图" }).addTo(map);
   for (const [name, zIndex] of [["base-terrain", 140], ["base-land", 200], ["base-territory", 210], ["base-territory-edge", 212], ["base-zhou", 214], ["base-water", 220], ["base-grid", 230]]) {
     map.createPane(name);
@@ -446,7 +447,9 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
     noWrap: true,
     keepBuffer: 2,
     updateWhenIdle: false,
-    className: "terrain-tiles"
+    className: "terrain-tiles",
+    // 瓦片请求失败时铺一张透明图，避免浏览器把空图渲染成黑块
+    errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
   }).addTo(map);
 
   const surroundingCountries = { ...state.basemap.countries, features: state.basemap.countries.features.filter(feature => feature.properties.admin !== "China") };
