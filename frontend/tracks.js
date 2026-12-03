@@ -112,6 +112,42 @@ const PORTRAITS = {
   "关羽": "guanyu.jpg",
   "张飞": "zhangfei.jpg"
 };
+/* 把「点对点直连」改成顺畅的曲线：
+   - Catmull-Rom 样条穿过每个叙事地点，端点不变；
+   - 每段再叠加一点固定种子的侧向摆动，模拟真实行走不是尺子画的直线；
+   - 种子只跟人物序号有关，所以每次刷新形状一致，不会跳。 */
+function curvedTrack(points, seed = 0) {
+  if (!Array.isArray(points) || points.length < 2) return points;
+  const rand = (i) => {
+    const x = Math.sin((i + 1) * 12.9898 + (seed + 1) * 78.233) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  const at = (i) => points[Math.max(0, Math.min(points.length - 1, i))];
+  const cr = (p0, p1, p2, p3, t) => {
+    const t2 = t * t, t3 = t2 * t;
+    const f = (k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t +
+      (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 +
+      (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3);
+    return [f(0), f(1)];
+  };
+  const out = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const p1 = points[i], p2 = points[i + 1];
+    const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+    const len = Math.hypot(dx, dy) || 1e-6;
+    const steps = Math.max(8, Math.min(28, Math.round(len / 0.08)));
+    const bow = Math.min(0.035, len * 0.05) * (rand(i) - 0.5) * 2;
+    for (let s = 0; s < steps; s++) {
+      const t = s / steps;
+      const p = cr(at(i - 1), p1, p2, at(i + 2), t);
+      const off = Math.sin(t * Math.PI) * bow;
+      out.push([p[0] + (dy / len) * off * 0.35, p[1] - (dx / len) * off]);
+    }
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
+
 
 function renderTrackFrame() {
   const group = state.layers.tracks, map = state.maps.tracks;
@@ -133,7 +169,7 @@ function renderTrackFrame() {
       byCoordinate.get(key).push(node);
     }
     if (lineCoordinates.length >= 2) {
-      L.polyline(lineCoordinates, {color: series.color, weight: 3, opacity: .8, dashArray: ["8 5", "2 6", "12 4 2 4", "5 4"][seriesIndex], className: "person-track-line", interactive: false}).addTo(group);
+      L.polyline(curvedTrack(lineCoordinates, seriesIndex), {color: series.color, weight: 3, opacity: .8, dashArray: ["8 5", "2 6", "12 4 2 4", "5 4"][seriesIndex], className: "person-track-line", interactive: false}).addTo(group);
       lineCount++;
     }
     locationCount += byCoordinate.size;
