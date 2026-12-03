@@ -21,7 +21,10 @@ fs.cpSync(path.join(root, "frontend"), path.join(dist, "frontend"), {
     if (relative === "index.html") return false;
     // data/basemap 已经打进 data/*.json 分片了，但 data/historical 是网页直接请求的，必须带上
     if (relative === "data") return true; // 目录本身要保留，否则下面没法递归
-    if (relative.startsWith("data")) return relative.startsWith(path.join("data", "historical"));
+    if (relative.startsWith("data")) {
+      // data/historical 是网页直接请求的矢量数据，data/tiles 是切好的地形瓦片，都要带上
+      return relative.startsWith(path.join("data", "historical")) || relative.startsWith(path.join("data", "tiles"));
+    }
     return true;
   }
 });

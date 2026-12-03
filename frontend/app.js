@@ -4,9 +4,13 @@ const PAGE_LABELS = { overview: "时空总览", reader: "原著阅读", people: 
 const EVENT_LABELS = { war: "战争", movement: "行军", politics: "政治", alliance: "结盟", appointment: "任职", death: "死亡" };
 const STATUS_LABELS = { OK: "唯一坐标", MULTIPLE_MATCHES: "多候选", NO_MATCH: "未匹配", NOT_RUN_LIMIT: "未运行", COORDINATE_FAILURE: "坐标异常" };
 const MAP_HOME = { center: [33.5, 110], zoom: 4.5 };
-// 地形底图与三国疆域（250 年）。底图为 Web Mercator，范围见 scripts/build_terrain_base.py
-const TERRAIN_URL = "frontend/data/historical/terrain_china.jpg";
+// 地形底图与三国疆域（250 年）。底图是真正的瓦片金字塔（z4–z6），切法见 scripts/build_terrain_tiles.py
+const TERRAIN_TILE_URL = "frontend/data/tiles/{z}/{x}/{y}.webp";
+const TERRAIN_TILE_MIN = 4;
+const TERRAIN_TILE_MAX = 6;
 const TERRAIN_BOUNDS = [[5.616, 50.625], [58.814, 157.5]];
+// 经纬网：缩放级别 → 网格间隔（度）
+const GRATICULE_STEPS = [[3, 10], [4, 10], [5, 5], [6, 5], [7, 2], [8, 2], [9, 1]];
 const TERRITORY_URL = "frontend/data/historical/three_kingdoms_250.geojson?v=2";
 const TIMELINE_URL = "frontend/data/historical/kingdoms_timeline.geojson?v=2";
 const ZHOU_URL = "frontend/data/historical/zhou_boundaries.geojson?v=1";
@@ -309,6 +313,114 @@ function showPage(name, updateHash = true) {
   if (typeof updateCockpitNavigation === "function") updateCockpitNavigation();
 }
 
+// —— 经纬网：跟着瓦片走的网格，缩放越大网格越密，格线旁边带度注 ——
+function graticuleStep(zoom) {
+  let step = 10;
+  for (const [z, value] of GRATICULE_STEPS) if (zoom >= z) step = value;
+  return step;
+}
+
+const GraticuleLayer = L.GridLayer.extend({
+  createTile(coords) {
+    const size = this.getTileSize();
+    const canvas = L.DomUtil.create("canvas");
+    canvas.width = size.x;
+    canvas.height = size.y;
+    const ctx = canvas.getContext("2d");
+    const map = this._map;
+    const zoom = map ? map.getZoom() : coords.z;
+    const step = graticuleStep(zoom);
+    const originX = coords.x * size.x;
+    const originY = coords.y * size.y;
+    const nw = map.unproject([originX, originY], coords.z);
+    const se = map.unproject([originX + size.x, originY + size.y], coords.z);
+
+    ctx.strokeStyle = "rgba(136,116,84,.30)";
+    ctx.lineWidth = 1;
+    ctx.font = "10px KaiTi, STKaiti, serif";
+    ctx.fillStyle = "rgba(122,98,66,.62)";
+
+    for (let lon = Math.ceil(nw.lng / step) * step; lon >= nw.lng && lon <= se.lng; lon += step) {
+      const x = Math.round(map.project([0, lon], coords.z).x - originX) + .5;
+      const major = Math.abs(lon % (step * 3)) < 1e-6;
+      ctx.strokeStyle = major ? "rgba(120,96,64,.46)" : "rgba(136,116,84,.24)";
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, size.y); ctx.stroke();
+      ctx.fillText(`${lon}°E`, x + 3, 12);
+    }
+    for (let lat = Math.ceil(se.lat / step) * step; lat >= se.lat && lat <= nw.lat; lat += step) {
+      const y = Math.round(map.project([lat, 0], coords.z).y - originY) + .5;
+      const major = Math.abs(lat % (step * 3)) < 1e-6;
+      ctx.strokeStyle = major ? "rgba(120,96,64,.46)" : "rgba(136,116,84,.24)";
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size.x, y); ctx.stroke();
+      ctx.fillText(`${lat}°N`, 4, y - 3);
+    }
+    return canvas;
+  }
+});
+
+// —— 瓦片编号：把当前 z/x/y 的瓦片边界画出来，说明每块都是独立请求的栅格 ——
+const TileIndexLayer = L.GridLayer.extend({
+  createTile(coords) {
+    const size = this.getTileSize();
+    const div = L.DomUtil.create("div", "tile-index");
+    div.style.width = `${size.x}px`;
+    div.style.height = `${size.y}px`;
+    const span = L.DomUtil.create("span", "", div);
+    span.textContent = `${coords.z}/${coords.x}/${coords.y}`;
+    return div;
+  }
+});
+
+function scaleDenominator(lat, zoom) {
+  const metersPerPixel = 156543.03392 * Math.cos(lat * Math.PI / 180) / 2 ** zoom;
+  return metersPerPixel * 3779.5275;
+}
+
+function setAtlasMode(map, mode) {
+  const layers = map._atlasBaseLayers || {};
+  map._atlasMode = mode;
+  if (layers.terrain) {
+    if (mode === "vector") { if (map.hasLayer(layers.terrain)) map.removeLayer(layers.terrain); }
+    else if (!map.hasLayer(layers.terrain)) layers.terrain.addTo(map);
+  }
+  const vector = mode === "vector";
+  layers.lakes?.setStyle({ fillOpacity: vector ? 0 : .85, weight: vector ? 1 : .5, color: vector ? "#6d8b96" : "#a3b8ae" });
+  layers.rivers?.setStyle({ weight: vector ? 1.25 : .85, opacity: vector ? .95 : .8, color: vector ? "#5f8492" : "#8fa9b5" });
+  layers.countries?.setStyle({ opacity: vector ? 1 : .75, weight: vector ? 1.1 : .8 });
+  map.getContainer().dataset.atlasMode = mode;
+  for (const button of map.getContainer().querySelectorAll(".map-mode-toggle button")) {
+    button.classList.toggle("active", button.dataset.mode === mode);
+  }
+}
+
+function attachAtlasHud(map) {
+  const container = map.getContainer();
+  const readout = L.DomUtil.create("div", "map-coord-readout", container);
+  readout.textContent = "移动鼠标查看坐标";
+  const update = (latlng) => {
+    if (!latlng) return;
+    const zoom = map.getZoom();
+    const tile = map.project(latlng, Math.round(zoom)).divideBy(256).floor();
+    const scale = Math.round(scaleDenominator(latlng.lat, zoom));
+    readout.textContent = `光标 ${Math.abs(latlng.lng).toFixed(2)}°${latlng.lng >= 0 ? "E" : "W"}　${Math.abs(latlng.lat).toFixed(2)}°${latlng.lat >= 0 ? "N" : "S"}　·　瓦片 ${Math.round(zoom)}/${tile.x}/${tile.y}　·　图幅 G-${Math.round(zoom)}-${tile.x}-${tile.y}　·　1:${scale.toLocaleString("zh-CN")}`;
+  };
+  map.on("mousemove", event => update(event.latlng));
+  map.on("zoomend", () => update(map.getCenter()));
+  update(map.getCenter());
+
+  const toggle = L.DomUtil.create("div", "map-mode-toggle", container);
+  toggle.innerHTML = '<button type="button" data-mode="raster" class="active">栅格底图</button><button type="button" data-mode="vector">矢量线划</button>';
+  toggle.setAttribute("role", "group");
+  toggle.setAttribute("aria-label", "底图显示方式");
+  L.DomEvent.disableClickPropagation(toggle);
+  toggle.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (button) setAtlasMode(map, button.dataset.mode);
+  });
+  map._coordReadout = readout;
+  map._modeToggle = toggle;
+}
+
 function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   const map = L.map(elementId, { zoomControl: false, attributionControl: true, preferCanvas: true, minZoom: 3, maxZoom: 9, zoomSnap: .25 }).setView(center, zoom);
   L.control.zoom({ position: "bottomright", zoomInTitle: "放大地图", zoomOutTitle: "缩小地图" }).addTo(map);
@@ -320,8 +432,20 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   map.attributionControl.addAttribution("地形：SRTM / GMTED2010（公有领域）· 三国疆域：Cliopatria（CC BY 4.0）· 水系：Natural Earth");
 
-  // 地形底图：与 Web Mercator 瓦片对齐，铺在最低层
-  const terrain = L.imageOverlay(TERRAIN_URL, TERRAIN_BOUNDS, { pane: "base-terrain", interactive: false, className: "terrain-overlay", alt: "中国地形晕渲" }).addTo(map);
+  // 地形底图：本地瓦片金字塔（z4–z6 是切好的瓦片，z7 以上浏览器放大），每块瓦片独立请求
+  const terrain = L.tileLayer(TERRAIN_TILE_URL, {
+    pane: "base-terrain",
+    bounds: TERRAIN_BOUNDS,
+    minZoom: 3,
+    maxZoom: 9,
+    minNativeZoom: TERRAIN_TILE_MIN,
+    maxNativeZoom: TERRAIN_TILE_MAX,
+    tileSize: 256,
+    noWrap: true,
+    keepBuffer: 2,
+    updateWhenIdle: false,
+    className: "terrain-tiles"
+  }).addTo(map);
 
   const surroundingCountries = { ...state.basemap.countries, features: state.basemap.countries.features.filter(feature => feature.properties.admin !== "China") };
   const countries = L.geoJSON(surroundingCountries, {
@@ -456,8 +580,23 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   const overlayEntries = { "疆域（随章节变化）": territory, "现代省界（2024）": adminGroup, "河流": rivers, "湖泊": lakes };
   L.control.layers(null, overlayEntries, { collapsed: true }).addTo(map);
   L.control.scale({ imperial: false, maxWidth: 100 }).addTo(map);
-  for (let lat = 15; lat <= 55; lat += 10) L.polyline([[lat, 72], [lat, 135]], { pane: "base-grid", color: "#8c7a5e", weight: .45, opacity: .12, dashArray: "2 6", interactive: false }).addTo(map);
-  for (let lon = 75; lon <= 135; lon += 10) L.polyline([[15, lon], [55, lon]], { pane: "base-grid", color: "#8c7a5e", weight: .45, opacity: .12, dashArray: "2 6", interactive: false }).addTo(map);
+  // 经纬网（瓦片化绘制，随缩放变密）
+  const graticule = new GraticuleLayer({ pane: "base-grid", interactive: false, updateWhenIdle: false, updateWhenZooming: true }).addTo(map);
+  // 瓦片编号图层：默认关闭，勾选后显示 z/x/y 边界，用来证明底图是瓦片拼的
+  const tileIndex = new TileIndexLayer({ pane: "base-grid", interactive: false, minZoom: 5 });
+  map._atlasBaseLayers.graticule = graticule;
+  map._atlasBaseLayers.tileIndex = tileIndex;
+  attachAtlasHud(map);
+  setAtlasMode(map, "raster");
+
+  // 瓦片编号开关：勾上就画出 z/x/y 网格，直观说明底图是分块瓦片而不是一张大图
+  const indexToggle = L.DomUtil.create("label", "map-tile-toggle", map.getContainer());
+  indexToggle.innerHTML = '<input type="checkbox"><span>瓦片编号</span>';
+  L.DomEvent.disableClickPropagation(indexToggle);
+  indexToggle.querySelector("input").addEventListener("change", event => {
+    if (event.target.checked) tileIndex.addTo(map);
+    else map.removeLayer(tileIndex);
+  });
   if (typeof applyAtlasMapTheme === "function") applyAtlasMapTheme(map);
   return map;
 }

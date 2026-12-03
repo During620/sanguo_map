@@ -17,6 +17,8 @@ function applyAtlasMapTheme(map) {
   });
   const level=map._adminBoundaryLevel;
   if (level) layers.adminGroup.eachLayer(layer=>layer.setStyle?.({color:night?"#4d6b75":"#9ea98f",weight:level==="province"?.8:level==="city"?.6:.45,opacity:night?.5:.7,fillOpacity:0}));
+  // 主题会重置水系样式，这里把当前的栅格/矢量模式再套一次
+  if (typeof setAtlasMode === "function") setAtlasMode(map, map._atlasMode || "raster");
 }
 
 function setAtlasTheme(theme, persist=true) {

@@ -76,3 +76,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .place-row{padding:14px 16px}.table-summary,.table-pagination{padding-left:16px;padding-right:16px}
 }
 @media(prefers-reduced-motion:reduce){.track-head{animation:none}}
+
+/* —— 地图数据化：经纬网、瓦片编号、坐标读数、栅格/矢量切换 —— */
+.tile-index{border:1px solid rgba(132,110,76,.22);position:relative;box-sizing:border-box}
+.tile-index span{position:absolute;left:4px;top:3px;font:9px/1 ui-monospace,Consolas,monospace;color:rgba(112,90,58,.55);letter-spacing:.02em}
+.map-coord-readout{position:absolute;left:10px;bottom:10px;z-index:640;pointer-events:none;
+  padding:4px 10px;border:1px solid rgba(140,118,84,.28);border-radius:3px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  font:11px/1.5 ui-monospace,Consolas,monospace;color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map-mode-toggle{position:absolute;left:10px;bottom:40px;z-index:640;display:flex;
+  border:1px solid rgba(140,118,84,.28);border-radius:3px;overflow:hidden;
+  background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.map-mode-toggle button{border:0;background:none;cursor:pointer;padding:4px 10px;
+  font:11px/1.5 var(--serif);color:var(--ink-soft);letter-spacing:.04em}
+.map-mode-toggle button+button{border-left:1px solid rgba(140,118,84,.22)}
+.map-mode-toggle button.active{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink)}
+.map-tile-toggle{position:absolute;right:10px;bottom:10px;z-index:640;display:flex;align-items:center;gap:5px;
+  padding:3px 8px;border:1px solid rgba(140,118,84,.28);border-radius:3px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  font:11px/1.5 var(--serif);color:var(--ink-soft);cursor:pointer;letter-spacing:.04em}
+.map-tile-toggle input{margin:0;accent-color:var(--accent)}
+[data-theme=night] .tile-index{border-color:rgba(150,140,110,.16)}
+[data-theme=night] .tile-index span{color:rgba(190,180,150,.5)}
+[data-theme=night] .map-coord-readout,[data-theme=night] .map-mode-toggle,[data-theme=night] .map-tile-toggle{border-color:rgba(150,140,110,.22);color:#b9b09a}
+.terrain-tiles{filter:saturate(.96)}
+@media(max-width:780px){.map-coord-readout{font-size:10px;left:6px;bottom:6px}.map-mode-toggle{left:6px;bottom:34px}}
+[data-theme=night] .terrain-tiles{filter:brightness(.72) saturate(.8) contrast(.95)}
