@@ -322,41 +322,61 @@ function graticuleStep(zoom) {
   return step;
 }
 
-const GraticuleLayer = L.GridLayer.extend({
-  createTile(coords) {
-    const size = this.getTileSize();
-    const canvas = L.DomUtil.create("canvas");
-    canvas.width = size.x;
-    canvas.height = size.y;
-    const ctx = canvas.getContext("2d");
+// —— 经纬网：整张图一块画布，随地图平移缩放重绘；度注只标在地图边缘 ——
+const GraticuleOverlay = L.Layer.extend({
+  onAdd(map) {
+    this._map = map;
+    const canvas = this._canvas = L.DomUtil.create("canvas", "graticule-canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    map.getPane("base-grid").appendChild(canvas);
+    map.on("move zoom viewreset resize", this._draw, this);
+    this._draw();
+    return this;
+  },
+  onRemove(map) {
+    map.off("move zoom viewreset resize", this._draw, this);
+    L.DomUtil.remove(this._canvas);
+    this._canvas = null;
+    return this;
+  },
+  _draw() {
     const map = this._map;
-    const zoom = map ? map.getZoom() : coords.z;
-    const step = graticuleStep(zoom);
-    const originX = coords.x * size.x;
-    const originY = coords.y * size.y;
-    const nw = map.unproject([originX, originY], coords.z);
-    const se = map.unproject([originX + size.x, originY + size.y], coords.z);
-
-    ctx.strokeStyle = "rgba(136,116,84,.30)";
+    const canvas = this._canvas;
+    if (!map || !canvas) return;
+    const size = map.getSize();
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    if (canvas.width !== Math.round(size.x * ratio) || canvas.height !== Math.round(size.y * ratio)) {
+      canvas.width = Math.round(size.x * ratio);
+      canvas.height = Math.round(size.y * ratio);
+      canvas.style.width = size.x + "px";
+      canvas.style.height = size.y + "px";
+    }
+    L.DomUtil.setPosition(canvas, map.containerPointToLayerPoint([0, 0]));
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, size.x, size.y);
+    const step = graticuleStep(map.getZoom());
+    const bounds = map.getBounds();
     ctx.lineWidth = 1;
     ctx.font = "10px KaiTi, STKaiti, serif";
     ctx.fillStyle = "rgba(122,98,66,.62)";
-
-    for (let lon = Math.ceil(nw.lng / step) * step; lon >= nw.lng && lon <= se.lng; lon += step) {
-      const x = Math.round(map.project([0, lon], coords.z).x - originX) + .5;
-      const major = Math.abs(lon % (step * 3)) < 1e-6;
-      ctx.strokeStyle = major ? "rgba(120,96,64,.46)" : "rgba(136,116,84,.24)";
+    ctx.textBaseline = "top";
+    for (let lon = Math.ceil(bounds.getWest() / step) * step; lon <= bounds.getEast(); lon += step) {
+      const x = Math.round(map.latLngToContainerPoint([0, lon]).x) + .5;
+      const major = Math.abs(((lon % (step * 3)) + step * 3) % (step * 3)) < 1e-6;
+      ctx.strokeStyle = major ? "rgba(120,96,64,.42)" : "rgba(136,116,84,.22)";
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, size.y); ctx.stroke();
-      ctx.fillText(`${lon}°E`, x + 3, 12);
+      const label = Math.abs(lon) + "°" + (lon >= 0 ? "E" : "W");
+      ctx.fillText(label, x + 3, 3);
+      ctx.fillText(label, x + 3, size.y - 14);
     }
-    for (let lat = Math.ceil(se.lat / step) * step; lat >= se.lat && lat <= nw.lat; lat += step) {
-      const y = Math.round(map.project([lat, 0], coords.z).y - originY) + .5;
-      const major = Math.abs(lat % (step * 3)) < 1e-6;
-      ctx.strokeStyle = major ? "rgba(120,96,64,.46)" : "rgba(136,116,84,.24)";
+    for (let lat = Math.ceil(bounds.getSouth() / step) * step; lat <= bounds.getNorth(); lat += step) {
+      const y = Math.round(map.latLngToContainerPoint([lat, 0]).y) + .5;
+      const major = Math.abs(((lat % (step * 3)) + step * 3) % (step * 3)) < 1e-6;
+      ctx.strokeStyle = major ? "rgba(120,96,64,.42)" : "rgba(136,116,84,.22)";
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size.x, y); ctx.stroke();
-      ctx.fillText(`${lat}°N`, 4, y - 3);
+      ctx.fillText(lat + "°N", 4, y - 12);
     }
-    return canvas;
   }
 });
 
@@ -402,7 +422,13 @@ function attachAtlasHud(map) {
   const update = (latlng) => {
     if (!latlng) return;
     const zoom = map.getZoom();
-    const tile = map.project(latlng, Math.round(zoom)).divideBy(256).floor();
+    // 瓦片编号按标准 XYZ 公式算，不受地图像素原点影响
+    const tileZoom = Math.round(zoom);
+    const tileSpan = 2 ** tileZoom;
+    const tileX = Math.floor((latlng.lng + 180) / 360 * tileSpan);
+    const latRad = latlng.lat * Math.PI / 180;
+    const tileY = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * tileSpan);
+    const tile = { x: tileX, y: tileY };
     const scale = Math.round(scaleDenominator(latlng.lat, zoom));
     readout.textContent = `光标 ${Math.abs(latlng.lng).toFixed(2)}°${latlng.lng >= 0 ? "E" : "W"}　${Math.abs(latlng.lat).toFixed(2)}°${latlng.lat >= 0 ? "N" : "S"}　·　瓦片 ${Math.round(zoom)}/${tile.x}/${tile.y}　·　图幅 G-${Math.round(zoom)}-${tile.x}-${tile.y}　·　1:${scale.toLocaleString("zh-CN")}`;
   };
@@ -586,7 +612,7 @@ function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
   L.control.layers(null, overlayEntries, { collapsed: true }).addTo(map);
   L.control.scale({ imperial: false, maxWidth: 100 }).addTo(map);
   // 经纬网（瓦片化绘制，随缩放变密）
-  const graticule = new GraticuleLayer({ pane: "base-grid", interactive: false, updateWhenIdle: false, updateWhenZooming: true }).addTo(map);
+  const graticule = new GraticuleOverlay().addTo(map);
   // 瓦片编号图层：默认关闭，勾选后显示 z/x/y 边界，用来证明底图是瓦片拼的
   const tileIndex = new TileIndexLayer({ pane: "base-grid", interactive: false, minZoom: 5 });
   map._atlasBaseLayers.graticule = graticule;
