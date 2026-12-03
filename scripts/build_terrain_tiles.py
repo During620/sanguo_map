@@ -81,6 +81,11 @@ def style(a: np.ndarray) -> np.ndarray:
 
 def write_levels(rgb: np.ndarray) -> list[str]:
     base = Image.fromarray(rgb)
+    # 大图宽度不一定正好是整块瓦片（z5 是 9.5 块、z4 是 4.75 块），
+    # 边缘那块空白如果留黑就会在地图上显示成黑块，所以用边缘平均色补齐。
+    right_edge = rgb[:, -8:, :].reshape(-1, 3).mean(axis=0)
+    bottom_edge = rgb[-8:, :, :].reshape(-1, 3).mean(axis=0)
+    edge_color = tuple(int(v) for v in (right_edge + bottom_edge) / 2)
     files = []
     for z in range(Z, MIN_Z - 1, -1):
         step = 2 ** (Z - z)
@@ -91,17 +96,22 @@ def write_levels(rgb: np.ndarray) -> list[str]:
         y_start, y_end = Y0 // step, (Y1 + 1) // step
         folder = os.path.join(OUT, str(z))
         os.makedirs(folder, exist_ok=True)
+        padded = 0
         for ty in range(y_start, y_end):
             for tx in range(x_start, x_end):
                 left = (tx - x_start) * 256
                 top = (ty - y_start) * 256
-                tile = level.crop((left, top, left + 256, top + 256))
+                tile = Image.new("RGB", (256, 256), edge_color)
+                crop = level.crop((left, top, min(left + 256, level.width), min(top + 256, level.height)))
+                tile.paste(crop, (0, 0))
+                if crop.size != (256, 256):
+                    padded += 1
                 sub = os.path.join(folder, str(tx))
                 os.makedirs(sub, exist_ok=True)
                 path = os.path.join(sub, f"{ty}.webp")
                 tile.save(path, "WEBP", quality=QUALITY, method=4)
                 files.append(path)
-        print(f"z{z}: {x_end - x_start} x {y_end - y_start} = {(x_end - x_start) * (y_end - y_start)} 张")
+        print(f"z{z}: {x_end - x_start} x {y_end - y_start} = {(x_end - x_start) * (y_end - y_start)} 张（补齐 {padded} 张）")
     return files
 
 

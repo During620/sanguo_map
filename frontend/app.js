@@ -451,8 +451,7 @@ function attachAtlasHud(map) {
 }
 
 function mapWithGrid(elementId, center = [35, 105], zoom = 3.7) {
-  // 矢量图层用 SVG 渲染：canvas 在某些显卡/缩放下会出现整块未上色的黑斑
-  const map = L.map(elementId, { zoomControl: false, attributionControl: true, preferCanvas: false, minZoom: 3, maxZoom: 9, zoomSnap: .25, maxBounds: [[0, 40], [64, 165]], maxBoundsViscosity: .8 }).setView(center, zoom);
+  const map = L.map(elementId, { zoomControl: false, attributionControl: true, preferCanvas: true, minZoom: 3, maxZoom: 9, zoomSnap: .25, maxBounds: [[0, 40], [64, 165]], maxBoundsViscosity: .8 }).setView(center, zoom);
   L.control.zoom({ position: "bottomright", zoomInTitle: "放大地图", zoomOutTitle: "缩小地图" }).addTo(map);
   for (const [name, zIndex] of [["base-terrain", 140], ["base-land", 200], ["base-territory", 210], ["base-territory-edge", 212], ["base-zhou", 214], ["base-water", 220], ["base-grid", 230]]) {
     map.createPane(name);
