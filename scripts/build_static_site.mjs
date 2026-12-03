@@ -46,7 +46,32 @@ const keptPlaceMentions = readJsonl("data/extracted/place_mentions.jsonl")
   .filter(row => keptPlaceIds.has(row.place_id) && !excludedNames.has(row.historical_toponym));
 const keptGeocodes = readJsonl("data/extracted/geocoding_results.jsonl")
   .filter(row => !excludedNames.has(row.historical_toponym));
-console.log(`地名清洗 ${allPlaces.length} → ${keptPlaces.length}（删 ${excludedNames.size}）`);
+// 点位换成「年代对得上」的 CHGIS 历史点位（184–280 年），不用现代行政区几何中心
+const placePoints = readJson("data/extracted/place_points.json").points;
+const geoByName = new Map(keptGeocodes.map(row => [row.historical_toponym, row]));
+const mergedGeocodes = keptPlaces.map(place => {
+  const name = place.historical_toponym;
+  const base = geoByName.get(name) || { historical_toponym: name };
+  const point = placePoints[name];
+  if (!point) {
+    return base.longitude == null ? null : { ...base, point_basis: "现代行政区中心（精度较低）" };
+  }
+  return {
+    ...base,
+    historical_toponym: name,
+    longitude: point.lon,
+    latitude: point.lat,
+    match_status: "PERIOD_POINT",
+    geocode_status: "OK",
+    matched_gazetteer: point.gazetteer_id ? [point.gazetteer_id] : [],
+    matched_administrative_level: point.level,
+    matched_period: `${point.valid_from}–${point.valid_to}`,
+    maximum_error_distance_km: null,
+    point_basis: point.basis,
+    point_name: point.gazetteer_name
+  };
+}).filter(Boolean);
+console.log(`地名清洗 ${allPlaces.length} → ${keptPlaces.length}（删 ${excludedNames.size}）；有点位 ${mergedGeocodes.length}`);
 
 const chunks = {
   bodies: { chapters: bodies },
@@ -70,7 +95,7 @@ const chunks = {
     placeMentions: keptPlaceMentions
   },
   geocodes: {
-    geocodes: keptGeocodes
+    geocodes: mergedGeocodes
   },
   "basemap-admin": {
     adminProvince: readJson("frontend/data/basemap/china_admin_2024/province.geojson"),

@@ -1,0 +1,4206 @@
+{
+ "era": [
+  184,
+  280
+ ],
+ "source": "His-Geo / CHGIS 历史地名库（项目内缓存，仅取点位与年代字段）",
+ "count": 419,
+ "stats": {
+  "covers": 155,
+  "partial": 78,
+  "nearest": 186,
+  "none": 2
+ },
+ "points": {
+  "荆州": {
+   "lon": 112.19077,
+   "lat": 30.35044,
+   "level": "prefecture",
+   "valid_from": 621,
+   "valid_to": 741,
+   "gazetteer_id": "historic:hvd_34443",
+   "gazetteer_name": "荆州",
+   "basis": "无同时代候选，取最近年代（621–741）"
+  },
+  "徐州": {
+   "lon": 117.18768,
+   "lat": 34.26963,
+   "level": "prefecture",
+   "valid_from": 583,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_33437",
+   "gazetteer_name": "徐州",
+   "basis": "无同时代候选，取最近年代（583–606）"
+  },
+  "成都": {
+   "lon": 104.078,
+   "lat": 30.65038,
+   "level": "county",
+   "valid_from": -314,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_44394",
+   "gazetteer_name": "成都县",
+   "basis": "年代覆盖 184–280"
+  },
+  "洛阳": {
+   "lon": 112.59631,
+   "lat": 34.73157,
+   "level": "county",
+   "valid_from": 265,
+   "valid_to": 604,
+   "gazetteer_id": "historic:hvd_82829",
+   "gazetteer_name": "洛阳县",
+   "basis": "年代与三国部分重叠（265–604）"
+  },
+  "长安": {
+   "lon": 108.93719,
+   "lat": 34.31799,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_70623",
+   "gazetteer_name": "长安县",
+   "basis": "年代覆盖 184–280"
+  },
+  "襄阳": {
+   "lon": 112.1587,
+   "lat": 32.02652,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_45651",
+   "gazetteer_name": "襄阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "樊城": {
+   "lon": 112.15051,
+   "lat": 32.04517,
+   "level": "county",
+   "valid_from": 555,
+   "valid_to": 556,
+   "gazetteer_id": "historic:hvd_45658",
+   "gazetteer_name": "樊城县",
+   "basis": "无同时代候选，取最近年代（555–556）"
+  },
+  "江南": {
+   "lon": 111.45792,
+   "lat": 30.39239,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_43729",
+   "gazetteer_name": "江南县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "冀州": {
+   "lon": 115.56381,
+   "lat": 37.56598,
+   "level": "prefecture",
+   "valid_from": 621,
+   "valid_to": 622,
+   "gazetteer_id": "historic:hvd_88061",
+   "gazetteer_name": "冀州",
+   "basis": "无同时代候选，取最近年代（621–622）"
+  },
+  "许昌": {
+   "lon": 114.00971,
+   "lat": 33.99189,
+   "level": "county",
+   "valid_from": 221,
+   "valid_to": 533,
+   "gazetteer_id": "historic:hvd_83012",
+   "gazetteer_name": "许昌县",
+   "basis": "年代与三国部分重叠（221–533）"
+  },
+  "江夏": {
+   "lon": 114.87991,
+   "lat": 30.40272,
+   "level": "prefecture",
+   "valid_from": 224,
+   "valid_to": 279,
+   "gazetteer_id": "historic:hvd_34529",
+   "gazetteer_name": "江夏郡",
+   "basis": "年代与三国部分重叠（224–279）"
+  },
+  "南郡": {
+   "lon": 112.19077,
+   "lat": 30.35044,
+   "level": "prefecture",
+   "valid_from": 85,
+   "valid_to": 419,
+   "gazetteer_id": "historic:hvd_34521",
+   "gazetteer_name": "南郡",
+   "basis": "年代覆盖 184–280"
+  },
+  "豫州": {
+   "lon": 114.346,
+   "lat": 33.00754,
+   "level": "prefecture",
+   "valid_from": 621,
+   "valid_to": 741,
+   "gazetteer_id": "historic:hvd_110965",
+   "gazetteer_name": "豫州",
+   "basis": "无同时代候选，取最近年代（621–741）"
+  },
+  "新野": {
+   "lon": 112.35843,
+   "lat": 32.52487,
+   "level": "county",
+   "valid_from": -207,
+   "valid_to": 452,
+   "gazetteer_id": "historic:hvd_82749",
+   "gazetteer_name": "新野县",
+   "basis": "年代覆盖 184–280"
+  },
+  "河北": {
+   "lon": 110.63691,
+   "lat": 34.68539,
+   "level": "county",
+   "valid_from": -204,
+   "valid_to": 559,
+   "gazetteer_id": "historic:hvd_95285",
+   "gazetteer_name": "河北县",
+   "basis": "年代覆盖 184–280"
+  },
+  "益州": {
+   "lon": 102.74321,
+   "lat": 24.70312,
+   "level": "prefecture",
+   "valid_from": 23,
+   "valid_to": 224,
+   "gazetteer_id": "historic:hvd_80724",
+   "gazetteer_name": "益州郡",
+   "basis": "年代与三国部分重叠（23–224）"
+  },
+  "兖州": {
+   "lon": 116.8237,
+   "lat": 35.5567,
+   "level": "prefecture",
+   "valid_from": 622,
+   "valid_to": 741,
+   "gazetteer_id": "historic:hvd_111025",
+   "gazetteer_name": "兖州",
+   "basis": "无同时代候选，取最近年代（622–741）"
+  },
+  "南安": {
+   "lon": 114.74516,
+   "lat": 25.65857,
+   "level": "county",
+   "valid_from": 191,
+   "valid_to": 279,
+   "gazetteer_id": "historic:hvd_40871",
+   "gazetteer_name": "南安县",
+   "basis": "年代与三国部分重叠（191–279）"
+  },
+  "汝南": {
+   "lon": 114.13541,
+   "lat": 30.34289,
+   "level": "county",
+   "valid_from": 378,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_46007",
+   "gazetteer_name": "汝南县",
+   "basis": "无同时代候选，取最近年代（378–588）"
+  },
+  "寿春": {
+   "lon": 116.77711,
+   "lat": 32.57575,
+   "level": "county",
+   "valid_from": -223,
+   "valid_to": 372,
+   "gazetteer_id": "historic:hvd_43153",
+   "gazetteer_name": "寿春县",
+   "basis": "年代覆盖 184–280"
+  },
+  "陇西": {
+   "lon": 104.6356,
+   "lat": 35.00714,
+   "level": "county",
+   "valid_from": 590,
+   "valid_to": 762,
+   "gazetteer_id": "historic:hvd_70003",
+   "gazetteer_name": "陇西县",
+   "basis": "无同时代候选，取最近年代（590–762）"
+  },
+  "阳平": {
+   "lon": 115.66508,
+   "lat": 36.23671,
+   "level": "county",
+   "valid_from": -196,
+   "valid_to": 312,
+   "gazetteer_id": "historic:hvd_45339",
+   "gazetteer_name": "阳平县",
+   "basis": "年代覆盖 184–280"
+  },
+  "陈仓": {
+   "lon": 107.2786,
+   "lat": 34.36926,
+   "level": "county",
+   "valid_from": 0,
+   "valid_to": 315,
+   "gazetteer_id": "historic:hvd_70920",
+   "gazetteer_name": "陈仓县",
+   "basis": "年代覆盖 184–280"
+  },
+  "南阳": {
+   "lon": 112.53547,
+   "lat": 33.00168,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_82611",
+   "gazetteer_name": "南阳县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "淮南": {
+   "lon": 118.45684,
+   "lat": 31.42652,
+   "level": "prefecture",
+   "valid_from": 326,
+   "valid_to": 461,
+   "gazetteer_id": "historic:hvd_33534",
+   "gazetteer_name": "淮南郡",
+   "basis": "无同时代候选，取最近年代（326–461）"
+  },
+  "陈留": {
+   "lon": 114.52453,
+   "lat": 34.67319,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 265,
+   "gazetteer_id": "historic:hvd_44324",
+   "gazetteer_name": "陈留县",
+   "basis": "年代与三国部分重叠（-221–265）"
+  },
+  "剑阁": {
+   "lon": 105.49878,
+   "lat": 32.28527,
+   "level": "county",
+   "valid_from": 347,
+   "valid_to": 389,
+   "gazetteer_id": "historic:hvd_71088",
+   "gazetteer_name": "剑阁县",
+   "basis": "无同时代候选，取最近年代（347–389）"
+  },
+  "下邳": {
+   "lon": 117.88689,
+   "lat": 34.11826,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 532,
+   "gazetteer_id": "historic:hvd_42821",
+   "gazetteer_name": "下邳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "青州": {
+   "lon": 118.47236,
+   "lat": 36.68287,
+   "level": "prefecture",
+   "valid_from": 621,
+   "valid_to": 741,
+   "gazetteer_id": "historic:hvd_111024",
+   "gazetteer_name": "青州",
+   "basis": "无同时代候选，取最近年代（621–741）"
+  },
+  "平原": {
+   "lon": 116.43682,
+   "lat": 37.01959,
+   "level": "county",
+   "valid_from": -220,
+   "valid_to": 442,
+   "gazetteer_id": "historic:hvd_45100",
+   "gazetteer_name": "平原县",
+   "basis": "年代覆盖 184–280"
+  },
+  "天水": {
+   "lon": 116.73697,
+   "lat": 29.82017,
+   "level": "county",
+   "valid_from": 536,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_41239",
+   "gazetteer_name": "天水县",
+   "basis": "无同时代候选，取最近年代（536–588）"
+  },
+  "长沙": {
+   "lon": 112.97813,
+   "lat": 28.1982,
+   "level": "prefecture",
+   "valid_from": 37,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_32819",
+   "gazetteer_name": "长沙郡",
+   "basis": "年代覆盖 184–280"
+  },
+  "辽东": {
+   "lon": 123.41988,
+   "lat": 41.78825,
+   "level": "province",
+   "valid_from": 1662,
+   "valid_to": 1664,
+   "gazetteer_id": "historic:hvd_79325",
+   "gazetteer_name": "辽东",
+   "basis": "无同时代候选，取最近年代（1662–1664）"
+  },
+  "山东": {
+   "lon": 118.47236,
+   "lat": 36.68287,
+   "level": "province",
+   "valid_from": 1368,
+   "valid_to": 1376,
+   "gazetteer_id": "historic:hvd_112038",
+   "gazetteer_name": "山东行省",
+   "basis": "无同时代候选，取最近年代（1368–1376）"
+  },
+  "邺郡": {
+   "lon": 114.3455,
+   "lat": 36.09834,
+   "level": "prefecture",
+   "valid_from": 742,
+   "valid_to": 757,
+   "gazetteer_id": "historic:hvd_116067",
+   "gazetteer_name": "邺郡",
+   "basis": "无同时代候选，取最近年代（742–757）"
+  },
+  "江陵": {
+   "lon": 112.19077,
+   "lat": 30.35044,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_43676",
+   "gazetteer_name": "江陵县",
+   "basis": "年代覆盖 184–280"
+  },
+  "南郑": {
+   "lon": 107.04581,
+   "lat": 33.07615,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 553,
+   "gazetteer_id": "historic:hvd_70983",
+   "gazetteer_name": "南郑县",
+   "basis": "年代覆盖 184–280"
+  },
+  "濮阳": {
+   "lon": 115.07806,
+   "lat": 35.65017,
+   "level": "county",
+   "valid_from": 939,
+   "valid_to": 1076,
+   "gazetteer_id": "historic:hvd_87835",
+   "gazetteer_name": "濮阳县",
+   "basis": "无同时代候选，取最近年代（939–1076）"
+  },
+  "安定": {
+   "lon": 119.43719,
+   "lat": 32.39127,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_42686",
+   "gazetteer_name": "安定县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "阴平": {
+   "lon": 109.60844,
+   "lat": 23.09909,
+   "level": "county",
+   "valid_from": 264,
+   "valid_to": 279,
+   "gazetteer_id": "historic:hvd_44229",
+   "gazetteer_name": "阴平县",
+   "basis": "年代与三国部分重叠（264–279）"
+  },
+  "黎阳": {
+   "lon": 114.59687,
+   "lat": 35.68427,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 421,
+   "gazetteer_id": "historic:hvd_82316",
+   "gazetteer_name": "黎阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "长江": {
+   "lon": 105.70863,
+   "lat": 30.77637,
+   "level": "county",
+   "valid_from": 555,
+   "valid_to": 673,
+   "gazetteer_id": "historic:hvd_96314",
+   "gazetteer_name": "长江县",
+   "basis": "无同时代候选，取最近年代（555–673）"
+  },
+  "葭萌": {
+   "lon": 105.96745,
+   "lat": 32.32973,
+   "level": "county",
+   "valid_from": -316,
+   "valid_to": 218,
+   "gazetteer_id": "historic:hvd_71084",
+   "gazetteer_name": "葭萌县",
+   "basis": "年代与三国部分重叠（-316–218）"
+  },
+  "上庸": {
+   "lon": 110.10535,
+   "lat": 32.07405,
+   "level": "county",
+   "valid_from": -611,
+   "valid_to": 553,
+   "gazetteer_id": "historic:hvd_45934",
+   "gazetteer_name": "上庸县",
+   "basis": "年代覆盖 184–280"
+  },
+  "柴桑": {
+   "lon": 115.94367,
+   "lat": 29.64157,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_41145",
+   "gazetteer_name": "柴桑县",
+   "basis": "年代覆盖 184–280"
+  },
+  "白马": {
+   "lon": 114.70915,
+   "lat": 35.5351,
+   "level": "county",
+   "valid_from": -242,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_82320",
+   "gazetteer_name": "白马县",
+   "basis": "年代覆盖 184–280"
+  },
+  "当阳": {
+   "lon": 112.18753,
+   "lat": 30.95098,
+   "level": "county",
+   "valid_from": -278,
+   "valid_to": 419,
+   "gazetteer_id": "historic:hvd_45776",
+   "gazetteer_name": "当阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "绵竹": {
+   "lon": 104.41765,
+   "lat": 31.24173,
+   "level": "county",
+   "valid_from": -201,
+   "valid_to": 552,
+   "gazetteer_id": "historic:hvd_96137",
+   "gazetteer_name": "绵竹县",
+   "basis": "年代覆盖 184–280"
+  },
+  "北海": {
+   "lon": 119.1065,
+   "lat": 36.70271,
+   "level": "county",
+   "valid_from": 607,
+   "valid_to": 1368,
+   "gazetteer_id": "historic:hvd_85470",
+   "gazetteer_name": "北海县",
+   "basis": "无同时代候选，取最近年代（607–1368）"
+  },
+  "常山": {
+   "lon": 114.41512,
+   "lat": 37.81673,
+   "level": "prefecture",
+   "valid_from": 206,
+   "valid_to": 219,
+   "gazetteer_id": "historic:hvd_87087",
+   "gazetteer_name": "常山郡",
+   "basis": "年代与三国部分重叠（206–219）"
+  },
+  "公安": {
+   "lon": 112.22649,
+   "lat": 30.05753,
+   "level": "county",
+   "valid_from": 557,
+   "valid_to": 1627,
+   "gazetteer_id": "historic:hvd_43687",
+   "gazetteer_name": "公安县",
+   "basis": "无同时代候选，取最近年代（557–1627）"
+  },
+  "新城": {
+   "lon": 110.72715,
+   "lat": 32.05897,
+   "level": "prefecture",
+   "valid_from": 220,
+   "valid_to": 489,
+   "gazetteer_id": "historic:hvd_34546",
+   "gazetteer_name": "新城郡",
+   "basis": "年代与三国部分重叠（220–489）"
+  },
+  "桃园": {
+   "lon": 118.65459,
+   "lat": 33.68589,
+   "level": "county",
+   "valid_from": 1277,
+   "valid_to": 1367,
+   "gazetteer_id": "historic:hvd_42926",
+   "gazetteer_name": "桃园县",
+   "basis": "无同时代候选，取最近年代（1277–1367）"
+  },
+  "琅琊": {
+   "lon": 119.57062,
+   "lat": 31.74698,
+   "level": "county",
+   "valid_from": 618,
+   "valid_to": 624,
+   "gazetteer_id": "historic:hvd_40596",
+   "gazetteer_name": "琅琊县",
+   "basis": "无同时代候选，取最近年代（618–624）"
+  },
+  "土山": {
+   "lon": 113.44044,
+   "lat": 31.87226,
+   "level": "county",
+   "valid_from": 607,
+   "valid_to": 618,
+   "gazetteer_id": "historic:hvd_43651",
+   "gazetteer_name": "土山县",
+   "basis": "无同时代候选，取最近年代（607–618）"
+  },
+  "武昌": {
+   "lon": 114.87991,
+   "lat": 30.40272,
+   "level": "county",
+   "valid_from": 221,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_43425",
+   "gazetteer_name": "武昌县",
+   "basis": "年代与三国部分重叠（221–1911）"
+  },
+  "白帝": {
+   "lon": 109.56633,
+   "lat": 31.04914,
+   "level": "county",
+   "valid_from": 25,
+   "valid_to": 36,
+   "gazetteer_id": "historic:hvd_44481",
+   "gazetteer_name": "白帝县",
+   "basis": "无同时代候选，取最近年代（25–36）"
+  },
+  "颍川": {
+   "lon": 113.46706,
+   "lat": 34.16249,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_82454",
+   "gazetteer_name": "颍川县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "江北": {
+   "lon": 106.556,
+   "lat": 29.57969,
+   "level": "county",
+   "valid_from": 1754,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_44738",
+   "gazetteer_name": "江北厅",
+   "basis": "无同时代候选，取最近年代（1754–1911）"
+  },
+  "潼关": {
+   "lon": 110.27365,
+   "lat": 34.59881,
+   "level": "county",
+   "valid_from": 1726,
+   "valid_to": 1746,
+   "gazetteer_id": "historic:hvd_70350",
+   "gazetteer_name": "潼关县",
+   "basis": "无同时代候选，取最近年代（1726–1746）"
+  },
+  "会稽": {
+   "lon": 96.02817,
+   "lat": 40.51524,
+   "level": "county",
+   "valid_from": 295,
+   "valid_to": 561,
+   "gazetteer_id": "historic:hvd_70457",
+   "gazetteer_name": "会稽县",
+   "basis": "无同时代候选，取最近年代（295–561）"
+  },
+  "零陵": {
+   "lon": 110.90368,
+   "lat": 25.85898,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 589,
+   "gazetteer_id": "historic:hvd_43769",
+   "gazetteer_name": "零陵县",
+   "basis": "年代覆盖 184–280"
+  },
+  "扬州": {
+   "lon": 118.76899,
+   "lat": 32.05256,
+   "level": "province",
+   "valid_from": 212,
+   "valid_to": 458,
+   "gazetteer_id": "historic:hvd_30056",
+   "gazetteer_name": "扬州",
+   "basis": "年代与三国部分重叠（212–458）"
+  },
+  "阆中": {
+   "lon": 105.96703,
+   "lat": 31.58316,
+   "level": "county",
+   "valid_from": -314,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_44558",
+   "gazetteer_name": "阆中县",
+   "basis": "年代覆盖 184–280"
+  },
+  "洮阳": {
+   "lon": 111.16994,
+   "lat": 26.22866,
+   "level": "county",
+   "valid_from": -111,
+   "valid_to": 589,
+   "gazetteer_id": "historic:hvd_43770",
+   "gazetteer_name": "洮阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "广陵": {
+   "lon": 118.93359,
+   "lat": 33.53131,
+   "level": "prefecture",
+   "valid_from": 225,
+   "valid_to": 396,
+   "gazetteer_id": "historic:hvd_33418",
+   "gazetteer_name": "广陵郡",
+   "basis": "年代与三国部分重叠（225–396）"
+  },
+  "河内": {
+   "lon": 113.32951,
+   "lat": 35.09044,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_82505",
+   "gazetteer_name": "河内县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "桂阳": {
+   "lon": 112.37812,
+   "lat": 24.7797,
+   "level": "county",
+   "valid_from": -111,
+   "valid_to": 1281,
+   "gazetteer_id": "historic:hvd_42604",
+   "gazetteer_name": "桂阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "巴西": {
+   "lon": 104.7676,
+   "lat": 31.46428,
+   "level": "county",
+   "valid_from": 553,
+   "valid_to": 964,
+   "gazetteer_id": "historic:hvd_96116",
+   "gazetteer_name": "巴西县",
+   "basis": "无同时代候选，取最近年代（553–964）"
+  },
+  "东川": {
+   "lon": 103.2542,
+   "lat": 26.36498,
+   "level": "prefecture",
+   "valid_from": 860,
+   "valid_to": 1253,
+   "gazetteer_id": "historic:hvd_80091",
+   "gazetteer_name": "东川郡",
+   "basis": "无同时代候选，取最近年代（860–1253）"
+  },
+  "柳城": {
+   "lon": 109.24989,
+   "lat": 24.53864,
+   "level": "county",
+   "valid_from": 1006,
+   "valid_to": 1264,
+   "gazetteer_id": "historic:hvd_43803",
+   "gazetteer_name": "柳城县",
+   "basis": "无同时代候选，取最近年代（1006–1264）"
+  },
+  "襄平": {
+   "lon": 115.06597,
+   "lat": 34.4305,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_82155",
+   "gazetteer_name": "襄平县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "渭南": {
+   "lon": 109.50158,
+   "lat": 34.53249,
+   "level": "county",
+   "valid_from": 360,
+   "valid_to": 526,
+   "gazetteer_id": "historic:hvd_70792",
+   "gazetteer_name": "渭南县",
+   "basis": "无同时代候选，取最近年代（360–526）"
+  },
+  "涪城": {
+   "lon": 104.7676,
+   "lat": 31.46428,
+   "level": "county",
+   "valid_from": 282,
+   "valid_to": 310,
+   "gazetteer_id": "historic:hvd_96114",
+   "gazetteer_name": "涪城县",
+   "basis": "无同时代候选，取最近年代（282–310）"
+  },
+  "皖城": {
+   "lon": 116.5436,
+   "lat": 30.77526,
+   "level": "county",
+   "valid_from": 622,
+   "valid_to": 623,
+   "gazetteer_id": "historic:hvd_43016",
+   "gazetteer_name": "皖城县",
+   "basis": "无同时代候选，取最近年代（622–623）"
+  },
+  "永安": {
+   "lon": 116.82543,
+   "lat": 38.58072,
+   "level": "county",
+   "valid_from": 0,
+   "valid_to": 981,
+   "gazetteer_id": "historic:hvd_88226",
+   "gazetteer_name": "永安县",
+   "basis": "年代覆盖 184–280"
+  },
+  "博望": {
+   "lon": 112.71764,
+   "lat": 33.1689,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 452,
+   "gazetteer_id": "historic:hvd_82632",
+   "gazetteer_name": "博望县",
+   "basis": "年代覆盖 184–280"
+  },
+  "卤城": {
+   "lon": 113.77709,
+   "lat": 39.29486,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 214,
+   "gazetteer_id": "historic:hvd_95106",
+   "gazetteer_name": "卤城县",
+   "basis": "年代与三国部分重叠（23–214）"
+  },
+  "山阳": {
+   "lon": 113.30096,
+   "lat": 35.24854,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 532,
+   "gazetteer_id": "historic:hvd_82502",
+   "gazetteer_name": "山阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "凉州": {
+   "lon": 102.6347,
+   "lat": 37.92692,
+   "level": "prefecture",
+   "valid_from": 1724,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_115538",
+   "gazetteer_name": "凉州府",
+   "basis": "无同时代候选，取最近年代（1724–1911）"
+  },
+  "并州": {
+   "lon": 112.56483,
+   "lat": 37.87375,
+   "level": "prefecture",
+   "valid_from": 220,
+   "valid_to": 304,
+   "gazetteer_id": "historic:hvd_113256",
+   "gazetteer_name": "并州",
+   "basis": "年代与三国部分重叠（220–304）"
+  },
+  "安众": {
+   "lon": 112.28225,
+   "lat": 32.79029,
+   "level": "county",
+   "valid_from": 6,
+   "valid_to": 25,
+   "gazetteer_id": "historic:hvd_82686",
+   "gazetteer_name": "安众县",
+   "basis": "无同时代候选，取最近年代（6–25）"
+  },
+  "弘农": {
+   "lon": 110.92898,
+   "lat": 34.65502,
+   "level": "county",
+   "valid_from": -114,
+   "valid_to": 486,
+   "gazetteer_id": "historic:hvd_83053",
+   "gazetteer_name": "弘农县",
+   "basis": "年代覆盖 184–280"
+  },
+  "巴丘": {
+   "lon": 115.14728,
+   "lat": 27.55369,
+   "level": "county",
+   "valid_from": 200,
+   "valid_to": 590,
+   "gazetteer_id": "historic:hvd_40957",
+   "gazetteer_name": "巴丘县",
+   "basis": "年代与三国部分重叠（200–590）"
+  },
+  "华容": {
+   "lon": 112.77368,
+   "lat": 30.22024,
+   "level": "county",
+   "valid_from": 193,
+   "valid_to": 556,
+   "gazetteer_id": "historic:hvd_43711",
+   "gazetteer_name": "华容县",
+   "basis": "年代与三国部分重叠（193–556）"
+  },
+  "狄道": {
+   "lon": 103.85794,
+   "lat": 35.37915,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 343,
+   "gazetteer_id": "historic:hvd_70110",
+   "gazetteer_name": "狄道县",
+   "basis": "年代覆盖 184–280"
+  },
+  "西城": {
+   "lon": 109.01698,
+   "lat": 32.70456,
+   "level": "county",
+   "valid_from": -312,
+   "valid_to": 568,
+   "gazetteer_id": "historic:hvd_71144",
+   "gazetteer_name": "西城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "金城": {
+   "lon": 103.84714,
+   "lat": 36.04703,
+   "level": "county",
+   "valid_from": -81,
+   "valid_to": 439,
+   "gazetteer_id": "historic:hvd_70098",
+   "gazetteer_name": "金城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "渭滨": {
+   "lon": 107.79633,
+   "lat": 34.47827,
+   "level": "county",
+   "valid_from": 598,
+   "valid_to": 605,
+   "gazetteer_id": "historic:hvd_70937",
+   "gazetteer_name": "渭滨县",
+   "basis": "无同时代候选，取最近年代（598–605）"
+  },
+  "中山": {
+   "lon": 114.97504,
+   "lat": 38.52006,
+   "level": "prefecture",
+   "valid_from": 174,
+   "valid_to": 231,
+   "gazetteer_id": "historic:hvd_87534",
+   "gazetteer_name": "中山郡",
+   "basis": "年代与三国部分重叠（174–231）"
+  },
+  "河东": {
+   "lon": 111.16012,
+   "lat": 35.18027,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_95290",
+   "gazetteer_name": "河东县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "荥阳": {
+   "lon": 113.53442,
+   "lat": 34.87436,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 492,
+   "gazetteer_id": "historic:hvd_44385",
+   "gazetteer_name": "荥阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "曲阿": {
+   "lon": 119.56985,
+   "lat": 31.9958,
+   "level": "county",
+   "valid_from": 28,
+   "valid_to": 233,
+   "gazetteer_id": "historic:hvd_40573",
+   "gazetteer_name": "曲阿县",
+   "basis": "年代与三国部分重叠（28–233）"
+  },
+  "秣陵": {
+   "lon": 118.82727,
+   "lat": 31.84265,
+   "level": "county",
+   "valid_from": 30,
+   "valid_to": 211,
+   "gazetteer_id": "historic:hvd_40520",
+   "gazetteer_name": "秣陵县",
+   "basis": "年代与三国部分重叠（30–211）"
+  },
+  "望江": {
+   "lon": 116.67433,
+   "lat": 30.12354,
+   "level": "county",
+   "valid_from": 598,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_43020",
+   "gazetteer_name": "望江县",
+   "basis": "无同时代候选，取最近年代（598–1911）"
+  },
+  "河西": {
+   "lon": 110.14478,
+   "lat": 35.217,
+   "level": "county",
+   "valid_from": 620,
+   "valid_to": 759,
+   "gazetteer_id": "historic:hvd_70354",
+   "gazetteer_name": "河西县",
+   "basis": "无同时代候选，取最近年代（620–759）"
+  },
+  "武城": {
+   "lon": 110.58173,
+   "lat": 23.51466,
+   "level": "county",
+   "valid_from": 280,
+   "valid_to": 424,
+   "gazetteer_id": "historic:hvd_44220",
+   "gazetteer_name": "武城县",
+   "basis": "年代与三国部分重叠（280–424）"
+  },
+  "临淄": {
+   "lon": 118.37041,
+   "lat": 36.86401,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_85234",
+   "gazetteer_name": "临淄县",
+   "basis": "年代覆盖 184–280"
+  },
+  "天水郡": {
+   "lon": 100.3129,
+   "lat": 25.58517,
+   "level": "prefecture",
+   "valid_from": 1094,
+   "valid_to": 1256,
+   "gazetteer_id": "historic:hvd_80563",
+   "gazetteer_name": "天水郡",
+   "basis": "无同时代候选，取最近年代（1094–1256）"
+  },
+  "武都": {
+   "lon": 104.92928,
+   "lat": 33.39484,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 617,
+   "gazetteer_id": "historic:hvd_110180",
+   "gazetteer_name": "武都郡",
+   "basis": "无同时代候选，取最近年代（607–617）"
+  },
+  "项城": {
+   "lon": 115.06371,
+   "lat": 33.39749,
+   "level": "county",
+   "valid_from": 581,
+   "valid_to": 1264,
+   "gazetteer_id": "historic:hvd_82049",
+   "gazetteer_name": "项城县",
+   "basis": "无同时代候选，取最近年代（581–1264）"
+  },
+  "江油": {
+   "lon": 104.82484,
+   "lat": 32.19813,
+   "level": "county",
+   "valid_from": 553,
+   "valid_to": 1257,
+   "gazetteer_id": "historic:hvd_96001",
+   "gazetteer_name": "江油县",
+   "basis": "无同时代候选，取最近年代（553–1257）"
+  },
+  "涿郡": {
+   "lon": 115.96815,
+   "lat": 39.48722,
+   "level": "prefecture",
+   "valid_from": 23,
+   "valid_to": 223,
+   "gazetteer_id": "historic:hvd_87304",
+   "gazetteer_name": "涿郡",
+   "basis": "年代与三国部分重叠（23–223）"
+  },
+  "沛国": {
+   "lon": 116.79036,
+   "lat": 33.99372,
+   "level": "province",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_112564",
+   "gazetteer_name": "沛国",
+   "basis": "年代覆盖 184–280"
+  },
+  "汜水": {
+   "lon": 113.19087,
+   "lat": 34.85168,
+   "level": "county",
+   "valid_from": 598,
+   "valid_to": 687,
+   "gazetteer_id": "historic:hvd_82442",
+   "gazetteer_name": "汜水县",
+   "basis": "无同时代候选，取最近年代（598–687）"
+  },
+  "庐江": {
+   "lon": 117.28835,
+   "lat": 31.25336,
+   "level": "county",
+   "valid_from": 519,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_43382",
+   "gazetteer_name": "庐江县",
+   "basis": "无同时代候选，取最近年代（519–1911）"
+  },
+  "丹阳": {
+   "lon": 118.71336,
+   "lat": 31.65601,
+   "level": "county",
+   "valid_from": -222,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_41377",
+   "gazetteer_name": "丹阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "西平": {
+   "lon": 113.95687,
+   "lat": 33.38411,
+   "level": "county",
+   "valid_from": -206,
+   "valid_to": 627,
+   "gazetteer_id": "historic:hvd_83167",
+   "gazetteer_name": "西平县",
+   "basis": "年代覆盖 184–280"
+  },
+  "鄱阳": {
+   "lon": 116.86075,
+   "lat": 29.08779,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 244,
+   "gazetteer_id": "historic:hvd_41165",
+   "gazetteer_name": "鄱阳县",
+   "basis": "年代与三国部分重叠（23–244）"
+  },
+  "乌程": {
+   "lon": 120.10919,
+   "lat": 30.797,
+   "level": "county",
+   "valid_from": -222,
+   "valid_to": 404,
+   "gazetteer_id": "historic:hvd_40126",
+   "gazetteer_name": "乌程县",
+   "basis": "年代覆盖 184–280"
+  },
+  "永昌": {
+   "lon": 111.77067,
+   "lat": 26.85284,
+   "level": "county",
+   "valid_from": 222,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_42000",
+   "gazetteer_name": "永昌县",
+   "basis": "年代与三国部分重叠（222–588）"
+  },
+  "巴郡": {
+   "lon": 109.56633,
+   "lat": 31.04914,
+   "level": "prefecture",
+   "valid_from": 201,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_115026",
+   "gazetteer_name": "巴郡",
+   "basis": "年代与三国部分重叠（201–582）"
+  },
+  "汉宁": {
+   "lon": 113.4103,
+   "lat": 25.95462,
+   "level": "county",
+   "valid_from": 136,
+   "valid_to": 221,
+   "gazetteer_id": "historic:hvd_41691",
+   "gazetteer_name": "汉宁县",
+   "basis": "年代与三国部分重叠（136–221）"
+  },
+  "冀城": {
+   "lon": 105.38878,
+   "lat": 34.73837,
+   "level": "county",
+   "valid_from": 557,
+   "valid_to": 557,
+   "gazetteer_id": "historic:hvd_70042",
+   "gazetteer_name": "冀城县",
+   "basis": "无同时代候选，取最近年代（557–557）"
+  },
+  "阳安": {
+   "lon": 114.04666,
+   "lat": 32.88197,
+   "level": "county",
+   "valid_from": -206,
+   "valid_to": 534,
+   "gazetteer_id": "historic:hvd_83166",
+   "gazetteer_name": "阳安县",
+   "basis": "年代覆盖 184–280"
+  },
+  "河南": {
+   "lon": 112.41653,
+   "lat": 34.67085,
+   "level": "county",
+   "valid_from": -249,
+   "valid_to": 534,
+   "gazetteer_id": "historic:hvd_82830",
+   "gazetteer_name": "河南县",
+   "basis": "年代覆盖 184–280"
+  },
+  "渤海": {
+   "lon": 118.1031,
+   "lat": 37.47689,
+   "level": "county",
+   "valid_from": 688,
+   "valid_to": 745,
+   "gazetteer_id": "historic:hvd_85543",
+   "gazetteer_name": "渤海县",
+   "basis": "无同时代候选，取最近年代（688–745）"
+  },
+  "洛水": {
+   "lon": 111.60287,
+   "lat": 34.38139,
+   "level": "county",
+   "valid_from": 598,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_82945",
+   "gazetteer_name": "洛水县",
+   "basis": "无同时代候选，取最近年代（598–606）"
+  },
+  "济北": {
+   "lon": 116.55269,
+   "lat": 36.50472,
+   "level": "county",
+   "valid_from": 605,
+   "valid_to": 617,
+   "gazetteer_id": "historic:hvd_45163",
+   "gazetteer_name": "济北县",
+   "basis": "无同时代候选，取最近年代（605–617）"
+  },
+  "鄄城": {
+   "lon": 115.50356,
+   "lat": 35.67287,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 434,
+   "gazetteer_id": "historic:hvd_85065",
+   "gazetteer_name": "鄄城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "九江": {
+   "lon": 115.95587,
+   "lat": 29.66697,
+   "level": "county",
+   "valid_from": 317,
+   "valid_to": 317,
+   "gazetteer_id": "historic:hvd_41240",
+   "gazetteer_name": "九江县",
+   "basis": "无同时代候选，取最近年代（317–317）"
+  },
+  "东莱": {
+   "lon": 119.938,
+   "lat": 37.17543,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 620,
+   "gazetteer_id": "historic:hvd_110370",
+   "gazetteer_name": "东莱郡",
+   "basis": "无同时代候选，取最近年代（607–620）"
+  },
+  "定陶": {
+   "lon": 115.55242,
+   "lat": 35.08947,
+   "level": "county",
+   "valid_from": -242,
+   "valid_to": 626,
+   "gazetteer_id": "historic:hvd_85058",
+   "gazetteer_name": "定陶县",
+   "basis": "年代覆盖 184–280"
+  },
+  "漳河": {
+   "lon": 116.85155,
+   "lat": 38.30828,
+   "level": "prefecture",
+   "valid_from": 581,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_88256",
+   "gazetteer_name": "漳河郡",
+   "basis": "无同时代候选，取最近年代（581–582）"
+  },
+  "易州": {
+   "lon": 115.49348,
+   "lat": 39.34904,
+   "level": "prefecture",
+   "valid_from": 581,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_88278",
+   "gazetteer_name": "易州",
+   "basis": "无同时代候选，取最近年代（581–606）"
+  },
+  "万安": {
+   "lon": 104.5125,
+   "lat": 31.30399,
+   "level": "county",
+   "valid_from": 280,
+   "valid_to": 551,
+   "gazetteer_id": "historic:hvd_96121",
+   "gazetteer_name": "万安县",
+   "basis": "年代与三国部分重叠（280–551）"
+  },
+  "武陵": {
+   "lon": 111.6913,
+   "lat": 29.03481,
+   "level": "prefecture",
+   "valid_from": 47,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_32875",
+   "gazetteer_name": "武陵郡",
+   "basis": "年代覆盖 184–280"
+  },
+  "耒阳县": {
+   "lon": 112.84689,
+   "lat": 26.41507,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 501,
+   "gazetteer_id": "historic:hvd_41850",
+   "gazetteer_name": "耒阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "木门": {
+   "lon": 106.52512,
+   "lat": 32.12645,
+   "level": "prefecture",
+   "valid_from": 525,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_115620",
+   "gazetteer_name": "木门郡",
+   "basis": "无同时代候选，取最近年代（525–582）"
+  },
+  "长城": {
+   "lon": 119.97424,
+   "lat": 30.95252,
+   "level": "county",
+   "valid_from": 282,
+   "valid_to": 334,
+   "gazetteer_id": "historic:hvd_40136",
+   "gazetteer_name": "长城县",
+   "basis": "无同时代候选，取最近年代（282–334）"
+  },
+  "阳城": {
+   "lon": 113.14677,
+   "lat": 34.40044,
+   "level": "county",
+   "valid_from": -256,
+   "valid_to": 410,
+   "gazetteer_id": "historic:hvd_82893",
+   "gazetteer_name": "阳城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "清平": {
+   "lon": 115.87389,
+   "lat": 36.79152,
+   "level": "county",
+   "valid_from": 596,
+   "valid_to": 615,
+   "gazetteer_id": "historic:hvd_85208",
+   "gazetteer_name": "清平县",
+   "basis": "无同时代候选，取最近年代（596–615）"
+  },
+  "高平": {
+   "lon": 116.71867,
+   "lat": 35.15031,
+   "level": "county",
+   "valid_from": 84,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_45198",
+   "gazetteer_name": "高平县",
+   "basis": "年代覆盖 184–280"
+  },
+  "东海": {
+   "lon": 118.30271,
+   "lat": 34.64131,
+   "level": "prefecture",
+   "valid_from": 58,
+   "valid_to": 211,
+   "gazetteer_id": "historic:hvd_33401",
+   "gazetteer_name": "东海郡",
+   "basis": "年代与三国部分重叠（58–211）"
+  },
+  "豫章": {
+   "lon": 115.89772,
+   "lat": 28.6749,
+   "level": "prefecture",
+   "valid_from": 23,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_32583",
+   "gazetteer_name": "豫章郡",
+   "basis": "年代覆盖 184–280"
+  },
+  "城安": {
+   "lon": 115.19366,
+   "lat": 34.68143,
+   "level": "county",
+   "valid_from": 556,
+   "valid_to": 597,
+   "gazetteer_id": "historic:hvd_82333",
+   "gazetteer_name": "城安县",
+   "basis": "无同时代候选，取最近年代（556–597）"
+  },
+  "湖口": {
+   "lon": 116.21802,
+   "lat": 29.73499,
+   "level": "county",
+   "valid_from": 949,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_41153",
+   "gazetteer_name": "湖口县",
+   "basis": "无同时代候选，取最近年代（949–1911）"
+  },
+  "单于": {
+   "lon": 111.82157,
+   "lat": 40.37236,
+   "level": "province",
+   "valid_from": 664,
+   "valid_to": 685,
+   "gazetteer_id": "historic:hvd_110743",
+   "gazetteer_name": "单于都护府",
+   "basis": "无同时代候选，取最近年代（664–685）"
+  },
+  "南皮": {
+   "lon": 116.76734,
+   "lat": 38.12251,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87076",
+   "gazetteer_name": "南皮县",
+   "basis": "年代覆盖 184–280"
+  },
+  "临江": {
+   "lon": 108.03158,
+   "lat": 30.29858,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 1376,
+   "gazetteer_id": "historic:hvd_44537",
+   "gazetteer_name": "临江县",
+   "basis": "年代覆盖 184–280"
+  },
+  "汉川": {
+   "lon": 107.03519,
+   "lat": 33.07648,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 617,
+   "gazetteer_id": "historic:hvd_110237",
+   "gazetteer_name": "汉川郡",
+   "basis": "无同时代候选，取最近年代（607–617）"
+  },
+  "汉津": {
+   "lon": 114.27808,
+   "lat": 30.56123,
+   "level": "county",
+   "valid_from": 597,
+   "valid_to": 605,
+   "gazetteer_id": "historic:hvd_43461",
+   "gazetteer_name": "汉津县",
+   "basis": "无同时代候选，取最近年代（597–605）"
+  },
+  "沔阳": {
+   "lon": 106.70516,
+   "lat": 33.14754,
+   "level": "county",
+   "valid_from": -201,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_71101",
+   "gazetteer_name": "沔阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "秭归": {
+   "lon": 110.69416,
+   "lat": 30.99962,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 560,
+   "gazetteer_id": "historic:hvd_45809",
+   "gazetteer_name": "秭归县",
+   "basis": "年代覆盖 184–280"
+  },
+  "梓潼": {
+   "lon": 105.15763,
+   "lat": 31.63843,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 552,
+   "gazetteer_id": "historic:hvd_96107",
+   "gazetteer_name": "梓潼县",
+   "basis": "年代覆盖 184–280"
+  },
+  "历城": {
+   "lon": 117.00031,
+   "lat": 36.64912,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_45022",
+   "gazetteer_name": "历城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "平南": {
+   "lon": 110.39474,
+   "lat": 23.54998,
+   "level": "county",
+   "valid_from": 633,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_44217",
+   "gazetteer_name": "平南县",
+   "basis": "无同时代候选，取最近年代（633–1911）"
+  },
+  "盱眙": {
+   "lon": 118.56049,
+   "lat": 33.09632,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 212,
+   "gazetteer_id": "historic:hvd_43287",
+   "gazetteer_name": "盱眙县",
+   "basis": "年代与三国部分重叠（23–212）"
+  },
+  "渔阳": {
+   "lon": 117.40182,
+   "lat": 40.04387,
+   "level": "county",
+   "valid_from": 0,
+   "valid_to": 1367,
+   "gazetteer_id": "historic:hvd_88213",
+   "gazetteer_name": "渔阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "河间": {
+   "lon": 116.08553,
+   "lat": 38.4357,
+   "level": "county",
+   "valid_from": 2,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_88003",
+   "gazetteer_name": "河间县",
+   "basis": "年代覆盖 184–280"
+  },
+  "兴义": {
+   "lon": 105.46661,
+   "lat": 25.11533,
+   "level": "prefecture",
+   "valid_from": 1797,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_99486",
+   "gazetteer_name": "兴义府",
+   "basis": "无同时代候选，取最近年代（1797–1911）"
+  },
+  "西都": {
+   "lon": 101.78394,
+   "lat": 36.60886,
+   "level": "county",
+   "valid_from": -208,
+   "valid_to": 460,
+   "gazetteer_id": "historic:hvd_70620",
+   "gazetteer_name": "西都县",
+   "basis": "年代覆盖 184–280"
+  },
+  "东阿": {
+   "lon": 116.0467,
+   "lat": 36.16054,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 974,
+   "gazetteer_id": "historic:hvd_45303",
+   "gazetteer_name": "东阿县",
+   "basis": "年代覆盖 184–280"
+  },
+  "安邑": {
+   "lon": 111.16012,
+   "lat": 35.18027,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 485,
+   "gazetteer_id": "historic:hvd_95291",
+   "gazetteer_name": "安邑县",
+   "basis": "年代覆盖 184–280"
+  },
+  "高陵": {
+   "lon": 109.07739,
+   "lat": 34.5309,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 219,
+   "gazetteer_id": "historic:hvd_70740",
+   "gazetteer_name": "高陵县",
+   "basis": "年代与三国部分重叠（23–219）"
+  },
+  "泾县": {
+   "lon": 118.40659,
+   "lat": 30.68671,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_41313",
+   "gazetteer_name": "泾县",
+   "basis": "年代覆盖 184–280"
+  },
+  "彭城": {
+   "lon": 117.18768,
+   "lat": 34.26963,
+   "level": "county",
+   "valid_from": -223,
+   "valid_to": 1264,
+   "gazetteer_id": "historic:hvd_42777",
+   "gazetteer_name": "彭城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "邯郸": {
+   "lon": 114.47204,
+   "lat": 36.59348,
+   "level": "prefecture",
+   "valid_from": 23,
+   "valid_to": 28,
+   "gazetteer_id": "historic:hvd_87006",
+   "gazetteer_name": "邯郸郡",
+   "basis": "无同时代候选，取最近年代（23–28）"
+  },
+  "安平": {
+   "lon": 115.51057,
+   "lat": 38.23053,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87064",
+   "gazetteer_name": "安平县",
+   "basis": "年代覆盖 184–280"
+  },
+  "咸阳": {
+   "lon": 108.83756,
+   "lat": 34.53334,
+   "level": "county",
+   "valid_from": 589,
+   "valid_to": 590,
+   "gazetteer_id": "historic:hvd_70696",
+   "gazetteer_name": "咸阳县",
+   "basis": "无同时代候选，取最近年代（589–590）"
+  },
+  "博陵": {
+   "lon": 115.576,
+   "lat": 38.43571,
+   "level": "county",
+   "valid_from": 158,
+   "valid_to": 219,
+   "gazetteer_id": "historic:hvd_87623",
+   "gazetteer_name": "博陵县",
+   "basis": "年代与三国部分重叠（158–219）"
+  },
+  "京兆": {
+   "lon": 105.70659,
+   "lat": 32.33171,
+   "level": "county",
+   "valid_from": 554,
+   "valid_to": 556,
+   "gazetteer_id": "historic:hvd_44594",
+   "gazetteer_name": "京兆县",
+   "basis": "无同时代候选，取最近年代（554–556）"
+  },
+  "汉阳": {
+   "lon": 100.83218,
+   "lat": 38.29412,
+   "level": "county",
+   "valid_from": 305,
+   "valid_to": 460,
+   "gazetteer_id": "historic:hvd_70520",
+   "gazetteer_name": "汉阳县",
+   "basis": "无同时代候选，取最近年代（305–460）"
+  },
+  "义阳": {
+   "lon": 113.29318,
+   "lat": 32.39319,
+   "level": "county",
+   "valid_from": 222,
+   "valid_to": 316,
+   "gazetteer_id": "historic:hvd_82676",
+   "gazetteer_name": "义阳县",
+   "basis": "年代与三国部分重叠（222–316）"
+  },
+  "宜都": {
+   "lon": 111.29004,
+   "lat": 30.69551,
+   "level": "prefecture",
+   "valid_from": 210,
+   "valid_to": 279,
+   "gazetteer_id": "historic:hvd_34539",
+   "gazetteer_name": "宜都郡",
+   "basis": "年代与三国部分重叠（210–279）"
+  },
+  "翼城": {
+   "lon": 111.79914,
+   "lat": 35.67346,
+   "level": "county",
+   "valid_from": 598,
+   "valid_to": 904,
+   "gazetteer_id": "historic:hvd_95449",
+   "gazetteer_name": "翼城县",
+   "basis": "无同时代候选，取最近年代（598–904）"
+  },
+  "扶风": {
+   "lon": 107.38592,
+   "lat": 34.52252,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 617,
+   "gazetteer_id": "historic:hvd_110235",
+   "gazetteer_name": "扶风郡",
+   "basis": "无同时代候选，取最近年代（607–617）"
+  },
+  "白水": {
+   "lon": 105.49215,
+   "lat": 32.66547,
+   "level": "county",
+   "valid_from": -201,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_44598",
+   "gazetteer_name": "白水县",
+   "basis": "年代覆盖 184–280"
+  },
+  "雒县": {
+   "lon": 104.30632,
+   "lat": 30.99499,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 597,
+   "gazetteer_id": "historic:hvd_44428",
+   "gazetteer_name": "雒县",
+   "basis": "年代覆盖 184–280"
+  },
+  "宕渠": {
+   "lon": 107.06176,
+   "lat": 31.00598,
+   "level": "county",
+   "valid_from": -214,
+   "valid_to": 302,
+   "gazetteer_id": "historic:hvd_96270",
+   "gazetteer_name": "宕渠县",
+   "basis": "年代覆盖 184–280"
+  },
+  "褒州": {
+   "lon": 101.5595,
+   "lat": 25.66344,
+   "level": "prefecture",
+   "valid_from": 621,
+   "valid_to": 1252,
+   "gazetteer_id": "historic:hvd_80022",
+   "gazetteer_name": "褒州",
+   "basis": "无同时代候选，取最近年代（621–1252）"
+  },
+  "六合": {
+   "lon": 118.8379,
+   "lat": 32.34842,
+   "level": "county",
+   "valid_from": 584,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_40560",
+   "gazetteer_name": "六合县",
+   "basis": "无同时代候选，取最近年代（584–1911）"
+  },
+  "临沮": {
+   "lon": 111.69106,
+   "lat": 30.91539,
+   "level": "county",
+   "valid_from": 193,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_45783",
+   "gazetteer_name": "临沮县",
+   "basis": "年代与三国部分重叠（193–588）"
+  },
+  "冀县": {
+   "lon": 105.38878,
+   "lat": 34.73837,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 316,
+   "gazetteer_id": "historic:hvd_70040",
+   "gazetteer_name": "冀县",
+   "basis": "年代覆盖 184–280"
+  },
+  "武功": {
+   "lon": 107.96592,
+   "lat": 34.22775,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_70859",
+   "gazetteer_name": "武功",
+   "basis": "年代覆盖 184–280"
+  },
+  "南顿": {
+   "lon": 114.8367,
+   "lat": 33.44423,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_82040",
+   "gazetteer_name": "南顿县",
+   "basis": "年代覆盖 184–280"
+  },
+  "乐城": {
+   "lon": 116.21298,
+   "lat": 38.14454,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87280",
+   "gazetteer_name": "乐城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "涿县": {
+   "lon": 115.96815,
+   "lat": 39.48722,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 0,
+   "gazetteer_id": "historic:hvd_87307",
+   "gazetteer_name": "涿县",
+   "basis": "无同时代候选，取最近年代（-221–0）"
+  },
+  "临洮": {
+   "lon": 104.03025,
+   "lat": 34.43645,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 544,
+   "gazetteer_id": "historic:hvd_70079",
+   "gazetteer_name": "临洮县",
+   "basis": "年代覆盖 184–280"
+  },
+  "曲阳": {
+   "lon": 119.01321,
+   "lat": 34.09666,
+   "level": "county",
+   "valid_from": 244,
+   "valid_to": 279,
+   "gazetteer_id": "historic:hvd_42879",
+   "gazetteer_name": "曲阳县",
+   "basis": "年代与三国部分重叠（244–279）"
+  },
+  "富春": {
+   "lon": 119.94775,
+   "lat": 30.05343,
+   "level": "county",
+   "valid_from": 228,
+   "valid_to": 371,
+   "gazetteer_id": "historic:hvd_40090",
+   "gazetteer_name": "富春县",
+   "basis": "年代与三国部分重叠（228–371）"
+  },
+  "渑池": {
+   "lon": 111.7126,
+   "lat": 34.76645,
+   "level": "county",
+   "valid_from": 545,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_82925",
+   "gazetteer_name": "渑池县",
+   "basis": "无同时代候选，取最近年代（545–582）"
+  },
+  "长乐": {
+   "lon": 114.56477,
+   "lat": 36.09981,
+   "level": "county",
+   "valid_from": 260,
+   "valid_to": 400,
+   "gazetteer_id": "historic:hvd_82178",
+   "gazetteer_name": "长乐县",
+   "basis": "年代与三国部分重叠（260–400）"
+  },
+  "昌邑": {
+   "lon": 116.12354,
+   "lat": 35.14277,
+   "level": "county",
+   "valid_from": -225,
+   "valid_to": 419,
+   "gazetteer_id": "historic:hvd_85133",
+   "gazetteer_name": "昌邑县",
+   "basis": "年代覆盖 184–280"
+  },
+  "成皋": {
+   "lon": 113.19087,
+   "lat": 34.85168,
+   "level": "county",
+   "valid_from": -205,
+   "valid_to": 534,
+   "gazetteer_id": "historic:hvd_82439",
+   "gazetteer_name": "成皋县",
+   "basis": "年代覆盖 184–280"
+  },
+  "上党": {
+   "lon": 118.36262,
+   "lat": 31.33495,
+   "level": "prefecture",
+   "valid_from": 374,
+   "valid_to": 410,
+   "gazetteer_id": "historic:hvd_33536",
+   "gazetteer_name": "上党郡",
+   "basis": "无同时代候选，取最近年代（374–410）"
+  },
+  "于湖": {
+   "lon": 118.45684,
+   "lat": 31.42652,
+   "level": "county",
+   "valid_from": 281,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_41365",
+   "gazetteer_name": "于湖县",
+   "basis": "无同时代候选，取最近年代（281–588）"
+  },
+  "华阴": {
+   "lon": 110.0956,
+   "lat": 34.5677,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 608,
+   "gazetteer_id": "historic:hvd_70324",
+   "gazetteer_name": "华阴县",
+   "basis": "年代覆盖 184–280"
+  },
+  "真定": {
+   "lon": 114.53077,
+   "lat": 38.1012,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 620,
+   "gazetteer_id": "historic:hvd_88410",
+   "gazetteer_name": "真定县",
+   "basis": "年代覆盖 184–280"
+  },
+  "范县": {
+   "lon": 116.05293,
+   "lat": 35.84589,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_85103",
+   "gazetteer_name": "范县",
+   "basis": "年代覆盖 184–280"
+  },
+  "大梁": {
+   "lon": 114.34333,
+   "lat": 34.78548,
+   "level": "county",
+   "valid_from": -225,
+   "valid_to": -138,
+   "gazetteer_id": "historic:hvd_44393",
+   "gazetteer_name": "大梁县",
+   "basis": "无同时代候选，取最近年代（-225–-138）"
+  },
+  "宜城": {
+   "lon": 112.30742,
+   "lat": 31.66816,
+   "level": "county",
+   "valid_from": 208,
+   "valid_to": 443,
+   "gazetteer_id": "historic:hvd_45676",
+   "gazetteer_name": "宜城县",
+   "basis": "年代与三国部分重叠（208–443）"
+  },
+  "河口": {
+   "lon": 101.02528,
+   "lat": 30.03053,
+   "level": "county",
+   "valid_from": 1911,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_122974",
+   "gazetteer_name": "河口县",
+   "basis": "无同时代候选，取最近年代（1911–1911）"
+  },
+  "舒城": {
+   "lon": 116.93854,
+   "lat": 31.45645,
+   "level": "county",
+   "valid_from": 735,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_43177",
+   "gazetteer_name": "舒城县",
+   "basis": "无同时代候选，取最近年代（735–1911）"
+  },
+  "余杭": {
+   "lon": 119.94059,
+   "lat": 30.27177,
+   "level": "county",
+   "valid_from": 173,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_40085",
+   "gazetteer_name": "余杭县",
+   "basis": "年代覆盖 184–280"
+  },
+  "山阴": {
+   "lon": 120.57826,
+   "lat": 30.00451,
+   "level": "county",
+   "valid_from": -222,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_40758",
+   "gazetteer_name": "山阴县",
+   "basis": "年代覆盖 184–280"
+  },
+  "沛县": {
+   "lon": 116.92695,
+   "lat": 34.738,
+   "level": "county",
+   "valid_from": -223,
+   "valid_to": 1264,
+   "gazetteer_id": "historic:hvd_42807",
+   "gazetteer_name": "沛县",
+   "basis": "年代覆盖 184–280"
+  },
+  "襄城": {
+   "lon": 113.47237,
+   "lat": 33.85369,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_83031",
+   "gazetteer_name": "襄城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "砀山": {
+   "lon": 116.34025,
+   "lat": 34.42788,
+   "level": "county",
+   "valid_from": 598,
+   "valid_to": 1221,
+   "gazetteer_id": "historic:hvd_42798",
+   "gazetteer_name": "砀山县",
+   "basis": "无同时代候选，取最近年代（598–1221）"
+  },
+  "延津": {
+   "lon": 114.09719,
+   "lat": 35.16446,
+   "level": "county",
+   "valid_from": 1117,
+   "valid_to": 1201,
+   "gazetteer_id": "historic:hvd_82285",
+   "gazetteer_name": "延津县",
+   "basis": "无同时代候选，取最近年代（1117–1201）"
+  },
+  "东城": {
+   "lon": 117.83131,
+   "lat": 32.41875,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 212,
+   "gazetteer_id": "historic:hvd_43084",
+   "gazetteer_name": "东城县",
+   "basis": "年代与三国部分重叠（23–212）"
+  },
+  "清河": {
+   "lon": 115.68916,
+   "lat": 37.0448,
+   "level": "prefecture",
+   "valid_from": 23,
+   "valid_to": 81,
+   "gazetteer_id": "historic:hvd_87262",
+   "gazetteer_name": "清河郡",
+   "basis": "无同时代候选，取最近年代（23–81）"
+  },
+  "新野县": {
+   "lon": 112.35843,
+   "lat": 32.52487,
+   "level": "county",
+   "valid_from": -207,
+   "valid_to": 452,
+   "gazetteer_id": "historic:hvd_82749",
+   "gazetteer_name": "新野县",
+   "basis": "年代覆盖 184–280"
+  },
+  "长沙郡": {
+   "lon": 112.97813,
+   "lat": 28.1982,
+   "level": "prefecture",
+   "valid_from": 37,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_32819",
+   "gazetteer_name": "长沙郡",
+   "basis": "年代覆盖 184–280"
+  },
+  "房陵": {
+   "lon": 110.72715,
+   "lat": 32.05897,
+   "level": "county",
+   "valid_from": -312,
+   "valid_to": 562,
+   "gazetteer_id": "historic:hvd_45921",
+   "gazetteer_name": "房陵县",
+   "basis": "年代覆盖 184–280"
+  },
+  "青城": {
+   "lon": 116.40257,
+   "lat": 30.42167,
+   "level": "county",
+   "valid_from": 621,
+   "valid_to": 623,
+   "gazetteer_id": "historic:hvd_43009",
+   "gazetteer_name": "青城县",
+   "basis": "无同时代候选，取最近年代（621–623）"
+  },
+  "东关": {
+   "lon": 109.71308,
+   "lat": 32.34873,
+   "level": "county",
+   "valid_from": 347,
+   "valid_to": 553,
+   "gazetteer_id": "historic:hvd_45975",
+   "gazetteer_name": "东关县",
+   "basis": "无同时代候选，取最近年代（347–553）"
+  },
+  "安丰": {
+   "lon": 115.80592,
+   "lat": 32.02245,
+   "level": "county",
+   "valid_from": 220,
+   "valid_to": 416,
+   "gazetteer_id": "historic:hvd_82575",
+   "gazetteer_name": "安丰县",
+   "basis": "年代与三国部分重叠（220–416）"
+  },
+  "巴山": {
+   "lon": 115.97027,
+   "lat": 27.66749,
+   "level": "county",
+   "valid_from": 528,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_41009",
+   "gazetteer_name": "巴山县",
+   "basis": "无同时代候选，取最近年代（528–588）"
+  },
+  "竟陵": {
+   "lon": 112.84528,
+   "lat": 30.48291,
+   "level": "county",
+   "valid_from": 208,
+   "valid_to": 316,
+   "gazetteer_id": "historic:hvd_43595",
+   "gazetteer_name": "竟陵县",
+   "basis": "年代与三国部分重叠（208–316）"
+  },
+  "长社": {
+   "lon": 113.85049,
+   "lat": 34.2299,
+   "level": "county",
+   "valid_from": -230,
+   "valid_to": 548,
+   "gazetteer_id": "historic:hvd_83039",
+   "gazetteer_name": "长社县",
+   "basis": "年代覆盖 184–280"
+  },
+  "钱塘": {
+   "lon": 120.16862,
+   "lat": 30.29412,
+   "level": "county",
+   "valid_from": 621,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_40079",
+   "gazetteer_name": "钱塘县",
+   "basis": "无同时代候选，取最近年代（621–1911）"
+  },
+  "定州": {
+   "lon": 114.97504,
+   "lat": 38.52006,
+   "level": "prefecture",
+   "valid_from": 1129,
+   "valid_to": 1208,
+   "gazetteer_id": "historic:hvd_87860",
+   "gazetteer_name": "定州",
+   "basis": "无同时代候选，取最近年代（1129–1208）"
+  },
+  "代州": {
+   "lon": 112.94904,
+   "lat": 39.06039,
+   "level": "prefecture",
+   "valid_from": 585,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_110146",
+   "gazetteer_name": "代州",
+   "basis": "无同时代候选，取最近年代（585–606）"
+  },
+  "巨野": {
+   "lon": 116.08871,
+   "lat": 35.39621,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_85108",
+   "gazetteer_name": "巨野县",
+   "basis": "年代覆盖 184–280"
+  },
+  "北平": {
+   "lon": 115.30381,
+   "lat": 38.95787,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87253",
+   "gazetteer_name": "北平县",
+   "basis": "年代覆盖 184–280"
+  },
+  "平原县": {
+   "lon": 116.43682,
+   "lat": 37.01959,
+   "level": "county",
+   "valid_from": -220,
+   "valid_to": 442,
+   "gazetteer_id": "historic:hvd_45100",
+   "gazetteer_name": "平原县",
+   "basis": "年代覆盖 184–280"
+  },
+  "孟津": {
+   "lon": 112.70714,
+   "lat": 34.81168,
+   "level": "county",
+   "valid_from": 1215,
+   "valid_to": 1534,
+   "gazetteer_id": "historic:hvd_82957",
+   "gazetteer_name": "孟津县",
+   "basis": "无同时代候选，取最近年代（1215–1534）"
+  },
+  "酸枣": {
+   "lon": 114.06642,
+   "lat": 35.13857,
+   "level": "county",
+   "valid_from": -242,
+   "valid_to": 486,
+   "gazetteer_id": "historic:hvd_82282",
+   "gazetteer_name": "酸枣县",
+   "basis": "年代覆盖 184–280"
+  },
+  "鲁国": {
+   "lon": 116.98723,
+   "lat": 35.5986,
+   "level": "province",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_112529",
+   "gazetteer_name": "鲁国",
+   "basis": "年代覆盖 184–280"
+  },
+  "延平": {
+   "lon": 118.16918,
+   "lat": 26.64217,
+   "level": "county",
+   "valid_from": 282,
+   "valid_to": 468,
+   "gazetteer_id": "historic:hvd_40304",
+   "gazetteer_name": "延平县",
+   "basis": "无同时代候选，取最近年代（282–468）"
+  },
+  "宣平": {
+   "lon": 119.59634,
+   "lat": 28.62623,
+   "level": "county",
+   "valid_from": 1452,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_40621",
+   "gazetteer_name": "宣平县",
+   "basis": "无同时代候选，取最近年代（1452–1911）"
+  },
+  "平阳": {
+   "lon": 111.41473,
+   "lat": 36.05806,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 444,
+   "gazetteer_id": "historic:hvd_95415",
+   "gazetteer_name": "平阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "巨平": {
+   "lon": 117.09668,
+   "lat": 35.95569,
+   "level": "county",
+   "valid_from": -122,
+   "valid_to": 468,
+   "gazetteer_id": "historic:hvd_85669",
+   "gazetteer_name": "巨平县",
+   "basis": "年代覆盖 184–280"
+  },
+  "北海郡": {
+   "lon": 118.47236,
+   "lat": 36.68287,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 620,
+   "gazetteer_id": "historic:hvd_110373",
+   "gazetteer_name": "北海郡",
+   "basis": "无同时代候选，取最近年代（607–620）"
+  },
+  "黄县": {
+   "lon": 120.52169,
+   "lat": 37.64731,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_85371",
+   "gazetteer_name": "黄县",
+   "basis": "年代覆盖 184–280"
+  },
+  "谯县": {
+   "lon": 115.7709,
+   "lat": 33.87929,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 384,
+   "gazetteer_id": "historic:hvd_43340",
+   "gazetteer_name": "谯县",
+   "basis": "年代覆盖 184–280"
+  },
+  "鲁阳": {
+   "lon": 112.90194,
+   "lat": 33.73712,
+   "level": "county",
+   "valid_from": -272,
+   "valid_to": 497,
+   "gazetteer_id": "historic:hvd_82971",
+   "gazetteer_name": "鲁阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "淮阴": {
+   "lon": 118.93359,
+   "lat": 33.53131,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 470,
+   "gazetteer_id": "historic:hvd_42746",
+   "gazetteer_name": "淮阴县",
+   "basis": "年代覆盖 184–280"
+  },
+  "下蔡": {
+   "lon": 116.72009,
+   "lat": 32.70559,
+   "level": "county",
+   "valid_from": -222,
+   "valid_to": 310,
+   "gazetteer_id": "historic:hvd_43187",
+   "gazetteer_name": "下蔡县",
+   "basis": "年代覆盖 184–280"
+  },
+  "宣城": {
+   "lon": 118.48513,
+   "lat": 30.9123,
+   "level": "county",
+   "valid_from": 147,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_41305",
+   "gazetteer_name": "宣城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "嘉兴": {
+   "lon": 120.75313,
+   "lat": 30.74534,
+   "level": "county",
+   "valid_from": 242,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_40054",
+   "gazetteer_name": "嘉兴县",
+   "basis": "年代与三国部分重叠（242–588）"
+  },
+  "余姚": {
+   "lon": 121.15276,
+   "lat": 30.04907,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_40785",
+   "gazetteer_name": "余姚县",
+   "basis": "年代覆盖 184–280"
+  },
+  "安众县": {
+   "lon": 112.28225,
+   "lat": 32.79029,
+   "level": "county",
+   "valid_from": 6,
+   "valid_to": 25,
+   "gazetteer_id": "historic:hvd_82686",
+   "gazetteer_name": "安众县",
+   "basis": "无同时代候选，取最近年代（6–25）"
+  },
+  "泗水": {
+   "lon": 117.27016,
+   "lat": 35.6597,
+   "level": "county",
+   "valid_from": 596,
+   "valid_to": 1264,
+   "gazetteer_id": "historic:hvd_45309",
+   "gazetteer_name": "泗水县",
+   "basis": "无同时代候选，取最近年代（596–1264）"
+  },
+  "太行": {
+   "lon": 113.06248,
+   "lat": 35.16584,
+   "level": "county",
+   "valid_from": 620,
+   "valid_to": 620,
+   "gazetteer_id": "historic:hvd_82537",
+   "gazetteer_name": "太行县",
+   "basis": "无同时代候选，取最近年代（620–620）"
+  },
+  "阳武": {
+   "lon": 114.0983,
+   "lat": 34.98309,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 556,
+   "gazetteer_id": "historic:hvd_82525",
+   "gazetteer_name": "阳武县",
+   "basis": "年代覆盖 184–280"
+  },
+  "临淮": {
+   "lon": 118.24323,
+   "lat": 33.29722,
+   "level": "prefecture",
+   "valid_from": 23,
+   "valid_to": 78,
+   "gazetteer_id": "historic:hvd_33430",
+   "gazetteer_name": "临淮郡",
+   "basis": "无同时代候选，取最近年代（23–78）"
+  },
+  "居巢": {
+   "lon": 117.0125,
+   "lat": 30.85453,
+   "level": "county",
+   "valid_from": 151,
+   "valid_to": 239,
+   "gazetteer_id": "historic:hvd_43032",
+   "gazetteer_name": "居巢县",
+   "basis": "年代与三国部分重叠（151–239）"
+  },
+  "中水": {
+   "lon": 115.94852,
+   "lat": 38.22616,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 0,
+   "gazetteer_id": "historic:hvd_87356",
+   "gazetteer_name": "中水县",
+   "basis": "无同时代候选，取最近年代（-202–0）"
+  },
+  "壶关": {
+   "lon": 113.10349,
+   "lat": 36.18354,
+   "level": "county",
+   "valid_from": -247,
+   "valid_to": 316,
+   "gazetteer_id": "historic:hvd_95318",
+   "gazetteer_name": "壶关县",
+   "basis": "年代覆盖 184–280"
+  },
+  "卢龙": {
+   "lon": 118.86195,
+   "lat": 39.87732,
+   "level": "county",
+   "valid_from": 0,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_88307",
+   "gazetteer_name": "卢龙县",
+   "basis": "年代覆盖 184–280"
+  },
+  "武威": {
+   "lon": 102.6347,
+   "lat": 37.92692,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 618,
+   "gazetteer_id": "historic:hvd_110274",
+   "gazetteer_name": "武威郡",
+   "basis": "无同时代候选，取最近年代（607–618）"
+  },
+  "颍上": {
+   "lon": 116.25251,
+   "lat": 32.63857,
+   "level": "county",
+   "valid_from": 606,
+   "valid_to": 620,
+   "gazetteer_id": "historic:hvd_43332",
+   "gazetteer_name": "颍上县",
+   "basis": "无同时代候选，取最近年代（606–620）"
+  },
+  "汝阳": {
+   "lon": 114.46083,
+   "lat": 33.5946,
+   "level": "county",
+   "valid_from": 25,
+   "valid_to": 605,
+   "gazetteer_id": "historic:hvd_82015",
+   "gazetteer_name": "汝阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "当阳县": {
+   "lon": 112.18753,
+   "lat": 30.95098,
+   "level": "county",
+   "valid_from": -278,
+   "valid_to": 419,
+   "gazetteer_id": "historic:hvd_45776",
+   "gazetteer_name": "当阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "云中": {
+   "lon": 112.57953,
+   "lat": 38.69329,
+   "level": "county",
+   "valid_from": 215,
+   "valid_to": 446,
+   "gazetteer_id": "historic:hvd_95125",
+   "gazetteer_name": "云中县",
+   "basis": "年代与三国部分重叠（215–446）"
+  },
+  "汉南": {
+   "lon": 112.26013,
+   "lat": 31.7107,
+   "level": "county",
+   "valid_from": 555,
+   "valid_to": 633,
+   "gazetteer_id": "historic:hvd_45680",
+   "gazetteer_name": "汉南县",
+   "basis": "无同时代候选，取最近年代（555–633）"
+  },
+  "临漳": {
+   "lon": 114.41195,
+   "lat": 36.27238,
+   "level": "county",
+   "valid_from": 313,
+   "valid_to": 334,
+   "gazetteer_id": "historic:hvd_82197",
+   "gazetteer_name": "临漳县",
+   "basis": "无同时代候选，取最近年代（313–334）"
+  },
+  "黄州": {
+   "lon": 114.79912,
+   "lat": 30.84584,
+   "level": "prefecture",
+   "valid_from": 583,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_34396",
+   "gazetteer_name": "黄州",
+   "basis": "无同时代候选，取最近年代（583–606）"
+  },
+  "桂阳郡": {
+   "lon": 113.02514,
+   "lat": 25.80272,
+   "level": "prefecture",
+   "valid_from": 58,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_32836",
+   "gazetteer_name": "桂阳郡",
+   "basis": "年代覆盖 184–280"
+  },
+  "孱陵": {
+   "lon": 112.13749,
+   "lat": 30.07348,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 269,
+   "gazetteer_id": "historic:hvd_43696",
+   "gazetteer_name": "孱陵县",
+   "basis": "年代与三国部分重叠（23–269）"
+  },
+  "荆南": {
+   "lon": 112.19077,
+   "lat": 30.35044,
+   "level": "prefecture",
+   "valid_from": 1174,
+   "valid_to": 1176,
+   "gazetteer_id": "historic:hvd_34434",
+   "gazetteer_name": "荆南府",
+   "basis": "无同时代候选，取最近年代（1174–1176）"
+  },
+  "渭南县": {
+   "lon": 109.50158,
+   "lat": 34.53249,
+   "level": "county",
+   "valid_from": 360,
+   "valid_to": 526,
+   "gazetteer_id": "historic:hvd_70792",
+   "gazetteer_name": "渭南县",
+   "basis": "无同时代候选，取最近年代（360–526）"
+  },
+  "冯翊": {
+   "lon": 109.93905,
+   "lat": 34.79724,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 617,
+   "gazetteer_id": "historic:hvd_110232",
+   "gazetteer_name": "冯翊郡",
+   "basis": "无同时代候选，取最近年代（607–617）"
+  },
+  "须水": {
+   "lon": 113.5062,
+   "lat": 34.75763,
+   "level": "county",
+   "valid_from": 621,
+   "valid_to": 626,
+   "gazetteer_id": "historic:hvd_44383",
+   "gazetteer_name": "须水县",
+   "basis": "无同时代候选，取最近年代（621–626）"
+  },
+  "枝江": {
+   "lon": 111.91258,
+   "lat": 30.47154,
+   "level": "county",
+   "valid_from": 193,
+   "valid_to": 316,
+   "gazetteer_id": "historic:hvd_43720",
+   "gazetteer_name": "枝江县",
+   "basis": "年代与三国部分重叠（193–316）"
+  },
+  "平安": {
+   "lon": 119.29573,
+   "lat": 33.14619,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 222,
+   "gazetteer_id": "historic:hvd_42695",
+   "gazetteer_name": "平安县",
+   "basis": "年代与三国部分重叠（23–222）"
+  },
+  "巴州": {
+   "lon": 106.75476,
+   "lat": 31.84901,
+   "level": "prefecture",
+   "valid_from": 514,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_112964",
+   "gazetteer_name": "巴州",
+   "basis": "无同时代候选，取最近年代（514–606）"
+  },
+  "德阳": {
+   "lon": 105.64317,
+   "lat": 30.44167,
+   "level": "county",
+   "valid_from": 204,
+   "valid_to": 556,
+   "gazetteer_id": "historic:hvd_96145",
+   "gazetteer_name": "德阳县",
+   "basis": "年代与三国部分重叠（204–556）"
+  },
+  "开南": {
+   "lon": 100.28171,
+   "lat": 25.29682,
+   "level": "county",
+   "valid_from": 937,
+   "valid_to": 1256,
+   "gazetteer_id": "historic:hvd_45401",
+   "gazetteer_name": "开南县",
+   "basis": "无同时代候选，取最近年代（937–1256）"
+  },
+  "临汉": {
+   "lon": 112.15051,
+   "lat": 32.04517,
+   "level": "county",
+   "valid_from": 742,
+   "valid_to": 804,
+   "gazetteer_id": "historic:hvd_45656",
+   "gazetteer_name": "临汉县",
+   "basis": "无同时代候选，取最近年代（742–804）"
+  },
+  "吴兴": {
+   "lon": 118.53625,
+   "lat": 27.92469,
+   "level": "county",
+   "valid_from": 260,
+   "valid_to": 589,
+   "gazetteer_id": "historic:hvd_40243",
+   "gazetteer_name": "吴兴县",
+   "basis": "年代与三国部分重叠（260–589）"
+  },
+  "南昌": {
+   "lon": 115.89772,
+   "lat": 28.6749,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_41092",
+   "gazetteer_name": "南昌县",
+   "basis": "年代覆盖 184–280"
+  },
+  "建平": {
+   "lon": 118.32378,
+   "lat": 27.03886,
+   "level": "county",
+   "valid_from": 205,
+   "valid_to": 281,
+   "gazetteer_id": "historic:hvd_40236",
+   "gazetteer_name": "建平县",
+   "basis": "年代与三国部分重叠（205–281）"
+  },
+  "太原": {
+   "lon": 116.70447,
+   "lat": 36.52518,
+   "level": "county",
+   "valid_from": 411,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_45132",
+   "gazetteer_name": "太原县",
+   "basis": "无同时代候选，取最近年代（411–555）"
+  },
+  "边城": {
+   "lon": 116.06572,
+   "lat": 31.55956,
+   "level": "county",
+   "valid_from": 448,
+   "valid_to": 478,
+   "gazetteer_id": "historic:hvd_43310",
+   "gazetteer_name": "边城县",
+   "basis": "无同时代候选，取最近年代（448–478）"
+  },
+  "太阴": {
+   "lon": 110.08936,
+   "lat": 34.56831,
+   "level": "county",
+   "valid_from": 760,
+   "valid_to": 761,
+   "gazetteer_id": "historic:hvd_70328",
+   "gazetteer_name": "太阴县",
+   "basis": "无同时代候选，取最近年代（760–761）"
+  },
+  "水南": {
+   "lon": 105.21497,
+   "lat": 33.95292,
+   "level": "county",
+   "valid_from": 441,
+   "valid_to": 556,
+   "gazetteer_id": "historic:hvd_70058",
+   "gazetteer_name": "水南县",
+   "basis": "无同时代候选，取最近年代（441–556）"
+  },
+  "金陵": {
+   "lon": 118.76899,
+   "lat": 32.05256,
+   "level": "county",
+   "valid_from": 625,
+   "valid_to": 625,
+   "gazetteer_id": "historic:hvd_40541",
+   "gazetteer_name": "金陵县",
+   "basis": "无同时代候选，取最近年代（625–625）"
+  },
+  "永宁": {
+   "lon": 120.65322,
+   "lat": 28.01829,
+   "level": "county",
+   "valid_from": 138,
+   "valid_to": 322,
+   "gazetteer_id": "historic:hvd_40697",
+   "gazetteer_name": "永宁县",
+   "basis": "年代覆盖 184–280"
+  },
+  "中宿": {
+   "lon": 112.89028,
+   "lat": 23.90139,
+   "level": "county",
+   "valid_from": -111,
+   "valid_to": 219,
+   "gazetteer_id": "historic:hvd_42230",
+   "gazetteer_name": "中宿县",
+   "basis": "年代与三国部分重叠（-111–219）"
+  },
+  "虎林": {
+   "lon": 133.65784,
+   "lat": 45.97864,
+   "level": "county",
+   "valid_from": 1911,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_79085",
+   "gazetteer_name": "虎林厅",
+   "basis": "无同时代候选，取最近年代（1911–1911）"
+  },
+  "平蜀": {
+   "lon": 106.2116,
+   "lat": 32.1502,
+   "level": "county",
+   "valid_from": 965,
+   "valid_to": 1069,
+   "gazetteer_id": "historic:hvd_44607",
+   "gazetteer_name": "平蜀县",
+   "basis": "无同时代候选，取最近年代（965–1069）"
+  },
+  "五原": {
+   "lon": 112.80752,
+   "lat": 36.56985,
+   "level": "county",
+   "valid_from": 528,
+   "valid_to": 550,
+   "gazetteer_id": "historic:hvd_95353",
+   "gazetteer_name": "五原县",
+   "basis": "无同时代候选，取最近年代（528–550）"
+  },
+  "巨鹿郡": {
+   "lon": 114.91637,
+   "lat": 37.58687,
+   "level": "prefecture",
+   "valid_from": 168,
+   "valid_to": 264,
+   "gazetteer_id": "historic:hvd_87049",
+   "gazetteer_name": "巨鹿郡",
+   "basis": "年代与三国部分重叠（168–264）"
+  },
+  "南华": {
+   "lon": 115.23366,
+   "lat": 35.37645,
+   "level": "county",
+   "valid_from": 742,
+   "valid_to": 1185,
+   "gazetteer_id": "historic:hvd_85189",
+   "gazetteer_name": "南华县",
+   "basis": "无同时代候选，取最近年代（742–1185）"
+  },
+  "涿鹿": {
+   "lon": 115.39692,
+   "lat": 40.21584,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87128",
+   "gazetteer_name": "涿鹿县",
+   "basis": "年代覆盖 184–280"
+  },
+  "难江": {
+   "lon": 106.73068,
+   "lat": 32.07468,
+   "level": "county",
+   "valid_from": 525,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_44636",
+   "gazetteer_name": "难江县",
+   "basis": "无同时代候选，取最近年代（525–555）"
+  },
+  "顿丘": {
+   "lon": 115.0365,
+   "lat": 35.86877,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 493,
+   "gazetteer_id": "historic:hvd_82304",
+   "gazetteer_name": "顿丘县",
+   "basis": "年代覆盖 184–280"
+  },
+  "济南": {
+   "lon": 117.76339,
+   "lat": 36.99364,
+   "level": "county",
+   "valid_from": 596,
+   "valid_to": 605,
+   "gazetteer_id": "historic:hvd_45042",
+   "gazetteer_name": "济南县",
+   "basis": "无同时代候选，取最近年代（596–605）"
+  },
+  "中山府": {
+   "lon": 114.97504,
+   "lat": 38.52006,
+   "level": "prefecture",
+   "valid_from": 1113,
+   "valid_to": 1128,
+   "gazetteer_id": "historic:hvd_87859",
+   "gazetteer_name": "中山府",
+   "basis": "无同时代候选，取最近年代（1113–1128）"
+  },
+  "安喜县": {
+   "lon": 115.12755,
+   "lat": 38.47064,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87549",
+   "gazetteer_name": "安喜县",
+   "basis": "年代覆盖 184–280"
+  },
+  "守平": {
+   "lon": 112.84528,
+   "lat": 30.48291,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_43592",
+   "gazetteer_name": "守平县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "中牟县": {
+   "lon": 114.05869,
+   "lat": 34.73158,
+   "level": "county",
+   "valid_from": -205,
+   "valid_to": 446,
+   "gazetteer_id": "historic:hvd_44356",
+   "gazetteer_name": "中牟县",
+   "basis": "年代覆盖 184–280"
+  },
+  "陈县": {
+   "lon": 114.88245,
+   "lat": 33.73398,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 423,
+   "gazetteer_id": "historic:hvd_82003",
+   "gazetteer_name": "陈县",
+   "basis": "年代覆盖 184–280"
+  },
+  "卫国": {
+   "lon": 115.11117,
+   "lat": 35.88519,
+   "level": "county",
+   "valid_from": 37,
+   "valid_to": 265,
+   "gazetteer_id": "historic:hvd_85083",
+   "gazetteer_name": "卫国",
+   "basis": "年代与三国部分重叠（37–265）"
+  },
+  "河内郡": {
+   "lon": 112.93699,
+   "lat": 35.0893,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 618,
+   "gazetteer_id": "historic:hvd_110279",
+   "gazetteer_name": "河内郡",
+   "basis": "无同时代候选，取最近年代（607–618）"
+  },
+  "德州": {
+   "lon": 116.57841,
+   "lat": 37.3321,
+   "level": "prefecture",
+   "valid_from": 589,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_110141",
+   "gazetteer_name": "德州",
+   "basis": "无同时代候选，取最近年代（589–606）"
+  },
+  "右北平": {
+   "lon": 118.16492,
+   "lat": 39.82787,
+   "level": "prefecture",
+   "valid_from": 30,
+   "valid_to": 219,
+   "gazetteer_id": "historic:hvd_87632",
+   "gazetteer_name": "右北平郡",
+   "basis": "年代与三国部分重叠（30–219）"
+  },
+  "土垠": {
+   "lon": 118.16492,
+   "lat": 39.82787,
+   "level": "county",
+   "valid_from": -201,
+   "valid_to": 0,
+   "gazetteer_id": "historic:hvd_87458",
+   "gazetteer_name": "土垠县",
+   "basis": "无同时代候选，取最近年代（-201–0）"
+  },
+  "令支": {
+   "lon": 118.66396,
+   "lat": 39.99891,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87473",
+   "gazetteer_name": "令支县",
+   "basis": "年代覆盖 184–280"
+  },
+  "荆山": {
+   "lon": 111.60873,
+   "lat": 31.54876,
+   "level": "county",
+   "valid_from": 619,
+   "valid_to": 729,
+   "gazetteer_id": "historic:hvd_45689",
+   "gazetteer_name": "荆山县",
+   "basis": "无同时代候选，取最近年代（619–729）"
+  },
+  "宜阳": {
+   "lon": 111.925,
+   "lat": 34.49863,
+   "level": "county",
+   "valid_from": -249,
+   "valid_to": 617,
+   "gazetteer_id": "historic:hvd_82871",
+   "gazetteer_name": "宜阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "邓城": {
+   "lon": 112.09982,
+   "lat": 32.08813,
+   "level": "county",
+   "valid_from": 805,
+   "valid_to": 1137,
+   "gazetteer_id": "historic:hvd_45657",
+   "gazetteer_name": "邓城县",
+   "basis": "无同时代候选，取最近年代（805–1137）"
+  },
+  "梁州": {
+   "lon": 107.03519,
+   "lat": 33.07648,
+   "level": "prefecture",
+   "valid_from": 618,
+   "valid_to": 724,
+   "gazetteer_id": "historic:hvd_110851",
+   "gazetteer_name": "梁州",
+   "basis": "无同时代候选，取最近年代（618–724）"
+  },
+  "定城": {
+   "lon": 113.68587,
+   "lat": 33.61924,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_82802",
+   "gazetteer_name": "定城县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "寿阳": {
+   "lon": 116.77711,
+   "lat": 32.57575,
+   "level": "county",
+   "valid_from": 373,
+   "valid_to": 461,
+   "gazetteer_id": "historic:hvd_43154",
+   "gazetteer_name": "寿阳县",
+   "basis": "无同时代候选，取最近年代（373–461）"
+  },
+  "颍阴": {
+   "lon": 113.81975,
+   "lat": 34.03139,
+   "level": "county",
+   "valid_from": -142,
+   "valid_to": 445,
+   "gazetteer_id": "historic:hvd_83009",
+   "gazetteer_name": "颍阴县",
+   "basis": "年代覆盖 184–280"
+  },
+  "成德": {
+   "lon": 116.86346,
+   "lat": 32.24977,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 310,
+   "gazetteer_id": "historic:hvd_43121",
+   "gazetteer_name": "成德县",
+   "basis": "年代覆盖 184–280"
+  },
+  "任城": {
+   "lon": 116.695,
+   "lat": 35.23642,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 463,
+   "gazetteer_id": "historic:hvd_85155",
+   "gazetteer_name": "任城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "朐县": {
+   "lon": 119.12338,
+   "lat": 34.5631,
+   "level": "county",
+   "valid_from": -223,
+   "valid_to": 351,
+   "gazetteer_id": "historic:hvd_42869",
+   "gazetteer_name": "朐县",
+   "basis": "年代覆盖 184–280"
+  },
+  "曲阜": {
+   "lon": 116.98606,
+   "lat": 35.59755,
+   "level": "county",
+   "valid_from": 596,
+   "valid_to": 626,
+   "gazetteer_id": "historic:hvd_45182",
+   "gazetteer_name": "曲阜县",
+   "basis": "无同时代候选，取最近年代（596–626）"
+  },
+  "山都": {
+   "lon": 111.78699,
+   "lat": 32.12441,
+   "level": "county",
+   "valid_from": 208,
+   "valid_to": 556,
+   "gazetteer_id": "historic:hvd_45663",
+   "gazetteer_name": "山都县",
+   "basis": "年代与三国部分重叠（208–556）"
+  },
+  "滕县": {
+   "lon": 117.06455,
+   "lat": 35.06631,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": -127,
+   "gazetteer_id": "historic:hvd_45292",
+   "gazetteer_name": "滕县",
+   "basis": "无同时代候选，取最近年代（-221–-127）"
+  },
+  "雁门": {
+   "lon": 112.94904,
+   "lat": 39.06039,
+   "level": "county",
+   "valid_from": 598,
+   "valid_to": 1262,
+   "gazetteer_id": "historic:hvd_95098",
+   "gazetteer_name": "雁门县",
+   "basis": "无同时代候选，取最近年代（598–1262）"
+  },
+  "马邑": {
+   "lon": 112.42152,
+   "lat": 39.30807,
+   "level": "county",
+   "valid_from": 221,
+   "valid_to": 309,
+   "gazetteer_id": "historic:hvd_95536",
+   "gazetteer_name": "马邑县",
+   "basis": "年代与三国部分重叠（221–309）"
+  },
+  "西安": {
+   "lon": 118.20507,
+   "lat": 36.94796,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_85222",
+   "gazetteer_name": "西安县",
+   "basis": "年代覆盖 184–280"
+  },
+  "新丰": {
+   "lon": 109.37344,
+   "lat": 34.44956,
+   "level": "county",
+   "valid_from": 188,
+   "valid_to": 556,
+   "gazetteer_id": "historic:hvd_70726",
+   "gazetteer_name": "新丰县",
+   "basis": "年代与三国部分重叠（188–556）"
+  },
+  "霸陵": {
+   "lon": 109.06953,
+   "lat": 34.36034,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_70644",
+   "gazetteer_name": "霸陵县",
+   "basis": "年代覆盖 184–280"
+  },
+  "华阴县": {
+   "lon": 110.0956,
+   "lat": 34.5677,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 608,
+   "gazetteer_id": "historic:hvd_70324",
+   "gazetteer_name": "华阴县",
+   "basis": "年代覆盖 184–280"
+  },
+  "渭阳": {
+   "lon": 109.37209,
+   "lat": 27.92363,
+   "level": "county",
+   "valid_from": 686,
+   "valid_to": 906,
+   "gazetteer_id": "historic:hvd_42091",
+   "gazetteer_name": "渭阳县",
+   "basis": "无同时代候选，取最近年代（686–906）"
+  },
+  "大阳": {
+   "lon": 111.18514,
+   "lat": 34.81654,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 566,
+   "gazetteer_id": "historic:hvd_95280",
+   "gazetteer_name": "大阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "野王": {
+   "lon": 112.93699,
+   "lat": 35.0893,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 595,
+   "gazetteer_id": "historic:hvd_82487",
+   "gazetteer_name": "野王县",
+   "basis": "年代覆盖 184–280"
+  },
+  "济阴": {
+   "lon": 115.56662,
+   "lat": 35.07399,
+   "level": "prefecture",
+   "valid_from": 125,
+   "valid_to": 211,
+   "gazetteer_id": "historic:hvd_112460",
+   "gazetteer_name": "济阴郡",
+   "basis": "年代与三国部分重叠（125–211）"
+  },
+  "天津": {
+   "lon": 117.1555,
+   "lat": 39.14908,
+   "level": "county",
+   "valid_from": 0,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_88219",
+   "gazetteer_name": "天津县",
+   "basis": "年代覆盖 184–280"
+  },
+  "东平": {
+   "lon": 118.85676,
+   "lat": 27.60798,
+   "level": "county",
+   "valid_from": 282,
+   "valid_to": 419,
+   "gazetteer_id": "historic:hvd_40249",
+   "gazetteer_name": "东平县",
+   "basis": "无同时代候选，取最近年代（282–419）"
+  },
+  "故鄣": {
+   "lon": 119.60508,
+   "lat": 30.90242,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_40161",
+   "gazetteer_name": "故鄣县",
+   "basis": "年代覆盖 184–280"
+  },
+  "细阳": {
+   "lon": 115.74445,
+   "lat": 33.18829,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 219,
+   "gazetteer_id": "historic:hvd_43359",
+   "gazetteer_name": "细阳县",
+   "basis": "年代与三国部分重叠（23–219）"
+  },
+  "历阳": {
+   "lon": 118.36112,
+   "lat": 31.71422,
+   "level": "county",
+   "valid_from": 280,
+   "valid_to": 1368,
+   "gazetteer_id": "historic:hvd_43104",
+   "gazetteer_name": "历阳县",
+   "basis": "年代与三国部分重叠（280–1368）"
+  },
+  "牟平": {
+   "lon": 121.12133,
+   "lat": 37.56954,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 265,
+   "gazetteer_id": "historic:hvd_85401",
+   "gazetteer_name": "牟平县",
+   "basis": "年代与三国部分重叠（23–265）"
+  },
+  "松滋": {
+   "lon": 116.17288,
+   "lat": 30.35972,
+   "level": "county",
+   "valid_from": 168,
+   "valid_to": 212,
+   "gazetteer_id": "historic:hvd_43014",
+   "gazetteer_name": "松滋县",
+   "basis": "年代与三国部分重叠（168–212）"
+  },
+  "遂兴": {
+   "lon": 114.72571,
+   "lat": 26.4874,
+   "level": "county",
+   "valid_from": 199,
+   "valid_to": 221,
+   "gazetteer_id": "historic:hvd_40918",
+   "gazetteer_name": "遂兴县",
+   "basis": "年代与三国部分重叠（199–221）"
+  },
+  "章陵": {
+   "lon": 112.77004,
+   "lat": 31.99921,
+   "level": "county",
+   "valid_from": 30,
+   "valid_to": 221,
+   "gazetteer_id": "historic:hvd_45713",
+   "gazetteer_name": "章陵县",
+   "basis": "年代与三国部分重叠（30–221）"
+  },
+  "平春": {
+   "lon": 113.88962,
+   "lat": 32.35077,
+   "level": "county",
+   "valid_from": 79,
+   "valid_to": 373,
+   "gazetteer_id": "historic:hvd_83158",
+   "gazetteer_name": "平春县",
+   "basis": "年代覆盖 184–280"
+  },
+  "海州路": {
+   "lon": 119.12601,
+   "lat": 34.58221,
+   "level": "prefecture",
+   "valid_from": 1278,
+   "valid_to": 1278,
+   "gazetteer_id": "historic:hvd_33318",
+   "gazetteer_name": "海州路",
+   "basis": "无同时代候选，取最近年代（1278–1278）"
+  },
+  "白玉": {
+   "lon": 98.82544,
+   "lat": 31.21556,
+   "level": "county",
+   "valid_from": 1911,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_123002",
+   "gazetteer_name": "白玉州",
+   "basis": "无同时代候选，取最近年代（1911–1911）"
+  },
+  "西河": {
+   "lon": 112.06679,
+   "lat": 35.73984,
+   "level": "county",
+   "valid_from": 527,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_95722",
+   "gazetteer_name": "西河县",
+   "basis": "无同时代候选，取最近年代（527–582）"
+  },
+  "丹徒": {
+   "lon": 119.51499,
+   "lat": 32.19529,
+   "level": "county",
+   "valid_from": -222,
+   "valid_to": 233,
+   "gazetteer_id": "historic:hvd_40565",
+   "gazetteer_name": "丹徒县",
+   "basis": "年代与三国部分重叠（-222–233）"
+  },
+  "丰乐": {
+   "lon": 112.82367,
+   "lat": 22.64409,
+   "level": "county",
+   "valid_from": 435,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_42224",
+   "gazetteer_name": "丰乐县",
+   "basis": "无同时代候选，取最近年代（435–606）"
+  },
+  "洹水": {
+   "lon": 114.96709,
+   "lat": 36.32016,
+   "level": "county",
+   "valid_from": 561,
+   "valid_to": 1072,
+   "gazetteer_id": "historic:hvd_87839",
+   "gazetteer_name": "洹水县",
+   "basis": "无同时代候选，取最近年代（561–1072）"
+  },
+  "南城": {
+   "lon": 117.64849,
+   "lat": 35.17702,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_85596",
+   "gazetteer_name": "南城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "东武城": {
+   "lon": 115.84629,
+   "lat": 37.19822,
+   "level": "county",
+   "valid_from": -198,
+   "valid_to": 419,
+   "gazetteer_id": "historic:hvd_85168",
+   "gazetteer_name": "东武城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "上洛": {
+   "lon": 109.93246,
+   "lat": 33.86989,
+   "level": "county",
+   "valid_from": 220,
+   "valid_to": 1234,
+   "gazetteer_id": "historic:hvd_71251",
+   "gazetteer_name": "上洛县",
+   "basis": "年代与三国部分重叠（220–1234）"
+  },
+  "白檀": {
+   "lon": 117.39393,
+   "lat": 41.01082,
+   "level": "county",
+   "valid_from": -201,
+   "valid_to": 29,
+   "gazetteer_id": "historic:hvd_87446",
+   "gazetteer_name": "白檀县",
+   "basis": "无同时代候选，取最近年代（-201–29）"
+  },
+  "东流": {
+   "lon": 116.91142,
+   "lat": 30.21322,
+   "level": "county",
+   "valid_from": 953,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_41362",
+   "gazetteer_name": "东流县",
+   "basis": "无同时代候选，取最近年代（953–1911）"
+  },
+  "阳都": {
+   "lon": 118.52669,
+   "lat": 35.49289,
+   "level": "county",
+   "valid_from": -164,
+   "valid_to": 419,
+   "gazetteer_id": "historic:hvd_85640",
+   "gazetteer_name": "阳都县",
+   "basis": "年代覆盖 184–280"
+  },
+  "南海": {
+   "lon": 113.25607,
+   "lat": 23.13462,
+   "level": "prefecture",
+   "valid_from": -214,
+   "valid_to": 589,
+   "gazetteer_id": "historic:hvd_34191",
+   "gazetteer_name": "南海郡",
+   "basis": "年代覆盖 184–280"
+  },
+  "邾县": {
+   "lon": 114.84357,
+   "lat": 30.48668,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 338,
+   "gazetteer_id": "historic:hvd_43506",
+   "gazetteer_name": "邾县",
+   "basis": "年代覆盖 184–280"
+  },
+  "苍梧": {
+   "lon": 111.30857,
+   "lat": 23.4869,
+   "level": "prefecture",
+   "valid_from": -110,
+   "valid_to": 13,
+   "gazetteer_id": "historic:hvd_34205",
+   "gazetteer_name": "苍梧郡",
+   "basis": "无同时代候选，取最近年代（-110–13）"
+  },
+  "新招": {
+   "lon": 112.42775,
+   "lat": 23.49094,
+   "level": "county",
+   "valid_from": 436,
+   "valid_to": 589,
+   "gazetteer_id": "historic:hvd_42332",
+   "gazetteer_name": "新招县",
+   "basis": "无同时代候选，取最近年代（436–589）"
+  },
+  "首阳": {
+   "lon": 104.21017,
+   "lat": 35.13949,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 551,
+   "gazetteer_id": "historic:hvd_70117",
+   "gazetteer_name": "首阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "鄂县": {
+   "lon": 114.87991,
+   "lat": 30.40272,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 220,
+   "gazetteer_id": "historic:hvd_43423",
+   "gazetteer_name": "鄂县",
+   "basis": "年代与三国部分重叠（-202–220）"
+  },
+  "蓬莱": {
+   "lon": 120.7405,
+   "lat": 37.80452,
+   "level": "county",
+   "valid_from": 707,
+   "valid_to": 712,
+   "gazetteer_id": "historic:hvd_85373",
+   "gazetteer_name": "蓬莱县",
+   "basis": "无同时代候选，取最近年代（707–712）"
+  },
+  "合肥": {
+   "lon": 117.27646,
+   "lat": 31.86446,
+   "level": "county",
+   "valid_from": 86,
+   "valid_to": 233,
+   "gazetteer_id": "historic:hvd_43057",
+   "gazetteer_name": "合肥县",
+   "basis": "年代与三国部分重叠（86–233）"
+  },
+  "武陵郡": {
+   "lon": 111.6913,
+   "lat": 29.03481,
+   "level": "prefecture",
+   "valid_from": 47,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_32875",
+   "gazetteer_name": "武陵郡",
+   "basis": "年代覆盖 184–280"
+  },
+  "攸县": {
+   "lon": 113.4286,
+   "lat": 27.15611,
+   "level": "county",
+   "valid_from": -104,
+   "valid_to": 556,
+   "gazetteer_id": "historic:hvd_41761",
+   "gazetteer_name": "攸县",
+   "basis": "年代覆盖 184–280"
+  },
+  "巴陵郡": {
+   "lon": 113.09766,
+   "lat": 29.37126,
+   "level": "prefecture",
+   "valid_from": 439,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_32919",
+   "gazetteer_name": "巴陵郡",
+   "basis": "无同时代候选，取最近年代（439–588）"
+  },
+  "汉阳郡": {
+   "lon": 114.26899,
+   "lat": 30.55224,
+   "level": "prefecture",
+   "valid_from": 742,
+   "valid_to": 757,
+   "gazetteer_id": "historic:hvd_34375",
+   "gazetteer_name": "汉阳郡",
+   "basis": "无同时代候选，取最近年代（742–757）"
+  },
+  "芜湖": {
+   "lon": 118.36262,
+   "lat": 31.33495,
+   "level": "county",
+   "valid_from": 222,
+   "valid_to": 372,
+   "gazetteer_id": "historic:hvd_41367",
+   "gazetteer_name": "芜湖县",
+   "basis": "年代与三国部分重叠（222–372）"
+  },
+  "郢州": {
+   "lon": 112.58926,
+   "lat": 31.16983,
+   "level": "prefecture",
+   "valid_from": 583,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_34403",
+   "gazetteer_name": "郢州",
+   "basis": "无同时代候选，取最近年代（583–606）"
+  },
+  "垫江": {
+   "lon": 106.25956,
+   "lat": 30.00394,
+   "level": "county",
+   "valid_from": -314,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_44679",
+   "gazetteer_name": "垫江县",
+   "basis": "年代覆盖 184–280"
+  },
+  "湘乡": {
+   "lon": 112.51875,
+   "lat": 27.73725,
+   "level": "county",
+   "valid_from": 9,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_41740",
+   "gazetteer_name": "湘乡县",
+   "basis": "年代覆盖 184–280"
+  },
+  "武阳": {
+   "lon": 103.91959,
+   "lat": 30.29328,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 504,
+   "gazetteer_id": "historic:hvd_96181",
+   "gazetteer_name": "武阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "江阳": {
+   "lon": 105.437,
+   "lat": 28.88436,
+   "level": "county",
+   "valid_from": -151,
+   "valid_to": 346,
+   "gazetteer_id": "historic:hvd_96023",
+   "gazetteer_name": "江阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "犍为": {
+   "lon": 103.86925,
+   "lat": 30.20075,
+   "level": "county",
+   "valid_from": 535,
+   "valid_to": 552,
+   "gazetteer_id": "historic:hvd_96182",
+   "gazetteer_name": "犍为县",
+   "basis": "无同时代候选，取最近年代（535–552）"
+  },
+  "义山": {
+   "lon": 109.46606,
+   "lat": 23.30682,
+   "level": "county",
+   "valid_from": 742,
+   "valid_to": 971,
+   "gazetteer_id": "historic:hvd_44241",
+   "gazetteer_name": "义山县",
+   "basis": "无同时代候选，取最近年代（742–971）"
+  },
+  "同起": {
+   "lon": 103.06189,
+   "lat": 25.22011,
+   "level": "county",
+   "valid_from": 618,
+   "valid_to": 764,
+   "gazetteer_id": "historic:hvd_45506",
+   "gazetteer_name": "同起县",
+   "basis": "无同时代候选，取最近年代（618–764）"
+  },
+  "西充国": {
+   "lon": 105.8645,
+   "lat": 31.43531,
+   "level": "county",
+   "valid_from": 193,
+   "valid_to": 305,
+   "gazetteer_id": "historic:hvd_44564",
+   "gazetteer_name": "西充国县",
+   "basis": "年代与三国部分重叠（193–305）"
+  },
+  "和州": {
+   "lon": 114.68731,
+   "lat": 36.99957,
+   "level": "prefecture",
+   "valid_from": 618,
+   "valid_to": 620,
+   "gazetteer_id": "historic:hvd_88156",
+   "gazetteer_name": "和州",
+   "basis": "无同时代候选，取最近年代（618–620）"
+  },
+  "温州": {
+   "lon": 113.11685,
+   "lat": 31.02481,
+   "level": "prefecture",
+   "valid_from": 583,
+   "valid_to": 606,
+   "gazetteer_id": "historic:hvd_34424",
+   "gazetteer_name": "温州",
+   "basis": "无同时代候选，取最近年代（583–606）"
+  },
+  "信都": {
+   "lon": 115.56381,
+   "lat": 37.56598,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87566",
+   "gazetteer_name": "信都县",
+   "basis": "年代覆盖 184–280"
+  },
+  "新兴": {
+   "lon": 104.56827,
+   "lat": 34.9341,
+   "level": "county",
+   "valid_from": 188,
+   "valid_to": 557,
+   "gazetteer_id": "historic:hvd_70033",
+   "gazetteer_name": "新兴县",
+   "basis": "年代与三国部分重叠（188–557）"
+  },
+  "金门": {
+   "lon": 111.71037,
+   "lat": 34.35998,
+   "level": "county",
+   "valid_from": 534,
+   "valid_to": 557,
+   "gazetteer_id": "historic:hvd_82941",
+   "gazetteer_name": "金门县",
+   "basis": "无同时代候选，取最近年代（534–557）"
+  },
+  "苍溪": {
+   "lon": 105.93304,
+   "lat": 31.7431,
+   "level": "county",
+   "valid_from": 598,
+   "valid_to": 1376,
+   "gazetteer_id": "historic:hvd_44581",
+   "gazetteer_name": "苍溪县",
+   "basis": "无同时代候选，取最近年代（598–1376）"
+  },
+  "蓝田": {
+   "lon": 109.14697,
+   "lat": 34.23927,
+   "level": "county",
+   "valid_from": -379,
+   "valid_to": 445,
+   "gazetteer_id": "historic:hvd_70749",
+   "gazetteer_name": "蓝田县",
+   "basis": "年代覆盖 184–280"
+  },
+  "代郡": {
+   "lon": 114.6767,
+   "lat": 39.89156,
+   "level": "prefecture",
+   "valid_from": 23,
+   "valid_to": 39,
+   "gazetteer_id": "historic:hvd_87417",
+   "gazetteer_name": "代郡",
+   "basis": "无同时代候选，取最近年代（23–39）"
+  },
+  "桑干": {
+   "lon": 114.69254,
+   "lat": 40.1508,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87424",
+   "gazetteer_name": "桑干县",
+   "basis": "年代覆盖 184–280"
+  },
+  "朝歌": {
+   "lon": 114.19437,
+   "lat": 35.60645,
+   "level": "county",
+   "valid_from": 22,
+   "valid_to": 534,
+   "gazetteer_id": "historic:hvd_82269",
+   "gazetteer_name": "朝歌县",
+   "basis": "年代覆盖 184–280"
+  },
+  "浔阳": {
+   "lon": 115.98568,
+   "lat": 29.72236,
+   "level": "county",
+   "valid_from": 621,
+   "valid_to": 929,
+   "gazetteer_id": "historic:hvd_41148",
+   "gazetteer_name": "浔阳县",
+   "basis": "无同时代候选，取最近年代（621–929）"
+  },
+  "荆门州": {
+   "lon": 112.19842,
+   "lat": 31.02873,
+   "level": "prefecture",
+   "valid_from": 1278,
+   "valid_to": 1375,
+   "gazetteer_id": "historic:hvd_34312",
+   "gazetteer_name": "荆门州",
+   "basis": "无同时代候选，取最近年代（1278–1375）"
+  },
+  "磐石": {
+   "lon": 126.06308,
+   "lat": 42.94468,
+   "level": "county",
+   "valid_from": 1902,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_79066",
+   "gazetteer_name": "磐石县",
+   "basis": "无同时代候选，取最近年代（1902–1911）"
+  },
+  "彰德府": {
+   "lon": 114.3455,
+   "lat": 36.09834,
+   "level": "prefecture",
+   "valid_from": 1368,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_84001",
+   "gazetteer_name": "彰德府",
+   "basis": "无同时代候选，取最近年代（1368–1911）"
+  },
+  "石邑县": {
+   "lon": 114.33981,
+   "lat": 37.92813,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_87091",
+   "gazetteer_name": "石邑县",
+   "basis": "年代覆盖 184–280"
+  },
+  "繁阳": {
+   "lon": 114.86162,
+   "lat": 36.07414,
+   "level": "county",
+   "valid_from": -203,
+   "valid_to": 444,
+   "gazetteer_id": "historic:hvd_82247",
+   "gazetteer_name": "繁阳县",
+   "basis": "年代覆盖 184–280"
+  },
+  "庆云": {
+   "lon": 117.40133,
+   "lat": 37.85164,
+   "level": "county",
+   "valid_from": 1373,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_44934",
+   "gazetteer_name": "庆云县",
+   "basis": "无同时代候选，取最近年代（1373–1911）"
+  },
+  "魏兴": {
+   "lon": 110.01078,
+   "lat": 33.07869,
+   "level": "prefecture",
+   "valid_from": 282,
+   "valid_to": 294,
+   "gazetteer_id": "historic:hvd_34553",
+   "gazetteer_name": "魏兴郡",
+   "basis": "无同时代候选，取最近年代（282–294）"
+  },
+  "江州": {
+   "lon": 106.55871,
+   "lat": 29.56005,
+   "level": "county",
+   "valid_from": 201,
+   "valid_to": 486,
+   "gazetteer_id": "historic:hvd_44662",
+   "gazetteer_name": "江州县",
+   "basis": "年代与三国部分重叠（201–486）"
+  },
+  "鱼复": {
+   "lon": 109.56633,
+   "lat": 31.04914,
+   "level": "county",
+   "valid_from": 37,
+   "valid_to": 221,
+   "gazetteer_id": "historic:hvd_44482",
+   "gazetteer_name": "鱼复县",
+   "basis": "年代与三国部分重叠（37–221）"
+  },
+  "中江": {
+   "lon": 105.04543,
+   "lat": 29.58092,
+   "level": "county",
+   "valid_from": 567,
+   "valid_to": 580,
+   "gazetteer_id": "historic:hvd_96401",
+   "gazetteer_name": "中江县",
+   "basis": "无同时代候选，取最近年代（567–580）"
+  },
+  "开江": {
+   "lon": 111.0437,
+   "lat": 23.88922,
+   "level": "county",
+   "valid_from": 502,
+   "valid_to": 605,
+   "gazetteer_id": "historic:hvd_43952",
+   "gazetteer_name": "开江县",
+   "basis": "无同时代候选，取最近年代（502–605）"
+  },
+  "永昌郡": {
+   "lon": 99.39639,
+   "lat": 23.54048,
+   "level": "prefecture",
+   "valid_from": 299,
+   "valid_to": 341,
+   "gazetteer_id": "historic:hvd_80758",
+   "gazetteer_name": "永昌郡",
+   "basis": "无同时代候选，取最近年代（299–341）"
+  },
+  "不韦": {
+   "lon": 99.25789,
+   "lat": 25.15477,
+   "level": "county",
+   "valid_from": -109,
+   "valid_to": 342,
+   "gazetteer_id": "historic:hvd_45445",
+   "gazetteer_name": "不韦县",
+   "basis": "年代覆盖 184–280"
+  },
+  "清水": {
+   "lon": 107.50661,
+   "lat": 30.36536,
+   "level": "county",
+   "valid_from": 619,
+   "valid_to": 741,
+   "gazetteer_id": "historic:hvd_44548",
+   "gazetteer_name": "清水县",
+   "basis": "无同时代候选，取最近年代（619–741）"
+  },
+  "奉国": {
+   "lon": 106.18242,
+   "lat": 31.77117,
+   "level": "county",
+   "valid_from": 555,
+   "valid_to": 1282,
+   "gazetteer_id": "historic:hvd_44579",
+   "gazetteer_name": "奉国县",
+   "basis": "无同时代候选，取最近年代（555–1282）"
+  },
+  "云梦": {
+   "lon": 113.7464,
+   "lat": 31.02582,
+   "level": "county",
+   "valid_from": 546,
+   "valid_to": 1068,
+   "gazetteer_id": "historic:hvd_43605",
+   "gazetteer_name": "云梦县",
+   "basis": "无同时代候选，取最近年代（546–1068）"
+  },
+  "博阳": {
+   "lon": 114.73217,
+   "lat": 33.57853,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 62,
+   "gazetteer_id": "historic:hvd_82016",
+   "gazetteer_name": "博阳县",
+   "basis": "无同时代候选，取最近年代（-202–62）"
+  },
+  "褒中": {
+   "lon": 106.95345,
+   "lat": 33.18897,
+   "level": "county",
+   "valid_from": -201,
+   "valid_to": 410,
+   "gazetteer_id": "historic:hvd_70990",
+   "gazetteer_name": "褒中县",
+   "basis": "年代覆盖 184–280"
+  },
+  "石城": {
+   "lon": 117.22762,
+   "lat": 30.48255,
+   "level": "county",
+   "valid_from": -201,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_41341",
+   "gazetteer_name": "石城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "安定郡": {
+   "lon": 107.36339,
+   "lat": 35.32881,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 617,
+   "gazetteer_id": "historic:hvd_110178",
+   "gazetteer_name": "安定郡",
+   "basis": "无同时代候选，取最近年代（607–617）"
+  },
+  "阳曲": {
+   "lon": 112.56867,
+   "lat": 37.9896,
+   "level": "county",
+   "valid_from": 215,
+   "valid_to": 528,
+   "gazetteer_id": "historic:hvd_95629",
+   "gazetteer_name": "阳曲县",
+   "basis": "年代与三国部分重叠（215–528）"
+  },
+  "射阳": {
+   "lon": 119.61617,
+   "lat": 33.305,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 223,
+   "gazetteer_id": "historic:hvd_42737",
+   "gazetteer_name": "射阳县",
+   "basis": "年代与三国部分重叠（23–223）"
+  },
+  "当要": {
+   "lon": 113.24369,
+   "lat": 39.56155,
+   "level": "county",
+   "valid_from": 14,
+   "valid_to": 22,
+   "gazetteer_id": "historic:hvd_95085",
+   "gazetteer_name": "当要县",
+   "basis": "无同时代候选，取最近年代（14–22）"
+  },
+  "西县": {
+   "lon": 105.87112,
+   "lat": 34.40757,
+   "level": "county",
+   "valid_from": -221,
+   "valid_to": 279,
+   "gazetteer_id": "historic:hvd_70060",
+   "gazetteer_name": "西县",
+   "basis": "年代与三国部分重叠（-221–279）"
+  },
+  "西城县": {
+   "lon": 109.01698,
+   "lat": 32.70456,
+   "level": "county",
+   "valid_from": -312,
+   "valid_to": 568,
+   "gazetteer_id": "historic:hvd_71144",
+   "gazetteer_name": "西城县",
+   "basis": "年代覆盖 184–280"
+  },
+  "东莞": {
+   "lon": 118.62395,
+   "lat": 35.79103,
+   "level": "county",
+   "valid_from": -124,
+   "valid_to": 582,
+   "gazetteer_id": "historic:hvd_85634",
+   "gazetteer_name": "东莞县",
+   "basis": "年代覆盖 184–280"
+  },
+  "荆湖": {
+   "lon": 114.27809,
+   "lat": 30.56123,
+   "level": "province",
+   "valid_from": 1275,
+   "valid_to": 1275,
+   "gazetteer_id": "historic:hvd_111975",
+   "gazetteer_name": "荆湖行省",
+   "basis": "无同时代候选，取最近年代（1275–1275）"
+  },
+  "亭山": {
+   "lon": 117.41978,
+   "lat": 36.78602,
+   "level": "county",
+   "valid_from": 586,
+   "valid_to": 819,
+   "gazetteer_id": "historic:hvd_45052",
+   "gazetteer_name": "亭山县",
+   "basis": "无同时代候选，取最近年代（586–819）"
+  },
+  "城固": {
+   "lon": 107.32794,
+   "lat": 33.15713,
+   "level": "county",
+   "valid_from": null,
+   "valid_to": null,
+   "gazetteer_id": "historic:hvd_71005",
+   "gazetteer_name": "城固县",
+   "basis": "年代覆盖 184–280"
+  },
+  "汶山": {
+   "lon": 103.62142,
+   "lat": 31.01439,
+   "level": "county",
+   "valid_from": 568,
+   "valid_to": 600,
+   "gazetteer_id": "historic:hvd_44465",
+   "gazetteer_name": "汶山县",
+   "basis": "无同时代候选，取最近年代（568–600）"
+  },
+  "汉嘉": {
+   "lon": 102.92673,
+   "lat": 30.15958,
+   "level": "county",
+   "valid_from": 133,
+   "valid_to": 305,
+   "gazetteer_id": "historic:hvd_96382",
+   "gazetteer_name": "汉嘉县",
+   "basis": "年代覆盖 184–280"
+  },
+  "上林": {
+   "lon": 108.59114,
+   "lat": 23.44216,
+   "level": "county",
+   "valid_from": 621,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_44065",
+   "gazetteer_name": "上林县",
+   "basis": "无同时代候选，取最近年代（621–1911）"
+  },
+  "朔方": {
+   "lon": 108.91805,
+   "lat": 37.59872,
+   "level": "prefecture",
+   "valid_from": 607,
+   "valid_to": 627,
+   "gazetteer_id": "historic:hvd_110604",
+   "gazetteer_name": "朔方郡",
+   "basis": "无同时代候选，取最近年代（607–627）"
+  },
+  "平昌": {
+   "lon": 119.26347,
+   "lat": 28.58789,
+   "level": "county",
+   "valid_from": 239,
+   "valid_to": 279,
+   "gazetteer_id": "historic:hvd_40617",
+   "gazetteer_name": "平昌县",
+   "basis": "年代与三国部分重叠（239–279）"
+  },
+  "元城": {
+   "lon": 115.29563,
+   "lat": 36.33702,
+   "level": "county",
+   "valid_from": -202,
+   "valid_to": 0,
+   "gazetteer_id": "historic:hvd_87158",
+   "gazetteer_name": "元城县",
+   "basis": "无同时代候选，取最近年代（-202–0）"
+  },
+  "闻喜": {
+   "lon": 111.21721,
+   "lat": 35.35772,
+   "level": "county",
+   "valid_from": 106,
+   "valid_to": 560,
+   "gazetteer_id": "historic:hvd_95249",
+   "gazetteer_name": "闻喜县",
+   "basis": "年代覆盖 184–280"
+  },
+  "安风": {
+   "lon": 116.23528,
+   "lat": 32.31417,
+   "level": "county",
+   "valid_from": -121,
+   "valid_to": 396,
+   "gazetteer_id": "historic:hvd_43379",
+   "gazetteer_name": "安风县",
+   "basis": "年代覆盖 184–280"
+  },
+  "江淮": {
+   "lon": 119.43719,
+   "lat": 32.39127,
+   "level": "province",
+   "valid_from": 1276,
+   "valid_to": 1278,
+   "gazetteer_id": "historic:hvd_30027",
+   "gazetteer_name": "江淮行省",
+   "basis": "无同时代候选，取最近年代（1276–1278）"
+  },
+  "慎县": {
+   "lon": 116.19902,
+   "lat": 32.78975,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 412,
+   "gazetteer_id": "historic:hvd_43328",
+   "gazetteer_name": "慎县",
+   "basis": "年代覆盖 184–280"
+  },
+  "三河": {
+   "lon": 117.07612,
+   "lat": 39.98279,
+   "level": "county",
+   "valid_from": 0,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_88195",
+   "gazetteer_name": "三河县",
+   "basis": "年代覆盖 184–280"
+  },
+  "宁陵": {
+   "lon": 115.31537,
+   "lat": 34.44598,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 555,
+   "gazetteer_id": "historic:hvd_82085",
+   "gazetteer_name": "宁陵县",
+   "basis": "年代覆盖 184–280"
+  },
+  "云龙": {
+   "lon": 99.36029,
+   "lat": 25.81026,
+   "level": "county",
+   "valid_from": 1629,
+   "valid_to": 1911,
+   "gazetteer_id": "historic:hvd_80782",
+   "gazetteer_name": "云龙州",
+   "basis": "无同时代候选，取最近年代（1629–1911）"
+  },
+  "黑龙江": {
+   "lon": 123.96384,
+   "lat": 47.345,
+   "level": "province",
+   "valid_from": 1699,
+   "valid_to": 1905,
+   "gazetteer_id": "historic:hvd_79254",
+   "gazetteer_name": "黑龙江",
+   "basis": "无同时代候选，取最近年代（1699–1905）"
+  },
+  "南路": {
+   "lon": 102.82231,
+   "lat": 23.62455,
+   "level": "prefecture",
+   "valid_from": 1271,
+   "valid_to": 1275,
+   "gazetteer_id": "historic:hvd_80420",
+   "gazetteer_name": "南路",
+   "basis": "无同时代候选，取最近年代（1271–1275）"
+  },
+  "襄武县": {
+   "lon": 104.65988,
+   "lat": 34.9836,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 763,
+   "gazetteer_id": "historic:hvd_70005",
+   "gazetteer_name": "襄武县",
+   "basis": "年代覆盖 184–280"
+  },
+  "西陵": {
+   "lon": 114.77959,
+   "lat": 30.84634,
+   "level": "county",
+   "valid_from": 23,
+   "valid_to": 501,
+   "gazetteer_id": "historic:hvd_43503",
+   "gazetteer_name": "西陵县",
+   "basis": "年代覆盖 184–280"
+  },
+  "咸宁": {
+   "lon": 108.93719,
+   "lat": 34.31799,
+   "level": "county",
+   "valid_from": 0,
+   "valid_to": 1203,
+   "gazetteer_id": "historic:hvd_70662",
+   "gazetteer_name": "咸宁县",
+   "basis": "年代覆盖 184–280"
+  },
+  "广州": {
+   "lon": 113.25607,
+   "lat": 23.13462,
+   "level": "province",
+   "valid_from": 264,
+   "valid_to": 588,
+   "gazetteer_id": "historic:hvd_30302",
+   "gazetteer_name": "广州",
+   "basis": "年代与三国部分重叠（264–588）"
+  },
+  "太康": {
+   "lon": 114.85638,
+   "lat": 34.06387,
+   "level": "county",
+   "valid_from": 587,
+   "valid_to": 1125,
+   "gazetteer_id": "historic:hvd_82055",
+   "gazetteer_name": "太康县",
+   "basis": "无同时代候选，取最近年代（587–1125）"
+  }
+ }
+}
