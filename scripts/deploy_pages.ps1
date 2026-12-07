@@ -1,4 +1,4 @@
-﻿# 把当前代码打包并发布到 GitHub Pages（gh-pages 分支）
+# 把当前代码打包并发布到 GitHub Pages（gh-pages 分支）
 # 用法：在项目根目录执行
 #   powershell -ExecutionPolicy Bypass -File scripts\deploy_pages.ps1
 # 需要本机已经保存过 GitHub 凭据（推送过一次即可，Windows 会记住）
@@ -19,7 +19,8 @@ $credHelper = @(
 
 try {
     $dist = Join-Path $env:TEMP ("sanguo_deploy_" + [guid]::NewGuid().ToString("N"))
-    Write-Host "1/4 打包静态站点…"
+    Write-Host "1/4 合并志愿者提交并打包…"
+    node scripts/merge_contributions.mjs
     node scripts/build_static_site.mjs --out $dist | Select-Object -Last 2
 
     Write-Host "2/4 生成发布提交…"

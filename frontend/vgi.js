@@ -57,6 +57,22 @@ function openVgiDialog(latlng) {
   setTimeout(() => $("vgi-title").focus(), 40);
 }
 
+function buildVgiPayload() {
+  const point = vgi.point || { lat: 0, lng: 0 };
+  return {
+    title: $("vgi-title").value.trim(),
+    kind: $("vgi-kind").value,
+    name: $("vgi-title").value.trim().slice(0, 40),
+    evidence: $("vgi-evidence").value,
+    note: $("vgi-note").value.trim(),
+    link: $("vgi-link").value.trim(),
+    lon: Number(point.lng.toFixed(5)),
+    lat: Number(point.lat.toFixed(5)),
+    submitted_by: "网页提交",
+    time: new Date().toISOString()
+  };
+}
+
 function buildVgiIssueUrl() {
   const title = $("vgi-title").value.trim() || "地图修正建议";
   const kind = $("vgi-kind").value;
@@ -110,19 +126,46 @@ function setupVgi(map) {
   });
 
   $("vgi-cancel")?.addEventListener("click", () => $("vgi-dialog").close());
-  $("vgi-submit")?.addEventListener("click", () => {
-    const url = buildVgiIssueUrl();
-    $("vgi-status").textContent = "已生成提交链接，正在打开 GitHub…";
-    window.open(url, "_blank", "noopener");
+
+  $("vgi-download")?.addEventListener("click", () => {
+    const payload = buildVgiPayload();
+    if (!payload.title || !payload.note) {
+      $("vgi-status").textContent = "标题和说明至少要填一个，不然别人看不懂这条修正。";
+      return;
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `vgi-${(payload.title || "提交").replace(/[\\/:*?"<>|]/g, "").slice(0, 12)}-${Date.now()}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+    $("vgi-status").textContent = "已下载提交文件，把它发给项目组（微信/邮件都行），审核后会出现在地图上。";
   });
+
   $("vgi-copy")?.addEventListener("click", async () => {
-    const text = `${$("vgi-title").value.trim()}\n\n位置：${vgi.point?.lat.toFixed(5)}, ${vgi.point?.lng.toFixed(5)}\n依据：${vgiEvidence($("vgi-evidence").value).label}\n\n${$("vgi-note").value.trim()}`;
+    const payload = buildVgiPayload();
+    const evidence = vgiEvidence(payload.evidence).label;
+    const text = [
+      `【修正建议】${payload.title || "（未填标题）"}`,
+      `位置：${payload.lat}, ${payload.lon}`,
+      `对象：${payload.kind}`,
+      `依据：${evidence}`,
+      "",
+      payload.note || "（未填说明）",
+      payload.link ? `\n来源：${payload.link}` : ""
+    ].filter(Boolean).join("\n");
     try {
       await navigator.clipboard.writeText(text);
-      $("vgi-status").textContent = "内容已复制，可以贴到邮件或聊天里。";
+      $("vgi-status").textContent = "已复制，直接粘到微信或邮件里发给项目组即可。";
     } catch {
       $("vgi-status").textContent = "复制失败，请手动选中文本。";
     }
+  });
+
+  $("vgi-submit")?.addEventListener("click", () => {
+    const url = buildVgiIssueUrl();
+    $("vgi-status").textContent = "正在打开 GitHub…（国内网络可能打不开，打不开就用「下载提交文件」）";
+    window.open(url, "_blank", "noopener");
   });
 }
 

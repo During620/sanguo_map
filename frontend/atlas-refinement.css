@@ -210,3 +210,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .vgi-popup small{font-size:10px;color:var(--ink-soft)}
 [data-theme=night] .vgi-dialog{background:#0f2029;color:#e6e2d4}
 @media(max-width:780px){.vgi-dialog{padding:18px}.map-vgi-start{font-size:9px}}
+.vgi-github{margin-right:auto;font-size:11px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="frontend/style.css?v=18">
   <link rel="stylesheet" href="frontend/cockpit.css?v=13">
   <link rel="stylesheet" href="frontend/interactions.css?v=7">
-  <link rel="stylesheet" href="frontend/atlas-refinement.css?v=9">
+  <link rel="stylesheet" href="frontend/atlas-refinement.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#workspace-main">跳到主要内容</a>
@@ -256,12 +256,13 @@
         </label>
         <label>说明<textarea id="vgi-note" rows="4" maxlength="800" placeholder="原文依据、实地照片说明，或为什么这样推测"></textarea></label>
         <label>来源链接 / 图片地址（可选）<input id="vgi-link" type="url" placeholder="https://…"></label>
-        <p class="vgi-hint">「提交到 GitHub」会打开一个新的 Issue 页面，需要 GitHub 账号。没有账号可以点「复制内容」，把文字发给项目组。</p>
+        <p class="vgi-hint">提交有两种方式：<b>下载提交文件</b>发给项目组（最稳，不依赖任何网络服务），或者<b>复制内容</b>直接发微信。<br>能访问 GitHub 的话，也可以顺手开一个 Issue。</p>
         <p id="vgi-status" class="vgi-status" role="status"></p>
         <div class="vgi-actions">
-          <button type="button" id="vgi-copy" class="secondary-button">复制内容</button>
+          <button type="button" id="vgi-submit" class="text-button vgi-github">开 GitHub Issue</button>
           <button type="button" id="vgi-cancel" class="secondary-button">取消</button>
-          <button type="button" id="vgi-submit" class="primary-button">提交到 GitHub</button>
+          <button type="button" id="vgi-copy" class="secondary-button">复制内容</button>
+          <button type="button" id="vgi-download" class="primary-button">下载提交文件</button>
         </div>
       </form>
     </dialog>
@@ -290,7 +291,7 @@
   <script src="frontend/assets/vendor/leaflet.js"></script>
   <script src="frontend/app.js?v=41"></script>
   <script src="frontend/tracks.js?v=13"></script>
-  <script src="frontend/vgi.js?v=1"></script>
+  <script src="frontend/vgi.js?v=2"></script>
   <script src="frontend/map-assistant.js?v=7"></script>
   <script src="frontend/cockpit.js?v=18"></script>
   <script src="frontend/zero-watermark.js?v=1"></script>
