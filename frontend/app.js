@@ -47,7 +47,7 @@ function bindRecordAction(node, action) {
   node.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); action(); } });
 }
 function paragraphText(id) { return state.paragraphTexts?.get(id) || ""; }
-const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, historical: null, timeline: null, zhou: null, territoryYear: 184, territoryPeriod: "", eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
+const state = { page: "overview", chapters: [], places: [], placeMentions: [], placeMentionsByParagraph: new Map(), people: [], peopleMentions: [], peopleMentionsByParagraph: new Map(), events: [], times: [], geocodes: [], analysis: {}, build: {}, basemap: {}, historical: null, timeline: null, zhou: null, territoryYear: 184, territoryPeriod: "", eventGeo: null, bufferGeo: null, kdeGeo: null, trackGeo: null, selectedChapter: 1, selectedText: "", placeFilter: "all", contributions: [], chapterPlaying: false, chapterTimer: null, maps: {}, layers: {} };
 
 async function json(url) {
   const response = await fetch(url);
@@ -88,7 +88,7 @@ async function bundledData() {
   return {
     chapters: core.chapters, people: core.people, personMentions: mentions.characterMentions,
     placeMentions: mentions.placeMentions, places: core.places, events: events.events, times: core.times,
-    geocodes: geocoding.geocodes, build: core.build, analysis: core.analysis, eventGeo: core.eventGeo,
+    geocodes: geocoding.geocodes, build: core.build, analysis: core.analysis, contributions: core.contributions || [], eventGeo: core.eventGeo,
     bufferGeo: core.bufferGeo, kdeGeo: events.kdeGeo, trackGeo: core.trackGeo,
     countries: world.countries, rivers: world.rivers, lakes: world.lakes,
     adminProvince: admin.adminProvince, adminCity: admin.adminCity, adminCounty: county.adminCounty,
@@ -179,7 +179,7 @@ async function loadData() {
   const data = await legacyData();
   Object.assign(state, {
     chapters: data.chapters, people: data.people, peopleMentions: data.personMentions,
-    placeMentions: data.placeMentions, places: data.places, events: data.events, times: data.times,
+    placeMentions: data.placeMentions, places: data.places, events: data.events, times: data.times, contributions: data.contributions || [],
     geocodes: data.geocodes, build: data.build, analysis: data.analysis, eventGeo: data.eventGeo,
     bufferGeo: data.bufferGeo, kdeGeo: data.kdeGeo, trackGeo: data.trackGeo,
     historical: data.historical,
@@ -644,6 +644,7 @@ function setupMaps() {
   state.layers.tracks = L.layerGroup().addTo(state.maps.tracks);
   state.layers.analysis = L.layerGroup().addTo(state.maps.analysis);
   state.maps.overview.on("moveend", drawOverviewMap);
+  if (typeof setupVgi === "function") setupVgi(state.maps.overview);
   state.maps.tracks.on("moveend", refreshTrackLabels);
   drawOverviewMap();
 }

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="frontend/style.css?v=18">
   <link rel="stylesheet" href="frontend/cockpit.css?v=13">
   <link rel="stylesheet" href="frontend/interactions.css?v=7">
-  <link rel="stylesheet" href="frontend/atlas-refinement.css?v=8">
+  <link rel="stylesheet" href="frontend/atlas-refinement.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#workspace-main">跳到主要内容</a>
@@ -230,6 +230,42 @@
       </section>
     </section>
 
+    <dialog id="vgi-dialog" class="vgi-dialog" aria-labelledby="vgi-heading">
+      <form id="vgi-form" method="dialog">
+        <p class="eyebrow">志愿地理信息 · 提交修正</p>
+        <h2 id="vgi-heading">这里有什么不对？</h2>
+        <p class="vgi-coord">位置 <b id="vgi-coord">—</b>　（在地图上点选的位置）</p>
+        <label>修正对象
+          <select id="vgi-kind">
+            <option value="地名位置">地名位置</option>
+            <option value="战役 / 事件位置">战役 / 事件位置</option>
+            <option value="人物事迹">人物事迹</option>
+            <option value="疆域 / 州界">疆域 / 州界</option>
+            <option value="其他">其他</option>
+          </select>
+        </label>
+        <label>一句话标题<input id="vgi-title" type="text" maxlength="60" placeholder="例：刘备出生地应是涿郡涿县"></label>
+        <label>依据类型
+          <select id="vgi-evidence">
+            <option value="official_history">正史记载（《三国志》等）</option>
+            <option value="gazetteer">地方志</option>
+            <option value="fieldwork">实地探访</option>
+            <option value="speculation">个人推测</option>
+            <option value="web">网上看到的</option>
+          </select>
+        </label>
+        <label>说明<textarea id="vgi-note" rows="4" maxlength="800" placeholder="原文依据、实地照片说明，或为什么这样推测"></textarea></label>
+        <label>来源链接 / 图片地址（可选）<input id="vgi-link" type="url" placeholder="https://…"></label>
+        <p class="vgi-hint">「提交到 GitHub」会打开一个新的 Issue 页面，需要 GitHub 账号。没有账号可以点「复制内容」，把文字发给项目组。</p>
+        <p id="vgi-status" class="vgi-status" role="status"></p>
+        <div class="vgi-actions">
+          <button type="button" id="vgi-copy" class="secondary-button">复制内容</button>
+          <button type="button" id="vgi-cancel" class="secondary-button">取消</button>
+          <button type="button" id="vgi-submit" class="primary-button">提交到 GitHub</button>
+        </div>
+      </form>
+    </dialog>
+
     <dialog id="admin-login" class="admin-login" aria-labelledby="admin-login-title">
       <form id="admin-login-form" method="dialog">
         <p class="eyebrow">数据保护</p>
@@ -252,8 +288,9 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <button id="back-top" class="back-top" aria-label="返回页面顶部" title="返回顶部" hidden>↑</button>
   <script src="frontend/assets/vendor/leaflet.js"></script>
-  <script src="frontend/app.js?v=40"></script>
+  <script src="frontend/app.js?v=41"></script>
   <script src="frontend/tracks.js?v=13"></script>
+  <script src="frontend/vgi.js?v=1"></script>
   <script src="frontend/map-assistant.js?v=7"></script>
   <script src="frontend/cockpit.js?v=18"></script>
   <script src="frontend/zero-watermark.js?v=1"></script>

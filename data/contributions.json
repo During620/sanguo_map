@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "note": "VGI 志愿贡献记录。每条由 GitHub Issue 提交、管理员审核后写入本文件，随站点发布。evidence 取值见 frontend/vgi.js 的 VGI_EVIDENCE。",
+  "items": [
+    {
+      "id": "vgi-0001",
+      "status": "accepted",
+      "target": { "kind": "place", "name": "涿郡" },
+      "lon": 115.974,
+      "lat": 39.486,
+      "title": "刘备是涿郡涿县人，不是泛指「北方」",
+      "note": "《三国志·先主传》：「先主姓刘，讳备，字玄德，涿郡涿县人。」小说第一回也写「家住涿县」。这里应落在今河北涿州一带，而不是泛泛标在幽州中部。",
+      "evidence": "official_history",
+      "submitted_by": "示例（项目组）",
+      "submitted_at": "2026-12-05",
+      "review": { "by": "admin", "commit": "example" }
+    },
+    {
+      "id": "vgi-0002",
+      "status": "accepted",
+      "target": { "kind": "place", "name": "五丈原" },
+      "lon": 107.628,
+      "lat": 34.055,
+      "title": "五丈原在渭水南岸，诸葛亮病逝于此",
+      "note": "《三国志·诸葛亮传》：「十二年春，亮悉大众由斜谷出，以流马运……八月，亮疾病，卒于军。」五丈原位于今陕西岐山南、渭水南岸，与北岸的积石原相对。",
+      "evidence": "gazetteer",
+      "submitted_by": "示例（项目组）",
+      "submitted_at": "2026-12-05",
+      "review": { "by": "admin", "commit": "example" }
+    },
+    {
+      "id": "vgi-0003",
+      "status": "accepted",
+      "target": { "kind": "place", "name": "赤壁" },
+      "lon": 113.884,
+      "lat": 29.72,
+      "title": "赤壁古战场的具体位置仍有争议",
+      "note": "主流说法在今湖北赤壁市西北长江南岸，另有蒲圻、嘉鱼等说。此处取赤壁市一说，属于「有争议但通行」的定位，标注时应说明。",
+      "evidence": "fieldwork",
+      "submitted_by": "示例（项目组）",
+      "submitted_at": "2026-12-06",
+      "review": { "by": "admin", "commit": "example" }
+    },
+    {
+      "id": "vgi-0004",
+      "status": "pending",
+      "target": { "kind": "place", "name": "街亭" },
+      "lon": 106.21,
+      "lat": 35.02,
+      "title": "街亭可能在今甘肃庄浪东南的韩店一带",
+      "note": "传统说法在秦安陇城，也有庄浪韩店说。我按庄浪一说明，尚未核对地方志，标为个人推测。",
+      "evidence": "speculation",
+      "submitted_by": "示例（项目组）",
+      "submitted_at": "2026-12-06",
+      "review": null
+    }
+  ]
+}

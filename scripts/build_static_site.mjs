@@ -82,6 +82,7 @@ const chunks = {
     times: readJsonl("data/extracted/time_expressions.jsonl"),
     build: readJson("outputs/logs/build_manifest.json"),
     analysis: readJson("outputs/analysis/analysis_summary.json"),
+    contributions: readJson("data/contributions.json").items,
     eventGeo: readJson("outputs/geojson/event_candidates_resolved.geojson"),
     bufferGeo: readJson("outputs/geojson/battlefield_buffers.geojson"),
     trackGeo: readJson("outputs/geojson/character_narrative_tracks.geojson")
