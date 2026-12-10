@@ -11,3 +11,4 @@ outputs/logs/*.log
 dist/
 data/historical/_incoming/
 outputs/publish.log
+.deploy/

@@ -23,7 +23,7 @@ function Pause-Exit($code) {
 }
 
 try {
-    Write-Step "1/3 检查改动"
+    Write-Step "1/4 检查改动"
     $status = git status --porcelain
     if ($status) {
         Write-Host "有未提交的改动：" -ForegroundColor Yellow
@@ -34,7 +34,7 @@ try {
         Write-Host "工作区干净。"
     }
 
-    Write-Step "2/3 推送到 GitHub（main）"
+    Write-Step "2/4 推送到 GitHub（main）"
     $pushed = $false
     for ($attempt = 1; $attempt -le 3; $attempt++) {
         git @credArg -c http.sslBackend=openssl push origin master:main
@@ -46,12 +46,19 @@ try {
     }
     if (-not $pushed) { Pause-Exit 1 }
 
-    Write-Step "3/3 打包并发布到 gh-pages"
+    Write-Step "3/4 打包并发布到 gh-pages"
     & powershell -ExecutionPolicy Bypass -File (Join-Path $root "scripts\deploy_pages.ps1")
     if ($LASTEXITCODE -ne 0) { Pause-Exit 1 }
 
     Write-Host ""
-    Write-Host "线上地址：https://during620.github.io/sanguo_map/" -ForegroundColor Green
+    Write-Step "4/4 同步到自己的服务器（sanguo.1415926.love）"
+    Write-Host "会提示输入服务器密码（ssh sanguo@121.41.19.2）。" -ForegroundColor Yellow
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "scripts\deploy_server.ps1")
+    if ($LASTEXITCODE -ne 0) { Write-Host "服务器同步失败，GitHub Pages 已是最新。" -ForegroundColor Yellow }
+
+    Write-Host ""
+    Write-Host "线上地址：https://sanguo.1415926.love/" -ForegroundColor Green
+    Write-Host "备用地址：https://during620.github.io/sanguo_map/" -ForegroundColor Green
     Write-Host "大约 1 分钟后生效，刷新时记得 Ctrl+F5。"
     Pause-Exit 0
 }
