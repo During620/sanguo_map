@@ -211,3 +211,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 [data-theme=night] .vgi-dialog{background:#0f2029;color:#e6e2d4}
 @media(max-width:780px){.vgi-dialog{padding:18px}.map-vgi-start{font-size:9px}}
 .vgi-github{margin-right:auto;font-size:11px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+footer .icp-link{margin-left:14px;color:var(--ink-soft);font-size:11px;letter-spacing:.02em;text-decoration:none}footer .icp-link:hover{color:var(--ink);text-decoration:underline}

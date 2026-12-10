@@ -1,4 +1,4 @@
-# 把当前代码打包并发布到 GitHub Pages（gh-pages 分支）
+﻿# 把当前代码打包并发布到 GitHub Pages（gh-pages 分支）
 # 用法：在项目根目录执行
 #   powershell -ExecutionPolicy Bypass -File scripts\deploy_pages.ps1
 # 需要本机已经保存过 GitHub 凭据（推送过一次即可，Windows 会记住）
