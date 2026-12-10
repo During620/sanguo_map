@@ -1,0 +1,18 @@
+{
+  "minZoom": 4,
+  "maxNativeZoom": 6,
+  "bounds": [
+    [
+      5.616,
+      50.625
+    ],
+    [
+      58.8137,
+      157.5
+    ]
+  ],
+  "tileSize": 256,
+  "format": "webp",
+  "count": 303,
+  "bytes": 300768
+}

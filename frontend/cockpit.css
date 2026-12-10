@@ -1,0 +1,223 @@
+/* Sanguo Atlas immersive workspace, independently authored.
+ * References are recorded in docs/FRONTEND_REFERENCE.md. */
+:root{--sidebar:76px;--cockpit-top:64px;--glass:rgba(251,252,245,.95);--glass-border:#ccd9c3;--glass-shadow:0 12px 40px #263c3021;--accent:#496d49;--accent-soft:#e4eddc;--cockpit-text:#304a38;--cockpit-muted:#788c6b;--world-bg:#dbe5df;--surface:#fffef8;--surface-soft:#f2f5e9}
+:root[data-theme=night]{color-scheme:dark;--bg:#0a121a;--panel:#111e28;--panel2:#162631;--ink:#d9e5e9;--muted:#93a7b4;--dim:#718b9a;--line:#263c48;--jade:#8bc9c4;--jade-soft:#17333c;--amber:#cbb385;--teal:#7ab8af;--paper:#e7e6d7;--glass:rgba(12,24,33,.94);--glass-border:#2a444f;--glass-shadow:0 12px 45px #0005;--accent:#8bc9c4;--accent-soft:#18343d;--cockpit-text:#d3e5e8;--cockpit-muted:#8aa4b0;--world-bg:#0b1b26;--surface:#101e29;--surface-soft:#142632}
+html,body{-webkit-font-smoothing:antialiased}body{background:var(--bg)}
+.topbar{width:var(--sidebar);padding:23px 8px 15px;background:#0c1922;border-color:#243a45;align-items:center;overflow-y:auto;scrollbar-width:none}
+.topbar .brand{padding:0;margin-bottom:24px;gap:0}.topbar .brand>span:last-child,.topbar .source-badge,.topbar .nav-caption,.topbar .sidebar-note{display:none}
+.topbar .brand-mark{width:35px;height:45px;background:#11232b;color:#c8be95;border-color:#9e9b78;box-shadow:inset 0 0 0 3px #11232b,inset 0 0 0 4px #777d65}
+#main-nav{width:100%;gap:8px;padding:0}.nav-item{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 1px;min-height:62px;font-size:10px;border-radius:8px;color:#8da6b1;font-weight:400}
+.nav-item .icon{width:20px;height:20px;opacity:1;stroke-width:1.4}.nav-item small{display:none}.nav-item.active{color:#addcdb;background:#1a353d;border:1px solid #40606a;box-shadow:inset 0 0 12px #89d5d00b;font-weight:500}.nav-item:hover{background:#18303a;color:#d2e6e9}
+.header-meta{margin-top:auto;padding:25px 0 0;border-top:0}.header-meta>div{display:none}.header-meta .live-dot{margin:0;background:#91b4a1;box-shadow:0 0 0 4px #91b4a111}
+.workspace-bar{height:64px;padding:0 27px;background:var(--surface);border-color:var(--line);position:sticky;top:0;z-index:1200}
+.workspace-breadcrumb{font-size:12px;gap:13px;color:var(--cockpit-muted)}.workspace-breadcrumb strong{color:var(--cockpit-text)}.workspace-meta{gap:17px;color:var(--cockpit-muted);font-size:11px}.workspace-meta>a{color:var(--cockpit-muted);border-color:var(--line)}
+.workspace-meta .global-search{display:flex;align-items:center;gap:9px;width:246px;min-height:33px;padding:7px 10px;background:var(--surface-soft);border:1px solid var(--line);border-radius:6px;color:var(--cockpit-muted);font-size:11px;text-align:left}
+.global-search>.icon{width:14px;height:14px;margin:0}.global-search kbd{margin-left:auto}.workspace-meta>.icon-button{flex-shrink:0}
+kbd{display:inline-block;border:1px solid var(--glass-border);border-radius:3px;padding:1px 4px;color:var(--cockpit-muted);font:9px/1.5 var(--mono);white-space:nowrap}
+main{padding:27px 29px 36px}footer{margin-left:var(--sidebar)}.page-heading h1{font-size:31px}.page-heading .eyebrow{font-size:9px}
+.chapter-sidebar{top:84px}
+body.is-cockpit{overflow:hidden}body.is-cockpit main{padding:0;min-height:0}body.is-cockpit>footer,body.is-cockpit #back-top{display:none!important}
+.cockpit-page.active{animation:none}.cockpit-world{position:fixed;inset:var(--cockpit-top) 0 0 var(--sidebar);overflow:hidden;background:var(--world-bg);isolation:isolate}
+.cockpit-world>.map-stage{position:absolute;inset:0}.cockpit-world #overview-map{position:absolute;inset:0;height:100%;width:100%;background:var(--world-bg)}
+.cockpit-world:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 110px #06121e25;pointer-events:none;z-index:450}
+.cockpit-heading{position:absolute;left:28px;right:25px;top:23px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;z-index:700;pointer-events:none}
+.cockpit-heading>div{pointer-events:auto}.cockpit-heading .eyebrow{font:9px/1.8 var(--mono);letter-spacing:.13em;color:var(--cockpit-muted);margin:0 0 6px}
+.cockpit-heading .live-dot{width:5px;height:5px;background:var(--accent);margin-right:6px}.cockpit-heading h1{font:500 27px/1.4 var(--serif);letter-spacing:.12em;margin:0;color:var(--cockpit-text);text-shadow:0 2px 20px var(--world-bg)}
+.cockpit-heading h1>span{display:block;color:var(--cockpit-muted);font:10px/1.8 var(--sans);letter-spacing:.08em;margin-top:5px}
+.cockpit-map-actions{display:flex;gap:7px;align-items:center}.cockpit-map-actions .icon-button,.cockpit-map-actions .secondary-button{background:var(--glass);border-color:var(--glass-border);color:var(--cockpit-text);box-shadow:0 4px 16px #0000000c}
+.cockpit-map-actions .icon-button{width:35px;height:35px}.cockpit-map-actions .secondary-button{font-size:11px;gap:7px;height:35px;min-height:35px;padding:7px 10px}.cockpit-map-actions .secondary-button>.icon{width:15px;height:15px}
+.glass-panel,.cockpit-world .detail-panel{background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--glass-shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--cockpit-text)}
+.scene-panel{position:absolute;left:28px;top:130px;width:254px;max-height:calc(100% - 362px);z-index:700;display:flex;flex-direction:column;overflow:hidden}
+.cockpit-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px 10px 17px;border-bottom:1px solid var(--glass-border);flex-shrink:0}
+.cockpit-panel-head>span{display:flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap}.cockpit-panel-head .icon{width:15px;height:15px;color:var(--accent)}.cockpit-panel-head small{font:8px var(--mono);color:var(--cockpit-muted);margin-left:5px;letter-spacing:.1em}
+.cockpit-panel-head>.icon-button{width:27px;height:27px;font-size:17px;border:0;background:transparent;color:var(--cockpit-muted)}
+#scene-panel-body{padding:16px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--glass-border) transparent}
+.cockpit-section-label{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--cockpit-muted);margin:0 0 11px}.cockpit-section-label>span{font:7px var(--mono);letter-spacing:.08em;opacity:.8}
+.cockpit-world .stat-grid{grid-template-columns:1fr 1fr;gap:7px;margin:0}.cockpit-world .stat-card{min-height:65px;border-radius:5px;padding:9px 10px;border:1px solid var(--glass-border);background:transparent}
+.cockpit-world .stat-card:first-child{background:var(--accent-soft)}.cockpit-world .stat-card>span{color:var(--cockpit-muted);font-size:10px}.cockpit-world .stat-card .icon{width:12px;height:12px;color:var(--cockpit-muted)}
+.cockpit-world .stat-card strong{font:21px/1.45 var(--mono);margin:2px 0 0;color:var(--cockpit-text);letter-spacing:-.04em}.cockpit-world .stat-card small{display:none}
+.cockpit-world .stat-card:last-child{grid-column:1/-1;display:flex;min-height:40px;align-items:center;justify-content:space-between}.cockpit-world .stat-card:last-child .icon{display:none}.cockpit-world .stat-card:last-child strong{font-size:19px}
+.cockpit-section-heading{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin:20px 0 10px;color:var(--cockpit-text)}.quiet-caption{font-size:9px;color:var(--cockpit-muted)}
+.cockpit-world .map-controls{display:flex;width:100%;flex-direction:column;gap:9px;align-items:stretch}.cockpit-world .map-controls>label{display:flex;justify-content:space-between;font-size:11px;color:var(--cockpit-muted)}
+.cockpit-world .map-controls select{width:140px;flex:none;max-width:140px;min-height:31px;padding:5px 7px;background:var(--surface-soft);border-color:var(--glass-border);color:var(--cockpit-text);font-size:11px}
+.cockpit-world .map-controls .text-button{font-size:10px;color:var(--accent);padding:0;text-align:right}
+.cockpit-layers{display:flex;flex-direction:column;gap:12px;font-size:11px;color:var(--cockpit-muted)}.cockpit-layers>label{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.cockpit-layers input{accent-color:var(--accent);width:13px;height:13px;margin:0}.cockpit-world .label-toggle{display:flex;flex-direction:row-reverse;justify-content:space-between;margin:0;font-size:11px;color:var(--cockpit-muted)}
+.scene-places{display:grid;grid-template-columns:1fr 1fr;gap:7px}.scene-places>button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--glass-border);border-radius:4px;padding:6px 8px;font-size:11px;background:transparent;color:var(--cockpit-muted)}.scene-places .icon{width:12px;height:12px}.scene-places button:hover{background:var(--accent-soft);color:var(--accent)}
+.scene-provenance{font-size:9px;line-height:1.8;color:var(--cockpit-muted);opacity:.8;margin:15px 0 1px}
+.cockpit-world .detail-panel{position:absolute;right:25px;top:130px;bottom:236px;width:312px;z-index:700;display:flex;flex-direction:column;padding:0;min-height:0;overflow:hidden}
+.cockpit-world .detail-panel>.panel-head{padding:16px 14px 13px 18px;border-bottom:1px solid var(--glass-border);gap:8px;flex-shrink:0}.cockpit-world .detail-panel h2{font:500 17px var(--serif);color:var(--cockpit-text)}
+.cockpit-world .detail-panel .eyebrow{font:7px/1.6 var(--mono);color:var(--cockpit-muted);letter-spacing:.09em;margin-bottom:6px}.cockpit-world .detail-panel>.panel-head>.pill{margin-left:auto;max-width:90px;font-size:9px}
+.cockpit-world #evidence-close{width:24px;height:27px;background:none;border:0;color:var(--cockpit-muted);padding:3px}.cockpit-world #evidence-close .icon{width:14px;height:14px}
+.cockpit-world #selection-content{max-height:45%;min-height:0;flex-shrink:0;overflow:auto}.cockpit-world .evidence-empty{height:195px;min-height:195px;padding:15px 16px 19px}.cockpit-world .evidence-illustration{width:87px;height:67px;margin:0 0 7px;opacity:.7}
+.cockpit-world .empty-state h3{font-size:16px;color:var(--cockpit-text)}.cockpit-world .empty-state p{font-size:11px;color:var(--cockpit-muted)}
+.cockpit-world .panel-divider{margin:0 16px 14px;background:var(--glass-border)}.cockpit-world .side-list-head{padding:0 16px 11px;flex-shrink:0;gap:8px}.cockpit-world .side-list-head h3{font-size:11px;color:var(--cockpit-text)}.cockpit-world .side-list-head span:not(.section-dot){color:var(--cockpit-muted);font-size:9px}
+.cockpit-world #chapter-event-list{flex:1;min-height:80px;max-height:none;padding:0 10px 12px}.cockpit-world .list-row{padding:11px 8px;border-color:var(--glass-border)}.cockpit-world .list-row-title{font-size:12px;color:var(--cockpit-text)}.cockpit-world .list-row-meta{font-size:9px;color:var(--cockpit-muted)}.cockpit-world .list-row-excerpt{font-size:11px;color:var(--cockpit-muted);line-height:1.8}.cockpit-world .event-type{font-size:8px;color:var(--accent);background:var(--accent-soft)}.cockpit-world .list-row-index{color:var(--cockpit-muted);font-size:9px}
+.command-dock{position:absolute;left:50%;bottom:23px;transform:translateX(-50%);width:min(930px,calc(100% - 70px));z-index:750;display:grid;grid-template-columns:minmax(0,1fr) 172px;overflow:hidden}
+.cockpit-world .timeline-control{padding:16px 20px 12px;border:0;background:transparent;min-width:0}.cockpit-world .timeline-label{gap:12px}.cockpit-world .timeline-kicker{font-size:12px;color:var(--cockpit-text);font-weight:500}.cockpit-world .timeline-chapter-title{font-size:10px;color:var(--cockpit-muted)}.cockpit-world .timeline-label strong{color:var(--accent);font-size:10px}
+.cockpit-world .timeline-actions{gap:9px;margin-top:15px}.cockpit-world .timeline-actions button{height:33px;width:32px;background:var(--surface-soft);border:1px solid var(--glass-border);color:var(--cockpit-text)}.cockpit-world .timeline-actions .chapter-play{width:auto;min-width:104px;background:var(--accent);border-color:var(--accent);color:var(--surface);font-size:11px;font-weight:600}
+.cockpit-world .timeline-actions .chapter-play[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}.cockpit-world .timeline-actions select{height:33px;background:var(--surface-soft);border-color:var(--glass-border);color:var(--cockpit-muted);font-size:10px}
+.cockpit-world input[type=range]{background:linear-gradient(to right,var(--accent) var(--progress),var(--glass-border) var(--progress))}.cockpit-world input[type=range]::-webkit-slider-thumb{background:var(--accent);border-color:var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.cockpit-world .timeline-ends{font-size:8px;color:var(--cockpit-muted);margin:9px 0 5px;opacity:.7}.cockpit-world .map-dynamic-status{font-size:9px;color:var(--cockpit-muted);margin:4px 0 0;line-height:1.7;min-height:15px}
+.dock-display{border-left:1px solid var(--glass-border);padding:17px 15px 13px;display:flex;flex-direction:column;justify-content:center;gap:10px}.dock-display .cockpit-section-label{margin:0;font-size:10px}.display-presets{display:flex;gap:7px}.display-presets button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:47px;color:var(--cockpit-muted);border:1px solid var(--glass-border);background:transparent;border-radius:5px;font-size:10px}.display-presets button>span{font-size:16px;line-height:1}.display-presets button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.dock-display>a{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--cockpit-muted)}.dock-display>a>.icon{width:12px;height:12px}.dock-display>a>.icon:last-child{margin-left:auto}
+.map-telemetry{position:absolute;left:29px;bottom:185px;display:flex;flex-direction:column;gap:5px;color:var(--cockpit-muted);font:9px/1.6 var(--mono);z-index:600;pointer-events:none;text-shadow:0 2px 8px var(--world-bg)}.map-telemetry b{color:var(--cockpit-text);font-weight:400;margin-left:8px}.telemetry-mode{font-size:8px;letter-spacing:.14em;color:var(--accent);opacity:.8}.hud-separator{margin:0 10px;opacity:.5}
+.cockpit-world .map-compass{top:117px;bottom:auto;left:50%;transform:translateX(-50%);color:var(--cockpit-muted)}.cockpit-world .map-compass svg{height:26px}
+.cockpit-world .leaflet-control-layers{margin-top:112px!important;margin-right:352px!important}.cockpit-world .leaflet-control-zoom{margin-bottom:184px!important;margin-right:352px!important}.cockpit-world .leaflet-control-scale{margin-bottom:21px!important;margin-left:28px!important}.cockpit-world .leaflet-control-attribution{max-width:50%;font-size:8px!important}
+.cockpit-mobile-tabs{display:none}
+.map-focus .scene-panel,.map-focus .detail-panel,.map-focus .command-dock,.map-focus .map-telemetry{display:none!important}.map-focus #map-focus{color:var(--accent);border-color:var(--accent)}
+.map-focus .cockpit-world .leaflet-control-layers{margin-right:28px!important}.map-focus .cockpit-world .leaflet-control-zoom{margin-bottom:36px!important;margin-right:28px!important}
+.is-cockpit.evidence-collapsed .leaflet-control-layers,.is-cockpit.evidence-collapsed .leaflet-control-zoom{margin-right:28px!important}
+/* Shared command palette; only local chapter, person and gazetteer records. */
+.quick-search-dialog{width:min(610px,calc(100vw - 32px));max-height:min(740px,85dvh);padding:0;border:1px solid var(--glass-border);border-radius:13px;background:var(--surface);color:var(--cockpit-text);box-shadow:0 30px 120px #0007;margin:10vh auto auto;overflow:hidden}
+.quick-search-dialog::backdrop{background:#020912a6;backdrop-filter:blur(5px)}.quick-search-head{display:flex;justify-content:space-between;align-items:center;padding:23px 25px 18px}.quick-search-head h2{font:500 24px var(--serif);margin:0}.quick-search-head .eyebrow{font-size:8px;color:var(--cockpit-muted);letter-spacing:.14em}
+.quick-search-dialog[open]{display:flex;flex-direction:column}.quick-search-head,.quick-search-field,.quick-search-count,.quick-search-footer{flex-shrink:0}.quick-search-dialog .quick-search-results{flex:1 1 auto;min-height:0}
+.quick-search-field:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.quick-search-field input:focus-visible{outline:none;box-shadow:none}
+.quick-search-field{display:flex;align-items:center;gap:11px;border:1px solid var(--glass-border);border-radius:7px;padding:0 13px;margin:0 24px;background:var(--surface-soft);color:var(--accent)}.quick-search-field>.icon{width:17px;height:17px}.quick-search-field input{background:transparent;border:0;box-shadow:none;font-size:15px;flex:1;height:47px;padding:10px 0;color:var(--cockpit-text)}
+.quick-search-count{font-size:10px;color:var(--cockpit-muted);margin:17px 25px 10px}.quick-search-results{max-height:52dvh;overflow:auto;padding:0 13px 14px;scrollbar-width:thin;scrollbar-color:var(--glass-border) transparent}.quick-result{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:1px solid transparent;border-radius:6px;text-align:left;background:transparent;color:var(--cockpit-muted)}.quick-result>span{flex:1;min-width:0}.quick-result strong{display:block;font-size:14px;color:var(--cockpit-text);font-weight:500}.quick-result small{display:block;color:var(--cockpit-muted);font-size:11px;margin-top:4px}.quick-result>.icon:last-child{width:14px;height:14px;opacity:.5}.quick-result:hover,.quick-result:focus-visible{background:var(--accent-soft);border-color:var(--glass-border)}.quick-search-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 25px;border-top:1px solid var(--glass-border);font-size:10px;color:var(--cockpit-muted)}
+/* Night surfaces cover all workspaces; paper retains the existing reading palette. */
+[data-theme=night] :is(.page-heading h1,.panel-head h2,.reader-toolbar h2,.source-card h2,.selection-content h3,.list-row-title,.place-name,.finding-columns h3){color:#d2e0df}
+[data-theme=night] :is(.lede,.caption,.notice-bar,.panel-head p:not(.eyebrow),.side-list-head h3,.source-value>span,.table-summary,.reading-settings,.people-toolbar label,.people-toolbar .muted,.evidence-meta,.list-row-meta,.list-row-excerpt){color:#96aab5}
+[data-theme=night] :is(input,select){color-scheme:dark;background:#142631;color:#c1d5db;border-color:#35505d}[data-theme=night] :is(input,select)::placeholder{color:#79909c}
+[data-theme=night] :is(.icon-button,.secondary-button){background:#142630;color:#b8d2d7;border-color:#35505d}[data-theme=night] :is(.icon-button,.secondary-button):hover:not(:disabled){background:#20404a;color:#d4eeee}
+[data-theme=night] :is(.primary-button,.reader-search button){background:#78b8b8;color:#0c2029;border-color:#78b8b8}[data-theme=night] .reader-search>.icon-button{background:#142630;color:#a4bfc9;border-color:#35505d}
+[data-theme=night] :is(.panel,.finding-card){background:#101e28;border-color:#2b414d;box-shadow:0 4px 17px #0001}
+[data-theme=night] :is(.reader-toolbar,.reading-settings,.reader-pagination,.source-value,.evidence-note,.place-detail-grid,.table-summary,.place-row.header,.table-pagination,.analysis-layer-tools,.accounting-item,.buffer-card,.search-results){background:#142630;border-color:#2a4450;color:#a8bec5}
+[data-theme=night] :is(.pill,.radius-pill,.event-type,.subtle-tag){background:#1b333b;border-color:#36515a;color:#9fc6c5}
+[data-theme=night] :is(.list-row,.chapter-item,.reader-source,.explorer-tools,.place-row,.graph-legend,.reader-toolbar,.reading-settings){border-color:#29414b}
+[data-theme=night] :is(.list-row:hover,.list-row.active,.chapter-item:hover,.chapter-item.active,.place-row:not(.header):hover,.filter-pill.active){background:#1b353d;color:#abd9d7}
+[data-theme=night] :is(.chapter-item,.filter-pill,.search-hit,.reader-source,.evidence-technical,.source-value code,.candidate-cell,.coordinate-value,.coordinate-cell>small,.accounting-item span,.finding-card span,.finding-columns li){color:#a0b6bd}
+[data-theme=night] :is(.chapter-item.active span,.search-hit strong,.buffer-card h3,.accounting-item strong,.finding-card strong,.place-detail-grid dd){color:#bad8d3}
+[data-theme=night] #reader-text{color:#ccd2c7}[data-theme=night] .reader-text mark{background:#5d542f;color:#fff2b8}[data-theme=night] .reader-text .target-paragraph{background:#223b3a;border-color:#56726a;outline-color:#3d5c56}
+[data-theme=night] .font-controls button{background:#1b333d;color:#c5d8d9;border-color:#38515a}[data-theme=night] .font-controls output{color:#acc4c9}
+[data-theme=night] .notice-bar.warning{background:#2b281f;border-color:#504a35;color:#bfb18d}[data-theme=night] .notice-bar strong{color:#b0c3ad}
+[data-theme=night] .place-row .status-tag.ok{background:#1d3c3b;color:#a4d4c6}[data-theme=night] .place-row .status-tag.multi{background:#3c3423;color:#d2b780}[data-theme=night] .place-row .status-tag.fail{background:#3d2928;color:#d3aaa1}
+[data-theme=night] .network-graph{background:radial-gradient(ellipse,#142b34,#101e28)}[data-theme=night] .graph-node text{fill:#c3d7d6}[data-theme=night] .graph-node circle{stroke:#152b34}[data-theme=night] .graph-edge{stroke:#6f9297;stroke-opacity:.25}[data-theme=night] .graph-node.selected circle{stroke:#acd7d2}[data-theme=night] .graph-guide{color:#92adb6}
+[data-theme=night] .leaflet-container{background:#0b1b26}[data-theme=night] :is(.leaflet-bar,.leaflet-control-layers){background:#10222dec!important;border-color:#3b5865!important;box-shadow:0 3px 14px #0003;color:#abc8cf}
+[data-theme=night] :is(.leaflet-bar a,.leaflet-bar a:hover,.leaflet-control-layers-toggle){background:#122630!important;color:#a6c9d1;border-color:#354e5a}[data-theme=night] .leaflet-control-layers-expanded{color:#bdd4d8}
+[data-theme=night] .leaflet-tooltip.historical-place-label{background:#122932ef;border-color:#5a7370;color:#d0c9ac;box-shadow:0 1px 5px #0003}
+[data-theme=night] .leaflet-tooltip-right.historical-place-label:before{border-right-color:#5a7370}[data-theme=night] .leaflet-tooltip-left.historical-place-label:before{border-left-color:#5a7370}[data-theme=night] .leaflet-tooltip-top.historical-place-label:before{border-top-color:#5a7370}[data-theme=night] .leaflet-tooltip-bottom.historical-place-label:before{border-bottom-color:#5a7370}
+[data-theme=night] :is(.leaflet-tooltip.map-label,.leaflet-tooltip.water-label){background:#14303a;border-color:#4a6a74;color:#b5d0d5}[data-theme=night] :is(.leaflet-popup-content-wrapper,.leaflet-popup-tip){background:#142a34;color:#c1d4d8}[data-theme=night] .leaflet-popup-content strong{color:#e1e5d3}
+[data-theme=night] .leaflet-control-scale-line{color:#98b4ba;border-color:#739198;background:#10222d9c}[data-theme=night] .leaflet-control-attribution{background:#0d1e28dd!important;color:#7e9ba8!important}[data-theme=night] .leaflet-control-attribution a{color:#91b3bd!important}
+[data-theme=night] .loading-banner{background:#142630;border-color:#38515d;color:#b4cbd0}[data-theme=night] .loading-banner strong{color:#d2e5e5}[data-theme=night] .back-top{background:#18313d;color:#b2d2d6;border-color:#45616e}
+[data-theme=night] .cockpit-world .glass-panel,[data-theme=night] .cockpit-world .detail-panel{background:var(--glass)}
+[data-theme=night] .person-monogram{background:#243b3b;border-color:#4b6051;color:#d6c49a}
+[data-theme=night] .record-pagination{background:#142630;border-color:#2b4450;color:#a6bdc2}
+[data-theme=night] :is(.evidence-technical p,.evidence-technical code,.reader-source p,.source-value code){color:#9eb7bd}
+@media(min-width:1700px){.scene-panel{width:274px}.cockpit-world .detail-panel{width:340px}.cockpit-world .leaflet-control-layers,.cockpit-world .leaflet-control-zoom{margin-right:380px!important}.command-dock{width:1000px}.scene-panel,.cockpit-world .detail-panel{top:137px}}
+@media(min-width:781px) and (max-width:1150px){.scene-panel{left:20px;width:224px}.cockpit-world .detail-panel{right:20px;width:276px}.cockpit-heading{left:20px;right:20px}.cockpit-world .leaflet-control-layers,.cockpit-world .leaflet-control-zoom{margin-right:309px!important}.command-dock{width:calc(100% - 45px)}.workspace-meta>span{display:none}.workspace-meta .global-search{width:220px}.cockpit-world .stat-card{padding:9px}.cockpit-world .map-controls select{width:117px}.cockpit-section-label>span{font-size:6px}}
+@media(max-height:780px) and (min-width:781px){.scene-panel,.cockpit-world .detail-panel{top:119px;bottom:218px;max-height:calc(100% - 337px)}.cockpit-world .evidence-empty{height:142px;min-height:142px}.cockpit-world .evidence-illustration{height:40px;width:58px}.cockpit-heading h1{font-size:23px}.cockpit-world .stat-card{min-height:53px;padding:6px 9px}.cockpit-world .stat-card strong{font-size:18px}}
+@media(max-width:780px){
+ :root{--sidebar:0px;--cockpit-top:100px}.topbar{width:100%;height:58px;padding:0 16px;overflow:visible;flex-direction:row;justify-content:space-between;align-items:center;border-bottom:1px solid #253e48}
+ .topbar .brand{margin:0;gap:10px}.topbar .brand>span:last-child{display:block}.brand strong{font-size:18px;color:#e3e5d5}.brand small{font-size:6px;color:#839fa8}.topbar .brand-mark{width:26px;height:35px;font-size:13px}
+ .menu-toggle{height:35px;width:35px;color:#9fbcc6;border-color:#36515f}.header-meta{display:none}
+ #main-nav{position:absolute;top:57px;left:0;right:0;display:none;padding:12px 15px 15px;grid-template-columns:repeat(4,minmax(0,1fr));background:#10222c;box-shadow:0 10px 30px #0004;gap:6px;z-index:1600}
+ #main-nav.open{display:grid}.nav-item{min-height:68px;font-size:11px;padding:8px 2px;gap:6px}.nav-item .icon{width:20px;height:20px}
+ .workspace-bar{margin-top:58px;height:42px;padding:0 17px;top:58px}.workspace-breadcrumb{font-size:11px;gap:10px}.workspace-meta{gap:8px}.workspace-meta>.workspace-offline,.workspace-meta>span,.workspace-meta>a{display:none}.workspace-meta .global-search{width:30px;min-height:28px;border:0;background:transparent;padding:5px}.global-search>span,.global-search>kbd{display:none}.workspace-meta>.icon-button{width:29px;height:29px;font-size:18px}
+ main{padding:24px 17px 30px}body.is-cockpit main{padding:0}.cockpit-world{bottom:0}
+ .cockpit-heading{top:17px;left:18px;right:15px;gap:8px;align-items:start}.cockpit-heading h1{font-size:22px;letter-spacing:.07em}.cockpit-heading h1>span{font-size:9px;margin-top:4px}.cockpit-heading .eyebrow{font-size:7px;margin-bottom:4px;letter-spacing:.07em}
+ .cockpit-map-actions{gap:5px;flex-wrap:wrap;max-width:86px;justify-content:flex-end}.cockpit-map-actions .icon-button{width:31px;height:31px}.cockpit-map-actions #cockpit-search,.cockpit-map-actions #evidence-toggle,.cockpit-map-actions #map-fullscreen{display:none}
+ .scene-panel,.cockpit-world .detail-panel,.command-dock{position:absolute;left:12px;right:12px;top:auto;bottom:70px;width:auto;max-height:min(65dvh,calc(100% - 145px));border-radius:11px;transform:none;z-index:900}
+ .scene-panel{max-height:min(64dvh,calc(100% - 145px))}.cockpit-world .detail-panel{height:min(63dvh,calc(100% - 145px));display:flex;min-height:0}
+ .cockpit-world #selection-content{max-height:47%;min-height:0}.cockpit-world .evidence-empty{height:165px;min-height:165px}.cockpit-world .detail-panel .list-row-title{font-size:13px}.cockpit-world .detail-panel .list-row-meta{font-size:10px}.cockpit-world .detail-panel .list-row-excerpt{font-size:12px}
+ .cockpit-panel-head{padding:10px 13px 10px 17px}.cockpit-panel-head>span{font-size:13px}.cockpit-panel-head>.icon-button{height:30px;width:30px}
+ #scene-panel-body{padding:16px 18px}.cockpit-world .stat-grid{grid-template-columns:1fr 1fr;gap:8px}.cockpit-world .stat-card{min-height:64px;display:block}.cockpit-world .stat-card>span{font-size:11px;grid-column:auto}.cockpit-world .stat-card strong{font-size:23px;grid-row:auto;grid-column:auto}.cockpit-world .stat-card:last-child{min-height:42px;display:flex}.cockpit-world .stat-card:last-child strong{font-size:21px}
+ .cockpit-section-heading{font-size:12px;margin-top:19px}.cockpit-world .map-controls{display:flex;gap:10px;flex-direction:column}.cockpit-world .map-controls>label{flex:auto;font-size:12px}.cockpit-world .map-controls select{width:62%;min-height:35px;max-width:none}.cockpit-world .map-controls .text-button{order:initial;font-size:11px}
+ .cockpit-layers{gap:15px;font-size:12px}.cockpit-world .label-toggle{font-size:12px}.cockpit-layers input{width:15px;height:15px}.scene-places>button{font-size:12px;padding:9px 11px}.scene-provenance{font-size:10px}
+ .command-dock{display:flex;flex-direction:column;max-height:calc(100% - 145px);overflow:auto}.cockpit-world .timeline-control{padding:18px}.cockpit-world .timeline-label{align-items:flex-start;gap:12px}.cockpit-world .timeline-label>div{display:block;flex:1}.cockpit-world .timeline-chapter-title{margin-top:6px;font-size:10px;max-width:none;white-space:normal;line-height:1.7}.cockpit-world .timeline-kicker{font-size:13px}.cockpit-world .timeline-label strong{font-size:10px;margin-top:1px}
+ .cockpit-world .timeline-actions{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:11px 9px;margin-top:18px}.cockpit-world .timeline-actions button{width:auto;height:37px}.cockpit-world .timeline-actions .chapter-play{height:37px;font-size:12px;min-width:100px;grid-column:2/4;grid-row:2;margin-left:35px}.cockpit-world .timeline-actions select{height:37px;grid-column:1;grid-row:2;width:67px;max-width:none;font-size:11px}.cockpit-world .timeline-ends{font-size:9px}.cockpit-world .map-dynamic-status{font-size:10px;line-height:1.8}
+ .dock-display{border-left:0;border-top:1px solid var(--glass-border);display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:15px 18px}.dock-display .cockpit-section-label{grid-column:1;margin:0}.display-presets{grid-column:2;grid-row:1/3}.display-presets button{height:46px;min-width:50px}.dock-display>a{font-size:10px;grid-column:1}.dock-display>a>.icon:last-child{display:none}
+ .cockpit-mobile-tabs{position:absolute;bottom:0;left:0;right:0;height:59px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--glass-border);background:var(--glass);z-index:950;padding-bottom:env(safe-area-inset-bottom,0px);backdrop-filter:blur(18px)}.cockpit-mobile-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;color:var(--cockpit-muted);font-size:10px;border-top:2px solid transparent}.cockpit-mobile-tabs button>.icon{width:20px;height:20px;stroke-width:1.4}.cockpit-mobile-tabs button[aria-expanded=true]{color:var(--accent);background:var(--accent-soft);border-top-color:var(--accent)}
+ .map-telemetry{left:18px;bottom:91px;font-size:8px;gap:4px}.map-telemetry b{margin-left:5px}.telemetry-mode{font-size:7px}.cockpit-sheet-open .map-telemetry{display:none}.cockpit-world .map-compass{top:120px;left:28px;transform:none}
+ .cockpit-world .leaflet-control-layers{margin-top:125px!important;margin-right:15px!important}.cockpit-world .leaflet-control-zoom{margin-bottom:117px!important;margin-right:16px!important}.cockpit-world .leaflet-control-scale{margin-bottom:66px!important;margin-left:16px!important}.cockpit-world .leaflet-control-attribution{max-width:72%;margin-bottom:60px!important;font-size:7px!important;line-height:1.4!important}.cockpit-sheet-open .leaflet-control-zoom{visibility:hidden}
+ .cockpit-sheet-open .leaflet-control-layers,.cockpit-sheet-open .leaflet-control-scale{visibility:hidden}
+ .map-focus .cockpit-world .leaflet-control-zoom{margin-bottom:117px!important}.map-focus .cockpit-world .leaflet-control-layers{margin-right:15px!important}.map-focus .cockpit-mobile-tabs{display:none}.map-focus .cockpit-world .leaflet-control-attribution{margin-bottom:0!important}
+ .quick-search-dialog{margin:7vh auto auto;width:calc(100vw - 24px);max-height:84dvh;border-radius:10px}.quick-search-head{padding:20px 19px 17px}.quick-search-head h2{font-size:22px}.quick-search-field{margin:0 18px}.quick-search-field input{font-size:14px}.quick-search-count{margin-left:20px}.quick-search-results{max-height:49dvh}.quick-search-footer{padding:12px 18px;font-size:9px}.quick-result{padding:12px 9px;gap:10px}.quick-result strong{font-size:14px}.quick-result small{font-size:10px}.quick-search-footer>span:first-child{max-width:200px}
+ .reader-layout,.people-grid,.analysis-grid,.network-layout{gap:15px}.chapter-sidebar{top:116px}.quick-search-field input{font-size:16px}footer{margin-left:0}
+}
+@media(max-width:360px){.cockpit-heading h1{font-size:20px}.cockpit-heading .eyebrow{font-size:6px}.cockpit-map-actions{max-width:74px;gap:5px}.cockpit-map-actions .icon-button{width:29px;height:29px}.cockpit-world .detail-panel>.panel-head .eyebrow{font-size:6px}.cockpit-world .timeline-control{padding:15px}.dock-display{padding:14px 15px}.workspace-breadcrumb{font-size:10px}.quick-search-footer>span:first-child{max-width:180px}}
+@media(prefers-reduced-motion:reduce){.cockpit-world *,.quick-search-dialog *{animation:none!important;transition:none!important}}
+/* Interface refinement inspired by unslop, Damir Sokolovsky (CC BY 4.0):
+   https://github.com/heydamir/unslop — the map remains the visual focus. */
+.page-heading .eyebrow,.panel-head .eyebrow,.cockpit-heading .eyebrow,.cockpit-panel-head small,.cockpit-section-label>span,.quick-search-head .eyebrow{letter-spacing:.02em}
+.cockpit-heading h1{letter-spacing:.04em;text-shadow:none}
+.cockpit-heading h1>span{letter-spacing:0;font-size:11px}
+.cockpit-panel-head{padding:12px 16px}
+.cockpit-panel-head>span{font-size:13px;font-weight:500}
+.cockpit-panel-head small{font-size:10px;letter-spacing:0}
+#scene-panel-body{padding:16px}
+.cockpit-world .stat-grid{gap:8px}
+.cockpit-world .stat-card{border-radius:4px;box-shadow:none}
+.cockpit-world .stat-card>span{font-size:11px}
+.cockpit-world .stat-card strong,.track-person-card strong span,.profile-stats strong{font-variant-numeric:tabular-nums}
+.cockpit-world .detail-panel .eyebrow{font-size:10px;letter-spacing:0}
+.cockpit-world .timeline-chapter-title{font-size:11px}
+.cockpit-world .timeline-ends,.cockpit-world .map-dynamic-status{font-size:10px;opacity:1}
+.cockpit-world .timeline-actions{gap:8px}
+.cockpit-world .timeline-actions button,.cockpit-world .timeline-actions select{height:36px}
+.cockpit-world .timeline-actions .chapter-play{font-size:12px}
+.scene-provenance{font-size:10px;opacity:1}
+.nav-item.active{box-shadow:none}
+.track-head.is-current{animation:none}
+@media(max-width:780px){
+ .cockpit-heading .eyebrow{font-size:10px;letter-spacing:0}
+ .cockpit-heading h1{letter-spacing:.04em}
+ .cockpit-world .detail-panel>.panel-head .eyebrow{font-size:10px}
+ .cockpit-world .timeline-actions button,.cockpit-world .timeline-actions select{height:40px}
+ .cockpit-world .timeline-actions .chapter-play{height:40px}
+}
+
+/* —— 三国疆域图例与地形底图 —— */
+.territory-legend{display:flex;gap:12px;align-items:center;margin:-2px 0 10px;font-size:11px;color:var(--muted)}
+.territory-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.territory-note{margin-left:auto;font-size:10px;opacity:.72}
+.tk-wei{background:#6b8cae}
+.tk-shu{background:#b25b4a}
+.tk-wu{background:#5d7e5a}
+.tk-admin{background:none;border:1px dashed #9ea98f}
+[data-theme="night"] .terrain-overlay{filter:brightness(.72) saturate(.9) contrast(1.05)}
+[data-theme="night"] .map-canvas.leaflet-container{background:#0f1e26}
+.territory-label{font-family:var(--serif)}
+
+.map-canvas.leaflet-container{background:#efe3c9}
+
+/* 地图铺到底后，夜间主题给标题一层渐变底，保证对比度 */
+[data-theme="night"] .cockpit-heading{background:linear-gradient(180deg,rgba(9,20,27,.92) 0%,rgba(9,20,27,.72) 55%,rgba(9,20,27,0) 100%);padding:6px 12px 30px;margin:-6px -12px -30px;border-radius:14px}
+
+/* —— 地图上的势力小图例（图廓注记） —— */
+.map-cartouche{position:absolute;left:22px;bottom:62px;z-index:900;min-width:112px;padding:9px 11px 7px;background:rgba(251,247,238,.94);border:1px solid #b7a582;border-radius:3px;box-shadow:0 3px 12px rgba(66,50,24,.14);font-family:var(--serif);pointer-events:none}
+.map-cartouche h4{margin:0 0 5px;font:500 12px/1.2 var(--serif);letter-spacing:.14em;color:#6d5a3c}
+.map-cartouche .row{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:11px;line-height:1.3;color:#463c2c}
+.map-cartouche .row i{width:13px;height:9px;border-radius:1px;flex:none;box-shadow:inset 0 0 0 1px rgba(70,50,20,.25)}
+.map-cartouche .yr{margin:6px 0 0;font:10px/1.3 var(--sans);color:#8b7a5d}
+[data-theme="night"] .map-cartouche{background:rgba(16,32,41,.92);border-color:#3d5a63;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+[data-theme="night"] .map-cartouche h4{color:#a8bfc2}
+[data-theme="night"] .map-cartouche .row{color:#cfdcd8}
+[data-theme="night"] .map-cartouche .yr{color:#8ba3a5}
+@media(max-width:780px){.map-cartouche{display:none}}
+
+/* —— 三国年表条（184–280） —— */
+.era-strip{position:absolute;left:290px;right:212px;bottom:186px;z-index:700;display:flex;align-items:center;gap:8px;padding:6px 10px 4px;background:rgba(251,247,238,.94);border:1px solid #b7a582;border-radius:4px;box-shadow:0 2px 10px rgba(66,50,24,.12);font-family:var(--serif)}
+.era-body{flex:1;min-width:0}
+.era-track{position:relative;height:16px;border-radius:2px;background:#e9e0cd;cursor:pointer;touch-action:none;overflow:visible}
+.era-bands{position:absolute;inset:0;overflow:hidden;border-radius:2px}
+.era-band{position:absolute;top:0;bottom:0;display:block;opacity:.6;box-shadow:inset -1px 0 0 rgba(251,247,238,.7)}
+.era-handle{position:absolute;top:-4px;bottom:-4px;width:2px;background:#6d4f2a;transform:translateX(-1px);pointer-events:none}
+.era-handle::before{content:"";position:absolute;top:-3px;left:-4px;width:10px;height:10px;border-radius:50%;background:#6d4f2a;box-shadow:0 0 0 2px rgba(251,247,238,.9)}
+.era-handle span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;font:10px/1 var(--sans);color:#5c4a2e;background:rgba(251,247,238,.95);padding:1px 4px;border-radius:2px}
+.era-ticks{position:relative;height:12px;margin-top:2px;font:9px/1 var(--sans);color:#8a7a5d}
+.era-ticks span{position:absolute;transform:translateX(-50%)}
+.era-toggle{flex:none;border:1px solid #b7a582;background:transparent;color:#6d5a3c;font:11px/1 var(--serif);padding:4px 8px;border-radius:3px;cursor:pointer}
+.era-toggle:hover{background:#efe6d3}
+.era-strip.collapsed .era-body{display:none}
+.era-strip.collapsed{left:auto;right:212px;bottom:186px;padding:4px 8px}
+[data-theme="night"] .era-strip{background:rgba(16,32,41,.92);border-color:#3d5a63}
+[data-theme="night"] .era-track{background:#22383f}
+[data-theme="night"] .era-ticks{color:#8ba3a5}
+[data-theme="night"] .era-toggle{color:#a8bfc2;border-color:#3d5a63}
+[data-theme="night"] .era-handle{background:#d8c9a8}
+[data-theme="night"] .era-handle::before{background:#d8c9a8;box-shadow:0 0 0 2px rgba(16,32,41,.9)}
+[data-theme="night"] .era-handle span{color:#e2d6bd;background:rgba(16,32,41,.95)}
+@media(max-width:1150px){.era-strip{left:250px;right:190px}}
+@media(max-width:780px){.era-strip{left:12px;right:12px;bottom:176px}}
