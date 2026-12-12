@@ -126,55 +126,179 @@ async function setupZeroWatermark() {
   });
 }
 
-/* —— 水印登记：把「单位编号 + 图幅号 + 日期」压到样图上，做成可追溯的可见水印 —— */
+/* —— 水印登记：把「单位编号 + 图幅号 + 日期」压到一张真实的三国地图上 —— */
+const wmAssets = { terrain: null, geo: null, ready: false, loading: null };
+const WM_KINGDOM_COLORS = { "Cao Wei": "#c9b183", "Shu Han": "#b25b4a", "Eastern Wu": "#5d7e5a" };
+const WM_BOUNDS = { west: 50.625, east: 157.5, south: 5.615985819155334, north: 58.813741715707806 };
+
+function wmMercY(lat) { return Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)); }
+
+function wmProject(lon, lat, w, h) {
+  const x = ((lon - WM_BOUNDS.west) / (WM_BOUNDS.east - WM_BOUNDS.west)) * w;
+  const y0 = wmMercY(WM_BOUNDS.north), y1 = wmMercY(WM_BOUNDS.south);
+  const y = ((y0 - wmMercY(lat)) / (y0 - y1)) * h;
+  return [x, y];
+}
+
+async function loadWmAssets() {
+  if (wmAssets.loading) return wmAssets.loading;
+  wmAssets.loading = (async () => {
+    const img = new Image();
+    img.src = "frontend/data/historical/terrain_china.jpg";
+    try { await img.decode(); } catch { /* 图片失败就退回纯色底 */ }
+    wmAssets.terrain = img;
+    try {
+      wmAssets.geo = await fetch("frontend/data/historical/three_kingdoms_250.geojson?v=3").then(r => r.json());
+    } catch { wmAssets.geo = null; }
+    wmAssets.ready = true;
+  })();
+  return wmAssets.loading;
+}
+
+function wmDrawPolygon(ctx, rings, w, h) {
+  ctx.beginPath();
+  for (const ring of rings) {
+    ring.forEach(([lon, lat], index) => {
+      const [x, y] = wmProject(lon, lat, w, h);
+      if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+  }
+}
+
+function wmDrawLine(ctx, line, w, h) {
+  ctx.beginPath();
+  line.forEach(([lon, lat], index) => {
+    const [x, y] = wmProject(lon, lat, w, h);
+    if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+}
+
+function wmEachRing(geometry, fn) {
+  if (!geometry) return;
+  if (geometry.type === "Polygon") fn(geometry.coordinates);
+  else if (geometry.type === "MultiPolygon") geometry.coordinates.forEach(fn);
+}
+
+function wmEachLine(geometry, fn) {
+  if (!geometry) return;
+  if (geometry.type === "LineString") fn(geometry.coordinates);
+  else if (geometry.type === "MultiLineString") geometry.coordinates.forEach(fn);
+}
+
 function drawWatermark() {
   const canvas = $("watermark-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  const width = canvas.width;
-  const height = canvas.height;
-  const unit = ($("watermark-unit")?.value || "展示单位").slice(0, 16);
+  const w = canvas.width;
+  const h = canvas.height;
+  const k = w / 640;   // 画布按 1280 输出，字号线宽跟着放大
+  const unit = ($("watermark-unit")?.value || "演示单位").slice(0, 16);
   const sheet = ($("watermark-sheet")?.value || "G-6-52-24").slice(0, 20);
   const visible = $("watermark-visible")?.checked !== false;
 
-  ctx.fillStyle = "#f3efe4";
-  ctx.fillRect(0, 0, width, height);
-  ctx.strokeStyle = "rgba(150,130,98,.22)";
-  ctx.lineWidth = 1;
-  for (let x = 40; x < width; x += 40) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, height); ctx.stroke(); }
-  for (let y = 40; y < height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(width, y + .5); ctx.stroke(); }
-  ctx.strokeStyle = "rgba(120,100,70,.5)";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  for (let i = 0; i < 7; i += 1) {
-    ctx.moveTo(20 + i * 90, 60 + Math.sin(i) * 30);
-    ctx.lineTo(70 + i * 90, 200 + Math.cos(i * 1.7) * 40);
-  }
-  ctx.stroke();
-
-  if (visible) {
-    ctx.save();
-    ctx.translate(width / 2, height / 2);
-    ctx.rotate(-Math.PI / 7);
-    ctx.font = "500 15px KaiTi, STKaiti, serif";
-    ctx.fillStyle = "rgba(120,60,40,.16)";
-    ctx.textAlign = "center";
-    for (let row = -4; row <= 4; row += 1) {
-      ctx.fillText(`${unit} · ${sheet} · 仅限授权使用`, 0, row * 44);
+  const paint = () => {
+    // 1. 地形底图
+    if (wmAssets.terrain && wmAssets.terrain.complete && wmAssets.terrain.naturalWidth) {
+      ctx.drawImage(wmAssets.terrain, 0, 0, w, h);
+    } else {
+      ctx.fillStyle = "#f0ece0";
+      ctx.fillRect(0, 0, w, h);
     }
-    ctx.restore();
-  }
 
-  ctx.fillStyle = "rgba(70,60,50,.7)";
-  ctx.font = "12px ui-monospace, Consolas, monospace";
-  ctx.fillText(`${unit} / ${sheet} / ${new Date().toISOString().slice(0, 10)}`, 12, height - 12);
+    // 2. 湖泊、河流
+    const world = (typeof state !== "undefined" && state.basemap) || {};
+    ctx.fillStyle = "rgba(196,214,206,.9)";
+    ctx.strokeStyle = "rgba(120,150,160,.85)";
+    ctx.lineWidth = Math.max(1, k);
+    if (world.lakes) for (const f of world.lakes.features || []) wmEachRing(f.geometry, rings => { wmDrawPolygon(ctx, rings, w, h); ctx.fill(); });
+    if (world.rivers) for (const f of world.rivers.features || []) wmEachLine(f.geometry, line => wmDrawLine(ctx, line, w, h));
 
-  protection.watermarkText = `${unit} · ${sheet}`;
-  if ($("watermark-map-toggle")?.checked) applyMapWatermark();
-  const note = $("watermark-note");
-  if (note) note.textContent = visible
-    ? `已叠加可见水印：${unit} · ${sheet} · 每次导出会写入使用单位与时间，泄漏后可据此追查。`
-    : "可见水印已关闭；不可见校验串仍会写入瓦片像素（此处为演示，实际需服务端参与）。";
+    // 3. 三国疆域（250 年）
+    if (wmAssets.geo) {
+      for (const f of wmAssets.geo.features || []) {
+        const color = WM_KINGDOM_COLORS[f.properties?.name_en] || f.properties?.color || "#8b8b7a";
+        wmEachRing(f.geometry, rings => {
+          wmDrawPolygon(ctx, rings, w, h);
+          ctx.fillStyle = color + "8c";
+          ctx.fill();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.6 * k;
+          ctx.stroke();
+        });
+        // 国名标在最大环的形心上
+        let bestArea = 0, label = null;
+        wmEachRing(f.geometry, rings => {
+          for (const ring of rings) {
+            let cross = 0, cx = 0, cy = 0;
+            for (let i = 0; i < ring.length - 1; i += 1) {
+              const [x1, y1] = wmProject(ring[i][0], ring[i][1], w, h);
+              const [x2, y2] = wmProject(ring[i + 1][0], ring[i + 1][1], w, h);
+              const c = x1 * y2 - x2 * y1;
+              cross += c; cx += (x1 + x2) * c; cy += (y1 + y2) * c;
+            }
+            const area = Math.abs(cross / 2);
+            if (area > bestArea && cross !== 0) {
+              bestArea = area;
+              label = [cx / (3 * cross), cy / (3 * cross)];
+            }
+          }
+        });
+        if (label) {
+          ctx.font = `600 ${16 * k}px KaiTi, STKaiti, serif`;
+          ctx.fillStyle = "rgba(60,50,38,.75)";
+          ctx.textAlign = "center";
+          ctx.fillText(f.properties?.name || "", label[0], label[1]);
+          ctx.textAlign = "left";
+        }
+      }
+    }
+
+    // 4. 经纬网
+    ctx.strokeStyle = "rgba(140,118,84,.25)";
+    ctx.fillStyle = "rgba(122,98,66,.65)";
+    ctx.lineWidth = Math.max(1, k);
+    ctx.font = `${10 * k}px KaiTi, STKaiti, serif`;
+    for (let lon = 60; lon <= 150; lon += 10) {
+      const [x] = wmProject(lon, 35, w, h);
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      ctx.fillText(lon + "°E", x + 3 * k, 12 * k);
+    }
+    for (let lat = 15; lat <= 55; lat += 10) {
+      const [, y] = wmProject(110, lat, w, h);
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      ctx.fillText(lat + "°N", 4 * k, y - 3 * k);
+    }
+
+    // 5. 可见水印
+    if (visible) {
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(-Math.PI / 7);
+      ctx.font = `500 ${15 * k}px KaiTi, STKaiti, serif`;
+      ctx.fillStyle = "rgba(120,60,40,.16)";
+      ctx.textAlign = "center";
+      for (let row = -5; row <= 5; row += 1) {
+        ctx.fillText(`${unit} · ${sheet} · 仅限授权使用`, 0, row * 44 * k);
+      }
+      ctx.restore();
+    }
+
+    ctx.fillStyle = "rgba(70,60,50,.72)";
+    ctx.font = `${12 * k}px ui-monospace, Consolas, monospace`;
+    ctx.fillText(`${unit} / ${sheet} / ${new Date().toISOString().slice(0, 10)}`, 12 * k, h - 12 * k);
+
+    protection.watermarkText = `${unit} · ${sheet}`;
+    if ($("watermark-map-toggle")?.checked) applyMapWatermark();
+    const note = $("watermark-note");
+    if (note) note.textContent = visible
+      ? `样图上已叠加 ${unit} · ${sheet} 的可见水印；实际分发时按同一规则逐瓦片合成。`
+      : "可见水印已关闭。";
+  };
+
+  paint();
+  if (!wmAssets.ready) loadWmAssets().then(() => drawWatermark());
 }
 
 function xmlEscape(text) {

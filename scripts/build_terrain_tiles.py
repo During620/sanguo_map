@@ -25,7 +25,7 @@ Y0, Y1 = 19, 30      # 覆盖 58.4°N — 7.9°N
 MIN_Z = 4
 QUALITY = 76
 # 瓦片水印：文字会被烧进像素，改这里就能换字样；设成空字符串则不加水印
-WATERMARK_TEXT = os.environ.get("TILE_WATERMARK", "三国时空地图 · sanguo.1415926.love")
+WATERMARK_TEXT = os.environ.get("TILE_WATERMARK", "")  # 默认不烧水印；需要时设 TILE_WATERMARK=文字
 WATERMARK_FONT = r"C:\Windows\Fonts\simkai.ttf"
 WATERMARK_ALPHA = 40          # 0-255，越大越显眼
 WATERMARK_PATTERN = 640       # 图案周期（像素），决定水印疏密
