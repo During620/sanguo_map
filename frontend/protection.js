@@ -170,15 +170,49 @@ function drawWatermark() {
   ctx.fillText(`${unit} / ${sheet} / ${new Date().toISOString().slice(0, 10)}`, 12, height - 12);
 
   protection.watermarkText = `${unit} · ${sheet}`;
+  if ($("watermark-map-toggle")?.checked) applyMapWatermark();
   const note = $("watermark-note");
   if (note) note.textContent = visible
     ? `已叠加可见水印：${unit} · ${sheet} · 每次导出会写入使用单位与时间，泄漏后可据此追查。`
     : "可见水印已关闭；不可见校验串仍会写入瓦片像素（此处为演示，实际需服务端参与）。";
 }
 
+function xmlEscape(text) {
+  return String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+// 把同样的文字真的盖到总览地图上（只影响管理员自己的视图，不改数据、不出现在别人页面上）
+function applyMapWatermark() {
+  const mapEl = $("overview-map");
+  if (!mapEl) return;
+  let layer = mapEl.querySelector(".map-watermark-layer");
+  if (!layer) {
+    layer = document.createElement("div");
+    layer.className = "map-watermark-layer";
+    mapEl.appendChild(layer);
+  }
+  const unit = ($("watermark-unit")?.value || "演示单位").slice(0, 16);
+  const sheet = ($("watermark-sheet")?.value || "G-6-52-24").slice(0, 20);
+  const text = xmlEscape(`${unit} · ${sheet} · 仅限授权使用`);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="210">`
+    + `<text x="12" y="130" transform="rotate(-24 12 130)" font-size="15" fill="rgba(122,62,40,0.16)" `
+    + `font-family="KaiTi,STKaiti,serif">${text}</text></svg>`;
+  layer.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+  layer.classList.add("on");
+}
+
+function removeMapWatermark() {
+  const layer = $("overview-map")?.querySelector(".map-watermark-layer");
+  if (layer) layer.classList.remove("on");
+}
+
 function setupWatermarkDemo() {
   for (const id of ["watermark-unit", "watermark-sheet"]) $(id)?.addEventListener("input", drawWatermark);
   $("watermark-visible")?.addEventListener("change", drawWatermark);
+  $("watermark-map-toggle")?.addEventListener("change", event => {
+    if (event.target.checked) applyMapWatermark();
+    else removeMapWatermark();
+  });
   drawWatermark();
 }
 

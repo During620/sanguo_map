@@ -13,7 +13,7 @@ import math
 import os
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "data", "historical", "_incoming", "terrain_tiles")
@@ -24,6 +24,11 @@ X0, X1 = 41, 59      # 覆盖 50.6°E — 157.5°E
 Y0, Y1 = 19, 30      # 覆盖 58.4°N — 7.9°N
 MIN_Z = 4
 QUALITY = 76
+# 瓦片水印：文字会被烧进像素，改这里就能换字样；设成空字符串则不加水印
+WATERMARK_TEXT = os.environ.get("TILE_WATERMARK", "三国时空地图 · sanguo.1415926.love")
+WATERMARK_FONT = r"C:\Windows\Fonts\simkai.ttf"
+WATERMARK_ALPHA = 40          # 0-255，越大越显眼
+WATERMARK_PATTERN = 640       # 图案周期（像素），决定水印疏密
 
 CONTRAST = 2.0
 LOW = np.array([243, 232, 210], np.float32)
@@ -79,6 +84,33 @@ def style(a: np.ndarray) -> np.ndarray:
     return rgb
 
 
+def _watermark_pattern() -> Image.Image:
+    """造一块可平铺的水印图案：斜向排列的文字。周期固定，保证跨瓦片连续。"""
+    size = WATERMARK_PATTERN
+    tile = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(tile)
+    font = ImageFont.truetype(WATERMARK_FONT, 20)
+    step = 200
+    for i in range(-1, size // step + 2):
+        draw.text((size / 2, i * step + size / 2), WATERMARK_TEXT, font=font,
+                  fill=(120, 60, 40, WATERMARK_ALPHA), anchor="mm")
+    return tile.rotate(-24, resample=Image.BICUBIC, expand=False)
+
+
+def apply_watermark(tile: Image.Image, tx: int, ty: int, pattern: Image.Image) -> Image.Image:
+    """按瓦片的世界坐标取图案，保证相邻瓦片上的水印能连起来。"""
+    period = pattern.size[0]
+    big = Image.new("RGBA", (period * 2, period * 2), (0, 0, 0, 0))
+    for ox in (0, period):
+        for oy in (0, period):
+            big.paste(pattern, (ox, oy))
+    offset_x = (-(tx * 256)) % period
+    offset_y = (-(ty * 256)) % period
+    patch = big.crop((offset_x, offset_y, offset_x + 256, offset_y + 256))
+    base = tile.convert("RGBA")
+    return Image.alpha_composite(base, patch).convert("RGB")
+
+
 def write_levels(rgb: np.ndarray) -> list[str]:
     base = Image.fromarray(rgb)
     # 大图宽度不一定正好是整块瓦片（z5 是 9.5 块、z4 是 4.75 块），
@@ -86,6 +118,7 @@ def write_levels(rgb: np.ndarray) -> list[str]:
     right_edge = rgb[:, -8:, :].reshape(-1, 3).mean(axis=0)
     bottom_edge = rgb[-8:, :, :].reshape(-1, 3).mean(axis=0)
     edge_color = tuple(int(v) for v in (right_edge + bottom_edge) / 2)
+    watermark_pattern = _watermark_pattern() if WATERMARK_TEXT else None
     files = []
     for z in range(Z, MIN_Z - 1, -1):
         step = 2 ** (Z - z)
@@ -109,6 +142,8 @@ def write_levels(rgb: np.ndarray) -> list[str]:
                 sub = os.path.join(folder, str(tx))
                 os.makedirs(sub, exist_ok=True)
                 path = os.path.join(sub, f"{ty}.webp")
+                if WATERMARK_TEXT:
+                    tile = apply_watermark(tile, tx, ty, watermark_pattern)
                 tile.save(path, "WEBP", quality=QUALITY, method=4)
                 files.append(path)
         print(f"z{z}: {x_end - x_start} x {y_end - y_start} = {(x_end - x_start) * (y_end - y_start)} 张（补齐 {padded} 张）")
